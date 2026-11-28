@@ -76,6 +76,14 @@ h3.pgroup{font-size:1.15rem;color:var(--navy)}
 /* ---------- game ---------- */
 .topbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-bottom:14px}
 @media (max-width:900px){.topbar{grid-template-columns:1fr}}
+/* game screen: title and buttons on top, the race bar running the full width underneath */
+#game .topbar{grid-template-columns:auto 1fr;grid-template-areas:"brand tools" "race race";gap:8px 16px}
+#game .topbar .brand{grid-area:brand}#game .topbar .tools{grid-area:tools}#game .topbar .race{grid-area:race}
+#game .race .labels span{white-space:nowrap}
+#game .racekey{flex-wrap:wrap;gap:4px 16px}
+#game .racekey>span{white-space:nowrap}
+#game .racekey.popkey{margin-top:2px}
+@media (max-width:700px){#game .topbar{grid-template-columns:1fr;grid-template-areas:"brand" "tools" "race"}#game .tools{justify-content:flex-start}}
 .brand h1{font-size:1.7rem}
 .turnlbl{font-weight:700;color:var(--muted)}
 .race{min-width:0}
@@ -84,6 +92,7 @@ h3.pgroup{font-size:1.15rem;color:var(--navy)}
 .racebar i{display:block;height:100%}
 .racebar .mid{position:absolute;left:50.19%;top:-3px;bottom:-3px;width:3px;background:var(--ink)}
 .racekey{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:.85rem}
+.popkey{margin-top:3px}.popkey .pvlab{font-weight:700;color:var(--muted)}.popkey .pvlead{font-weight:700}
 .tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .game-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
 @media (max-width:1100px){.game-grid{grid-template-columns:1fr}}
@@ -200,6 +209,38 @@ dialog::backdrop{background:rgba(16,22,38,.6)}
 .adj{display:grid;gap:8px;margin-top:10px}
 .adjrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .adjrow .grp{display:flex;gap:4px;align-items:center}
+.adjrow{grid-template-columns:auto auto auto;justify-content:start;gap:6px 18px}
+.adjrow>div:first-child{grid-column:1/-1}
+.adjrow>div:first-child .note{display:inline;margin-left:6px}
+.tctl{margin:10px 0 4px;border:1.5px dashed var(--gold,#c9a227);border-radius:10px;padding:8px 10px;background:#fffbea}
+.tctl summary{cursor:pointer;font-weight:700;font-size:.95rem}
+.tctlbody{margin-top:8px}
+.tiers{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cedit{margin-top:8px;width:100%}
+.adjrow.flash{outline:3px solid var(--gold,#c9a227);outline-offset:2px}
+.plats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px}
+.plat{text-align:left;border:1.5px solid var(--navy);background:#fff;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.plat.on{background:var(--gold-soft);border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.plat span{font-size:.86rem;color:var(--muted)}
+.plat .pl{font-size:.8rem}.plat .pl.good{color:var(--good)}.plat .pl.bad{color:var(--bad)}
+.plat em{font-style:normal;font-weight:700}
+#platDlg{max-width:min(980px,96vw)}
+.cplat{margin-top:6px;font-size:.85rem;color:var(--muted)}
+.fit{margin:8px 0 0;font-size:.9rem;font-weight:700;border-radius:8px;padding:6px 10px}
+.fit.good{background:#e6f3ea;color:var(--good)}.fit.bad{background:#f8e5e5;color:var(--bad)}
+.order{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin:10px 0 2px;font-size:.82rem}
+.order small{color:var(--muted);font-weight:700;margin-right:2px}
+.order span{border:1.5px solid var(--c);border-radius:999px;padding:2px 8px;color:var(--muted)}
+.order span.done{opacity:.6}
+.order span.now{background:var(--c);color:#fff;font-weight:700}
+.infmove{margin:8px 0 0;display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:.82rem;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.inflab{font-weight:700;margin-right:auto}.inflab small{font-weight:400;color:var(--muted)}
+.ib{font:inherit;font-weight:700;border:1px solid var(--navy);background:#fff;border-radius:6px;padding:1px 8px;line-height:1.5;cursor:pointer}
+.ib:disabled{opacity:.35;cursor:default}.ib.go{background:var(--navy);color:#fff}
+.infn{min-width:14px;text-align:center}
+.tnum{width:70px;font:inherit;font-weight:700;text-align:center;border:1.5px solid var(--line);border-radius:8px;padding:4px 6px}
+.tsel{font:inherit;border:1.5px solid var(--navy);border-radius:8px;padding:6px 8px;background:#fff}
+@media (max-width:700px){.adjrow{grid-template-columns:1fr}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:.6em 1em;font-weight:700;z-index:50;max-width:90vw}
 
 /* election night */
@@ -239,6 +280,9 @@ dialog::backdrop{background:rgba(16,22,38,.6)}
 .rtable td.n,.rtable th.n{text-align:right;font-variant-numeric:tabular-nums}
 .disc{margin:0;padding-left:1.2rem}
 .disc li{margin-bottom:6px}
+.results .card.wide{grid-column:1/-1}
+.whatif{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:12px;font-size:.92rem}
+.whatif>div{border:1px solid #2b3a5e;border-radius:10px;padding:10px 12px}
 </style>
 </head>
 <body>
@@ -286,7 +330,9 @@ dialog::backdrop{background:rgba(16,22,38,.6)}
       <div class="card">
         <h2 style="font-size:1.3rem">How a turn works</h2>
         <ol class="how" style="margin-top:10px">
+          <li><b>Platform.</b> On their first turn, each candidate picks 2 issues to run on. States that care about those issues like you more, and some like you less.</li>
           <li><b>Event card.</b> Each candidate starts their turn with a surprise. Pay money or influence to stop something bad or grab something good, or let it happen.</li>
+          <li><b>One influence move.</b> After the event card, spend influence in one state: each point of influence adds 3 percentage points of support there. You can do this once per turn.</li>
           <li><b>Three campaign moves.</b> Hold a rally, buy TV ads, open a field office, or hold a fundraiser in any state.</li>
           <li><b>End of the round.</b> Everyone gets new donations and influence, field offices grow your support, and new polls come out.</li>
           <li><b>Debate nights</b> happen on turns 3, 6, and 9. Run the debate in class and pick the winner.</li>
@@ -311,11 +357,13 @@ dialog::backdrop{background:rgba(16,22,38,.6)}
       <div class="labels"><span>Polls project</span><span>270 to win</span><span>538 electoral votes</span></div>
       <div class="racebar" id="raceBar"></div>
       <div class="racekey" id="raceKey"></div>
+      <div class="racekey popkey" id="popKey"></div>
     </div>
     <div class="tools">
       <button class="btn sm fsBtn">Full screen <kbd>F</kbd></button>
       <button class="btn sm" id="tourBtn">Tutorial</button>
-      <button class="btn sm" id="teachBtn">Teacher tools</button>
+      <button class="btn sm" id="topBack" title="Go back to the start of the last group's turn">↶ Back a turn</button>
+      <button class="btn sm gold" id="teachBtn">✎ Teacher controls</button>
       <button class="btn sm" id="exportBtn">Save to a file</button>
       <button class="btn sm ghost" id="menuBtn">Main menu</button>
     </div>
@@ -380,6 +428,7 @@ dialog::backdrop{background:rgba(16,22,38,.6)}
 </section>
 
 <dialog id="evDlg"><div class="dlg" id="evBody"></div></dialog>
+<dialog id="platDlg"><div class="dlg" id="platBody"></div></dialog>
 <dialog id="debDlg"><div class="dlg" id="debBody"></div></dialog>
 <dialog id="teachDlg"><div class="dlg" id="teachBody"></div></dialog>
 <div id="tour" hidden><div id="tourHole"></div><div id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourTitle"></div></div>
@@ -392,6 +441,22 @@ const MAP = {"states":[{"a":"AL","n":"Alabama","d":"M647.9,492.4L651.8,491.5L651
 const STATES = MAP.states, BY = {}; STATES.forEach(s=>BY[s.a]=s);
 const CALLOUTS = ["VT","NH","MA","RI","CT","NJ","DE","MD","DC"];
 const TAGNAME = {farm:"Farming",factory:"Factories",energy:"Oil & energy",tech:"Tech",tourism:"Tourism",finance:"Banking & government"};
+/* ---------- issues: each candidate picks 2 for their platform ---------- */
+const ISSUES = [
+ {id:"farms",name:"Help family farms",desc:"Crop insurance, fair prices, and support for farm towns.",plus:s=>s.tags.includes("farm"),minus:s=>s.city>=8},
+ {id:"factories",name:"Bring factory jobs home",desc:"Rebuild American manufacturing and protect workers.",plus:s=>s.tags.includes("factory"),minus:s=>s.tags.includes("finance")},
+ {id:"drill",name:"Produce more oil and gas",desc:"More drilling and pipelines for cheaper energy.",plus:s=>s.tags.includes("energy"),minus:s=>s.tags.includes("tourism")||s.city>=8},
+ {id:"climate",name:"Clean energy and climate",desc:"Solar, wind, and protecting coasts and parks.",plus:s=>s.tags.includes("tech")||s.tags.includes("tourism"),minus:s=>s.tags.includes("energy")},
+ {id:"tech",name:"Tech jobs and innovation",desc:"Research, startups, and training for future jobs.",plus:s=>s.tags.includes("tech"),minus:s=>s.city<=2},
+ {id:"taxes",name:"Lower taxes on business",desc:"Cut business taxes so companies grow and hire.",plus:s=>s.tags.includes("finance"),minus:s=>s.tags.includes("factory")},
+ {id:"cities",name:"Fix cities: transit and housing",desc:"Trains, buses, and housing people can afford.",plus:s=>s.city>=7,minus:s=>s.city<=3},
+ {id:"rural",name:"Rural hospitals and internet",desc:"Keep clinics open and bring fast internet to the countryside.",plus:s=>s.city<=3,minus:s=>s.city>=8}
+];
+const IS={}; ISSUES.forEach(x=>IS[x.id]=x);
+const PLAT_PLUS=3, PLAT_MINUS=-2, PLAT_BONUS=1.5;
+function platFit(c,s){ // +1 for each plank voters here like, -1 for each they dislike
+  let f=0; (c.plat||[]).forEach(id=>{ const x=IS[id]; if(x.plus(s)) f++; else if(x.minus(s)) f--; }); return f; }
+function platBonus(c,s){ return (c.plat||[]).reduce((n,id)=>n+(IS[id].plus(s)?PLAT_BONUS:0),0); }
 const COLORS = [["#7446c2","Purple"],["#e0621f","Orange"],["#2a8a4f","Green"],["#13868a","Teal"],["#c98a0b","Gold"],["#c23d86","Pink"],["#c8323a","Red"],["#2c63c9","Blue"]];
 const STORE = "road270_v1";
 const TOTAL_EV = 538, WIN = 270;
@@ -583,6 +648,94 @@ const EVENTS = [
   fact:"Since Citizens United v. FEC (2010), Super PACs can spend unlimited money, but they can't work directly with a campaign.",
   opts:[{label:"Welcome the support",inf:2,fx:[["sup","homeRegion",2]]}],
   decline:{label:"Refuse outside money",fx:[["inf",1]],say:"gain 1 influence for standing on principle"}},
+ {id:"tvdebate",kind:"good",title:"Your First TV Close-Up",text:"A national TV network wants a long, live interview. Millions will be watching how you look as much as what you say.",
+  fact:"In 1960, Kennedy and Nixon held the first TV presidential debate. Many radio listeners thought Nixon did well, but TV viewers favored the calm, tanned Kennedy.",
+  opts:[{label:"Hire a TV coach and do it",money:1,fx:[["sup","all",1]]},{label:"Practice with your team",inf:2,fx:[["sup","all",0.5]]}],
+  decline:{label:"Skip the interview",fx:[]}},
+ {id:"recount",kind:"bad",target:"battle",title:"Recount Demanded in {state}",text:"The race in {state} is so close that your rivals say every ballot should be counted again.",
+  fact:"In 2000, Florida was decided by 537 votes. The Supreme Court ended the recount in Bush v. Gore.",
+  opts:[{label:"Send lawyers and volunteers",money:1.5,fx:[]},{label:"Call for calm and patience",inf:3,fx:[]}],
+  decline:{label:"Let it play out",fx:[["sup","target",-3]],say:"lose support in {state}"}},
+ {id:"dewey",kind:"bad",title:"Newspaper Calls the Race Against You",text:"A big newspaper says you have no chance of winning. Your volunteers are discouraged.",
+  fact:"In 1948, the Chicago Daily Tribune printed 'DEWEY DEFEATS TRUMAN' before the votes were counted. Truman won.",
+  opts:[{label:"Rally the troops with a fiery speech",inf:2,fx:[["next",1]]}],
+  decline:{label:"Ignore the headline",fx:[["inf",-1]],say:"lose 1 influence"}},
+ {id:"radio",kind:"good",title:"Radio Talk Show Invitation",text:"A popular radio host invites you to talk directly to listeners in their kitchens and cars.",
+  fact:"Franklin Roosevelt's 'fireside chats' on the radio, starting in 1933, let him speak straight to Americans at home.",
+  opts:[{label:"Go on the show",money:0.5,fx:[["sup","all",0.7]]}],
+  decline:{label:"Pass",fx:[]}},
+ {id:"porch",kind:"good",title:"Campaign From Your Front Porch",text:"Crowds want to visit your hometown to meet you in person.",
+  fact:"In 1896, William McKinley ran a 'front porch campaign,' greeting about 750,000 visitors at his home in Canton, Ohio.",
+  opts:[{label:"Welcome the visitors",inf:1,fx:[["sup","home",4],["sup","homeRegion",1]]}],
+  decline:{label:"Stay on the road",fx:[]}},
+ {id:"debatechal",kind:"good",target:"battle",title:"Debate Challenge in {state}",text:"A rival challenges you to a public debate in {state}.",
+  fact:"In 1858, Abraham Lincoln and Stephen Douglas held seven debates in Illinois. Lincoln lost that Senate race but became famous.",
+  opts:[{label:"Accept the challenge",inf:2,fx:[["sup","target",4]]}],
+  decline:{label:"Decline",fx:[["sup","target",-1]],say:"look afraid and lose some support in {state}"}},
+ {id:"fund",kind:"bad",title:"Questions About a Secret Fund",text:"Reporters say rich supporters gave you money in secret.",
+  fact:"In 1952, Richard Nixon went on TV to explain a political fund. His 'Checkers speech' saved his spot on the ticket.",
+  opts:[{label:"Go on TV and explain everything",inf:3,fx:[["sup","all",0.5]]},{label:"Give the money back",money:2,fx:[]}],
+  decline:{label:"Say 'no comment'",fx:[["sup","all",-2]],say:"lose support in every state"}},
+ {id:"league",kind:"good",target:"battle",title:"Voters' League Forum in {state}",text:"A nonpartisan voter group invites every candidate to a forum in {state}.",
+  fact:"The League of Women Voters was founded in 1920, the same year the 19th Amendment gave women the right to vote.",
+  opts:[{label:"Attend and take questions",money:0.6,fx:[["sup","target",3]]}],
+  decline:{label:"Skip it",fx:[["sup","target",-1]],say:"lose a little support in {state}"}},
+ {id:"civil",kind:"good",target:"battle",title:"Civil Rights Leaders Want to Meet",text:"Community leaders in {state} want to talk about protecting the right to vote.",
+  fact:"The Voting Rights Act of 1965 banned literacy tests and other rules used to keep Black Americans from voting.",
+  opts:[{label:"Hold the meeting and listen",inf:2,fx:[["sup","region",1.5]]}],
+  decline:{label:"Send a staffer instead",fx:[]}},
+ {id:"october",kind:"bad",title:"October Surprise",text:"A shocking news story breaks just weeks before Election Day.",
+  fact:"Big late-breaking stories in the final weeks of a race are called 'October surprises.'",
+  opts:[{label:"Launch a rapid-response team",money:1.5,fx:[]},{label:"Change the subject with big news of your own",inf:3,fx:[]}],
+  decline:{label:"Ride it out",fx:[["sup","all",-1.5]],say:"lose support in every state"}},
+ {id:"landslide",kind:"good",title:"Momentum Is Building",text:"Crowds are bigger and polls are moving your way across the country.",
+  fact:"In 1984, Ronald Reagan won 49 of 50 states, one of the biggest landslides ever.",
+  opts:[{label:"Go on a coast-to-coast tour",money:1.5,fx:[["sup","all",1.2]]}],
+  decline:{label:"Stay focused on key states",fx:[["next",1]],say:"get 1 extra move next turn"}},
+ {id:"disputed",kind:"bad",target:"battle",title:"Disputed Results in {state}",text:"Two groups in {state} each claim their count is the real one.",
+  fact:"In 1876, three Southern states sent disputed results. Congress created a special commission, and Rutherford B. Hayes won by one electoral vote.",
+  opts:[{label:"Ask for an independent count",inf:2,fx:[]}],
+  decline:{label:"Let the politicians sort it out",fx:[["sup","target",-3]],say:"lose support in {state}"}},
+ {id:"mate",kind:"bad",title:"Running Mate Steals the Spotlight",text:"Your running mate gives speeches that sound like they want your job.",
+  fact:"In 1800, Thomas Jefferson tied his own running mate, Aaron Burr. The 12th Amendment (1804) made electors vote separately for president and vice president.",
+  opts:[{label:"Have a private talk",inf:2,fx:[]}],
+  decline:{label:"Let it go",fx:[["inf",-2]],say:"lose 2 influence"}},
+ {id:"ticket",kind:"good",target:"battle",title:"Pick a Running Mate From {state}",text:"A popular leader from {state} would join your ticket as vice president.",
+  fact:"Candidates often 'balance the ticket' by picking a running mate who helps in a key state or region.",
+  opts:[{label:"Announce the pick with a big event",money:1,fx:[["sup","target",4],["sup","region",1]]}],
+  decline:{label:"Pick someone else",fx:[]}},
+ {id:"approve",kind:"good",title:"Run a Positive Ad",text:"Your team made an upbeat ad about your plans instead of attacking anyone.",
+  fact:"Since 2002, federal law has required candidates to say 'I approve this message' in their TV ads.",
+  opts:[{label:"Air it nationwide",money:1.5,fx:[["sup","all",1]]}],
+  decline:{label:"Save the money",fx:[]}},
+ {id:"online",kind:"good",title:"Online Volunteer Army",text:"Thousands sign up online to text and call voters for you.",
+  fact:"Barack Obama's 2008 campaign used social media and email to organize millions of volunteers.",
+  opts:[{label:"Pay for organizing software",money:1,fx:[["sup","tag:tech",1.5],["next",1]]}],
+  decline:{label:"Keep it simple",fx:[]}},
+ {id:"drought",kind:"bad",title:"Drought Hits Farm Country",text:"A dry summer is hurting crops, and farmers want to know your plan.",
+  fact:"Congress passes a 'farm bill' about every five years. It sets farm and food programs and matters a lot to rural voters.",
+  opts:[{label:"Tour farms and announce a plan",money:0.8,fx:[["sup","tag:farm",1]]}],
+  decline:{label:"Stay quiet",fx:[["sup","tag:farm",-1.5]],say:"lose support in farm states"}},
+ {id:"plant",kind:"bad",target:"battle",title:"A Factory Closes in {state}",text:"Hundreds of workers in {state} lose their jobs when a plant shuts down.",
+  fact:"Lost factory jobs were a major issue in 'Rust Belt' states like Michigan, Ohio, Pennsylvania, and Wisconsin in 2016.",
+  opts:[{label:"Visit the workers",money:0.6,fx:[["sup","target",1]]},{label:"Promise a jobs plan",inf:2,fx:[["sup","tag:factory",0.5]]}],
+  decline:{label:"Keep to your schedule",fx:[["sup","target",-3]],say:"lose support in {state}"}},
+ {id:"gas",kind:"bad",title:"Gas Prices Spike",text:"Prices at the pump jump, and drivers are angry.",
+  fact:"In 1979, an oil crisis caused long lines at gas stations, which hurt President Jimmy Carter's re-election.",
+  opts:[{label:"Announce an energy plan",inf:2,fx:[["sup","tag:energy",1]]}],
+  decline:{label:"Blame the market",fx:[["sup","all",-1]],say:"lose support in every state"}},
+ {id:"rides",kind:"good",target:"battle",title:"Help Voters Get to the Polls",text:"Volunteers in {state} offer free rides to polling places.",
+  fact:"The 24th Amendment (1964) banned poll taxes, fees some states charged people to vote in federal elections.",
+  opts:[{label:"Pay for vans and drivers",money:0.8,fx:[["sup","target",3]]}],
+  decline:{label:"Pass",fx:[]}},
+ {id:"unity",kind:"good",title:"Party Unity Dinner",text:"Party leaders who backed other candidates now want to help you.",
+  fact:"In his 1796 Farewell Address, George Washington warned that political parties could divide the country.",
+  opts:[{label:"Host the dinner",inf:1,fx:[["money",2]]}],
+  decline:{label:"Go it alone",fx:[]}},
+ {id:"convention",kind:"good",title:"Your Party's Convention",text:"Your party gathers to officially nominate you, and the whole country is watching.",
+  fact:"Candidates often rise in the polls after their national convention. This is called a 'convention bounce.'",
+  opts:[{label:"Put on a big show",money:1.5,fx:[["sup","all",1.5]]}],
+  decline:{label:"Keep it small",fx:[["sup","all",0.5]],say:"gain a little support anyway"}},
  {id:"elector",kind:"bad",title:"An Elector Wavers",text:"One of your party's electors says they might not vote for you.",
   fact:"In Chiafalo v. Washington (2020), the Supreme Court ruled that states can require electors to vote for the candidate they pledged to.",
   opts:[{label:"Meet with the elector",inf:2,fx:[]}],
@@ -621,7 +774,11 @@ function textColor(hex){ return "#fff"; }
 /* ---------- storage ---------- */
 function loadAll(){ try{ const v=JSON.parse(localStorage.getItem(STORE)||"null"); if(v&&v.games) return v; }catch(e){} return {games:{}}; }
 function saveAll(db){ try{ localStorage.setItem(STORE,JSON.stringify(db)); return true; }catch(e){ toast("This browser couldn't save. Use 'Save to a file' to keep your game."); return false; } }
-function save(){ if(!S) return; const db=loadAll(); db.games[S.id]=S; db.last=S.id; saveAll(db); }
+function save(){ if(!S) return; const db=loadAll();
+  Object.keys(db.games).forEach(k=>{ if(k!==S.id&&db.games[k].hist) db.games[k].hist=null; }); // only the game being played keeps its "back a turn" history
+  db.games[S.id]=S.phase==="done"?{...S,hist:null}:S; db.last=S.id;
+  if(!saveAllQuiet(db)){ db.games[S.id]={...S,hist:(S.hist||[]).slice(-3)}; saveAll(db); } }
+function saveAllQuiet(db){ try{ localStorage.setItem(STORE,JSON.stringify(db)); return true; }catch(e){ return false; } }
 
 /* ---------- state ---------- */
 let S=null, sel=null, view="polls";
@@ -646,8 +803,8 @@ function fieldCost(c){ return r1(1.0*pm(c,"fieldCost",null,1)); }
 function fieldGrow(c){ return pm(c,"fieldGrow",null,1.5); }
 function fundAmt(c,s){ return r1((0.6+0.04*s.pop)*pm(c,"fund",s,1)); }
 function gainMul(c,s){ return pm(c,"gainMul",s,1); }
-function rallyGain(c,s){ return (5+pm(c,"rallyGain",s,0))*gainMul(c,s); }
-function adGain(c,s){ return 6*gainMul(c,s); }
+function rallyGain(c,s){ return (5+pm(c,"rallyGain",s,0)+platBonus(c,s))*gainMul(c,s); }
+function adGain(c,s){ return (6+platBonus(c,s))*gainMul(c,s); }
 function rallyInf(c){ return 1+pm(c,"rallyInf",null,0); }
 function income(c){ return 2.5+pm(c,"income",null,0); }
 function infIncome(c){ return Math.max(0,1+pm(c,"inf",null,0)); }
@@ -713,7 +870,7 @@ function renderSaves(){
 function newGame(){
   const rows=setupRows.map((r,i)=>({...r, group:(r.group||"").trim()||("Group "+(i+1)), name:(r.name||"").trim()||("Candidate "+(i+1))}));
   const colors=rows.map(r=>r.color); if(new Set(colors).size<colors.length){ $("setupMsg").textContent="Give each candidate a different color."; return; }
-  S={v:1,id:"g"+Date.now().toString(36), name:($("gName").value||"").trim()||"My campaign", turns:+$("gTurns").value, turn:1, cur:0,
+  S={v:2,id:"g"+Date.now().toString(36), name:($("gName").value||"").trim()||"My campaign", turns:+$("gTurns").value, turn:1, cur:0,
      seed:String(Math.floor(Math.random()*1e9)), rs:Math.floor(Math.random()*1e9), phase:"event", log:[], updated:Date.now(),
      cands:rows.map(r=>({group:r.group,name:r.name,color:r.color,party:r.party,home:r.home,money:12+pm({party:r.party},"startMoney",null,0),inf:5,actions:3,nextMod:0,field:{},done:{}})),
      sup:{}, deck:[], dp:0, ev:null, undo:null, debates:{}};
@@ -737,7 +894,63 @@ function newGame(){
 function isDebate(t){ return [3,6,9].includes(t) && t<=S.turns; }
 function beginTurn(){
   const c=cand(); c.actions=Math.max(1,3+(c.nextMod||0)); c.nextMod=0; c.done={};
-  S.undo=null; S.phase="event"; drawEvent(); save(); render();
+  S.undo=null;
+  if(S.v>=2 && !c.plat){ S.phase="platform"; save(); render(); return; }
+  S.phase="event"; drawEvent(); pushHist(); save(); render();
+}
+/* ---------- platform ---------- */
+let platPick=[];
+function stList(f){ const a=STATES.filter(f); return {txt:a.map(s=>s.a).join(", "), ev:a.reduce((n,s)=>n+s.ev,0)}; }
+function showPlatform(){
+  const c=cand();
+  $("platBody").innerHTML='<div class="eyebrow" style="margin-bottom:6px">'+esc(c.name)+' · '+esc(c.group)+'</div><h2 style="font-size:1.8rem;margin:0 0 6px">Choose your platform</h2>'+
+    '<p style="margin:0 0 6px">Pick <b>2 issues</b> to run on. Voters in states that care about an issue will like you more, but some states will like you less. All campaign long, rallies and TV ads work better in states that like your issues.</p>'+
+    '<p class="note" style="margin:0 0 12px"><b>Real-world connection:</b> Each party writes a <b>platform</b> at its national convention. Each issue in it is called a <b>plank</b>.</p>'+
+    '<div class="plats">'+ISSUES.map(x=>{ const p=stList(x.plus), m=stList(s=>!x.plus(s)&&x.minus(s)), on=platPick.includes(x.id);
+      return '<button class="plat'+(on?' on':'')+'" data-plat="'+x.id+'" aria-pressed="'+on+'"><b>'+(on?'✓ ':'')+esc(x.name)+'</b><span>'+esc(x.desc)+'</span>'+
+        '<span class="pl good">Popular in: '+p.txt+' <em>('+p.ev+' EV)</em></span><span class="pl bad">Unpopular in: '+(m.txt||'none')+(m.ev?' <em>('+m.ev+' EV)</em>':'')+'</span></button>'; }).join("")+'</div>'+
+    '<div class="row" style="margin-top:14px;justify-content:space-between;align-items:center"><span class="note">'+platPick.length+' of 2 picked</span>'+
+    '<button class="btn primary" id="platGo"'+(platPick.length===2?'':' disabled')+'>Announce my platform →</button></div>'+backBtn();
+  const d=$("platDlg"); if(!d.open) d.showModal();
+}
+function choosePlatform(){
+  if(platPick.length!==2) return;
+  const c=cand(), ci=S.cur; c.plat=platPick.slice(); platPick=[];
+  let up=0, down=0;
+  STATES.forEach(s=>{ c.plat.forEach(id=>{ const x=IS[id]; if(x.plus(s)){ addSup(ci,s.a,PLAT_PLUS,true); up++; } else if(x.minus(s)){ addSup(ci,s.a,PLAT_MINUS,false); down++; } }); });
+  logIt(c.name+" announces a platform: "+c.plat.map(id=>IS[id].name).join(" and ")+".",ci);
+  $("platDlg").close();
+  toast(c.name+"'s platform is set. Now the event card!");
+  S.phase="event"; drawEvent(); pushHist(); save(); render();
+}
+
+/* ---------- go back a turn ---------- */
+const HIST_MAX=12;
+function pushHist(){   // remember how the game looked at the start of this candidate's turn
+  const h=S.hist||[]; S.hist=null;
+  const copy=JSON.stringify({...S,undo:null,hist:null});
+  h.push(copy); if(h.length>HIST_MAX) h.splice(0,h.length-HIST_MAX);
+  S.hist=h;
+}
+function canGoBack(){
+  if(!S||!S.hist||S.phase==="done") return false;
+  const inTurn=S.phase==="event"||S.phase==="act";
+  return S.hist.length>=(inTurn?2:1);
+}
+function prevName(){ const inTurn=S.phase==="event"||S.phase==="act"; try{ const g=JSON.parse(S.hist[S.hist.length-(inTurn?2:1)]); return g.cands[g.cur].name; }catch(e){ return "the last candidate"; } }
+function backLabel(){ return "← Back to "+prevName()+"'s turn"; }
+function backBtn(){ return canGoBack()?'<button class="btn sm" id="backBtn" style="margin-top:8px;width:100%">'+esc(backLabel())+'</button>':''; }
+function armBack(b){ if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent="Click again to go back"; setTimeout(()=>{ if(b.isConnected){ b.dataset.armed=""; b.textContent=backLabel(); } },3000); return; } goBack(); }
+function goBack(){
+  if(!canGoBack()){ toast("There's no earlier turn saved to go back to."); return; }
+  const inTurn=S.phase==="event"||S.phase==="act";
+  const idx=S.hist.length-(inTurn?2:1);
+  const keep=S.hist.slice(0,idx+1);
+  ["evDlg","debDlg","teachDlg","platDlg"].forEach(id=>{ if($(id).open) $(id).close(); }); platPick=[];
+  S=JSON.parse(keep[idx]); S.hist=keep; S.undo=null; sel=null;
+  logIt("Teacher went back to the start of "+cand().name+"'s turn.",S.cur);
+  save(); render();
+  toast("Back to the start of "+cand().name+"'s turn (turn "+S.turn+").");
 }
 function drawEvent(){
   if(S.dp>=S.deck.length){ S.deck=shuffle(EVENTS.map(e=>e.id),rand); S.dp=0; }
@@ -792,6 +1005,22 @@ function doAction(kind,a){
   else if(kind==="fund"){ const g=fundAmt(c,s); c.money=Math.round((c.money+g)*10)/10; logIt(c.name+" raises "+money(g)+" at a fundraiser in "+s.n+".",ci); }
   save(); render();
 }
+/* ---------- influence move: once per turn, 1 influence = +3 points in one state ---------- */
+const INF_PTS=3; let infN=1;
+function boostShare(ci,a,d){ // raise one candidate's share by d (0.03 = 3 points); everyone else shrinks evenly
+  const v=S.sup[a], T=v.reduce((x,y)=>x+y,0), sh=v.map(x=>x/T), mine=Math.min(0.95,sh[ci]+d), k=(1-mine)/Math.max(1e-6,1-sh[ci]);
+  S.sup[a]=sh.map((x,i)=>(i===ci?mine:x*k)*T); }
+function infMove(a,n){
+  const c=cand(), s=BY[a], ci=S.cur;
+  if(S.phase!=="act") return;
+  if(c.done.inf){ toast("You already used your influence move this turn (in "+BY[c.done.inf].n+")."); return; }
+  n=Math.floor(n); if(n<1||n>c.inf){ toast("You don't have that much influence."); return; }
+  const was=pollShares(a)[ci]*100;
+  snapshot(); c.inf-=n; boostShare(ci,a,INF_PTS*n/100); c.done.inf=a; infN=1;
+  const now=pollShares(a)[ci]*100;
+  logIt(c.name+" spends "+n+" influence in "+s.n+" (+"+(INF_PTS*n)+" points).",ci);
+  save(); render(); toast(c.name+" in "+s.n+": "+was.toFixed(1)+"% → "+now.toFixed(1)+"%");
+}
 function undo(){ if(!S.undo) return; const keep=S.undo; S=JSON.parse(keep); S.undo=null; save(); render(); toast("Last move undone."); }
 
 /* ---------- event dialog ---------- */
@@ -809,18 +1038,52 @@ function showEvent(){
     '<div class="fact"><b>Real-world connection:</b> '+esc(e.fact)+'</div></div>'+
     '<div class="evopts">'+e.opts.map(opt).join("")+
     '<button class="evopt decline" data-opt="d"><b>'+esc(evText(e.decline.label))+'</b><span>'+(e.decline.say?"You "+esc(evText(e.decline.say))+".":"Nothing happens.")+'</span></button></div>'+
-    '<p class="note" style="margin:12px 0 0">You have '+money(c.money)+' and '+c.inf+' influence.</p>';
+    '<p class="note" style="margin:12px 0 0">You have '+money(c.money)+' and '+c.inf+' influence.</p>'+backBtn();
   const d=$("evDlg"); if(!d.open) d.showModal();
 }
 function resolveEvent(k){
+  if(!S.ev) return;
   const e=EVENTS.find(x=>x.id===S.ev.id), c=cand(), ci=S.cur, tgt=S.ev.target;
-  if(k==="d"){ applyFx(e.decline.fx,ci,tgt); logIt(c.name+": "+evText(e.title)+". "+(e.decline.say?"Let it happen: "+evText(e.decline.say)+".":"Passed."),ci); }
+  const before={money:c.money,inf:c.inf,actions:c.actions,next:c.nextMod||0,poll:STATES.map(s=>pollShares(s.a)[ci])};
+  let choice, paid="", pm0=0, pf0=0;
+  if(k==="d"){ choice=e.decline.label; applyFx(e.decline.fx,ci,tgt); logIt(c.name+": "+evText(e.title)+". "+(e.decline.say?"Let it happen: "+evText(e.decline.say)+".":"Passed."),ci); }
   else { const o=e.opts[+k]; const m=o.money||0, f=infCost(c,o.inf);
     if(c.money+1e-9<m||c.inf<f) return;
+    choice=o.label; pm0=m; pf0=f; paid=(m?money(m):"")+(m&&f?" and ":"")+(f?f+" influence":"");
     c.money=Math.round((c.money-m)*10)/10; c.inf-=f; applyFx(o.fx,ci,tgt);
     logIt(c.name+": "+evText(e.title)+". "+evText(o.label)+".",ci); }
-  S.ev=null; S.phase="act"; $("evDlg").close(); save(); render();
+  S.ev=null; S.phase="act"; save(); render();
+  showEventResult(e,c,ci,tgt,choice,paid,before,pm0,pf0);
 }
+/* after a card is played, show the group exactly what happened */
+function showEventResult(e,c,ci,tgt,choice,paid,before,pm0,pf0){
+  const lines=[];
+  if(paid) lines.push('<li>You paid <b>'+esc(paid)+'</b>.</li>');
+  const dmFx=Math.round((c.money-before.money+pm0)*10)/10;
+  if(Math.abs(dmFx)>=0.05) lines.push('<li>'+(dmFx>0?'You gain <b>'+money(dmFx)+'</b>.':'You lose <b>'+money(-dmFx)+'</b>.')+'</li>');
+  const di=c.inf-before.inf+pf0;
+  if(di) lines.push('<li>'+(di>0?'You gain <b>'+di+' influence</b>.':'You lose <b>'+(-di)+' influence</b>.')+'</li>');
+  const da=c.actions-before.actions;
+  if(da) lines.push('<li>'+(da>0?'You get <b>'+da+' extra move'+(da>1?'s':'')+'</b> this turn.':'You lose <b>'+(-da)+' move'+(da<-1?'s':'')+'</b> this turn.')+'</li>');
+  const dn=(c.nextMod||0)-before.next;
+  if(dn) lines.push('<li>'+(dn>0?'You get <b>'+dn+' extra move'+(dn>1?'s':'')+'</b> next turn.':'You lose <b>'+(-dn)+' move'+(dn<-1?'s':'')+'</b> next turn.')+'</li>');
+  // poll changes for this candidate
+  const ch=STATES.map((s,i)=>({s,d:(pollShares(s.a)[ci]-before.poll[i])*100,now:pollShares(s.a)[ci]*100,was:before.poll[i]*100})).filter(x=>Math.abs(x.d)>=0.05);
+  if(ch.length===1){ const x=ch[0]; lines.push('<li>Your support in <b>'+esc(x.s.n)+'</b> goes '+(x.d>0?'up':'down')+': '+x.was.toFixed(1)+'% → <b>'+x.now.toFixed(1)+'%</b>.</li>'); }
+  else if(ch.length>1){ const up=ch.filter(x=>x.d>0).length, down=ch.length-up;
+    const big=ch.slice().sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,3).map(x=>esc(x.s.n)+' '+(x.d>0?'+':'')+x.d.toFixed(1)).join(', ');
+    lines.push('<li>Your support goes '+(up&&down?'up in '+up+' and down in '+down:up?'<b>up</b> in '+up:'<b>down</b> in '+down)+' state'+(ch.length>1?'s':'')+'. Biggest changes: '+big+' points.</li>'); }
+  const good=lines.length&&!lines.some(l=>/lose|down/.test(l))||(!lines.length);
+  if(!lines.length||(paid&&lines.length===1)) lines.push('<li>'+(e.kind==="bad"?'You stopped the trouble. <b>No harm done.</b>':'Nothing else changes.')+'</li>');
+  const pr=projection();
+  $("evBody").innerHTML='<div class="eyebrow" style="margin-bottom:14px">'+esc(c.name)+' · event result</div>'+
+    '<div class="evcard '+(good?'good':'bad')+'"><span class="kind">'+(good?'Result':'Result: setback')+'</span><h2>'+esc(evText2(e.title,tgt))+'</h2>'+
+    '<p><b>Your choice:</b> '+esc(evText2(choice,tgt))+'</p><ul style="margin:6px 0 4px;padding-left:20px;font-size:1.05rem;line-height:1.5">'+lines.join("")+'</ul></div>'+
+    '<p class="note" style="margin:12px 0 0">You now have '+money(c.money)+', '+c.inf+' influence, and '+c.actions+' move'+(c.actions===1?'':'s')+' this turn. Polls give you '+pr.ev[ci]+' electoral votes.</p>'+
+    '<div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn primary" id="evDone">Start campaigning →</button></div>';
+  const d=$("evDlg"); if(!d.open) d.showModal();
+}
+function evText2(t,tgt){ return String(t).replace(/\{state\}/g, tgt?BY[tgt].n:"a key state"); }
 
 /* ---------- debate ---------- */
 let debAll=false;
@@ -845,14 +1108,43 @@ function resolveDebate(v){
 }
 
 /* ---------- teacher tools ---------- */
+let tState=null, tCand=0, tTier="Likely", tOpenState=false;
+const TIER_M={"Toss-up":1,"Leans":4,"Likely":7.5,"Safe":15};
+/* teacher sets who leads a state, and by how much, in the polls */
+function setControl(a,ci,tier){
+  const v=S.sup[a], T=v.reduce((x,y)=>x+y,0), n=v.length;
+  const others=v.map((x,i)=>i===ci?0:Math.max(0.5,x)), os=others.reduce((x,y)=>x+y,0);
+  const o=others.map(x=>x/os), oMax=Math.max(...o.filter((x,i)=>i!==ci));
+  const target=TIER_M[tier];
+  const apply=m=>{ const w=(oMax+m)/(1+oMax); S.sup[a]=v.map((x,i)=>Math.max(0.01,(i===ci?w:(1-w)*o[i])*T)); };
+  // search for the true margin that makes the displayed poll match the chosen rating
+  let lo=-0.1, hi=0.6;
+  for(let k=0;k<40;k++){ const mid=(lo+hi)/2; apply(mid); const p=pollShares(a), L=lead(p);
+    const pm=L.first===ci?L.margin:-(p[L.first]-p[ci])*100; if(pm<target) lo=mid; else hi=mid; }
+  apply(hi);
+}
 function showTeach(){
-  $("teachBody").innerHTML='<h2 style="font-size:1.5rem">Teacher tools</h2><p class="note" style="margin:6px 0 0">Reward a correct answer, fix a mistake, or give a struggling group a boost. Changes save right away.</p>'+
-    '<div class="adj">'+S.cands.map((c,i)=>'<div class="adjrow"><div><span class="dot" style="background:'+c.color+'"></span> <b>'+esc(c.name)+'</b><div class="note num">'+money(c.money)+' · '+c.inf+' influence</div></div>'+
-      '<div class="grp"><button class="btn sm" data-adj="'+i+'" data-k="money" data-d="-1">−$1M</button><button class="btn sm" data-adj="'+i+'" data-k="money" data-d="1">+$1M</button></div>'+
-      '<div class="grp"><button class="btn sm" data-adj="'+i+'" data-k="inf" data-d="-1">−1 inf.</button><button class="btn sm" data-adj="'+i+'" data-k="inf" data-d="1">+1 inf.</button></div></div>').join("")+'</div>'+
+  if(sel) tState=sel; if(!tState||!BY[tState]) tState=STATES[0].a;
+  if(tCand>=S.cands.length) tCand=0;
+  const num=(i,k,v,step)=>'<input type="number" class="tnum" data-set="'+i+'" data-k="'+k+'" value="'+v+'" step="'+step+'" min="0" aria-label="'+k+'">';
+  const pc=pollCall(tState), lead0=S.cands[pc.L.first];
+  $("teachBody").innerHTML='<h2 style="font-size:1.5rem">Teacher tools</h2><p class="note" style="margin:6px 0 0">Reward a correct answer, fix a mistake, or give a struggling group a boost. Type a number or use the buttons. Changes save right away.</p>'+
+    '<div class="adj">'+S.cands.map((c,i)=>'<div class="adjrow"><div><span class="dot" style="background:'+c.color+'"></span> <b>'+esc(c.name)+'</b><span class="note">'+esc(c.group)+(i===S.cur&&(S.phase==="act"||S.phase==="event")?' · <b>their turn</b>':'')+'</span></div>'+
+      '<div class="grp"><small class="note">$M</small><button class="btn sm" data-adj="'+i+'" data-k="money" data-d="-1">−1</button>'+num(i,"money",c.money,0.1)+'<button class="btn sm" data-adj="'+i+'" data-k="money" data-d="1">+1</button></div>'+
+      '<div class="grp"><small class="note">Inf.</small><button class="btn sm" data-adj="'+i+'" data-k="inf" data-d="-1">−1</button>'+num(i,"inf",c.inf,1)+'<button class="btn sm" data-adj="'+i+'" data-k="inf" data-d="1">+1</button></div>'+
+      '<div class="grp"><small class="note">Moves</small>'+num(i,"actions",c.actions,1)+'</div></div>').join("")+'</div>'+
+    '<h3 style="font-size:1.1rem;margin:16px 0 6px">State control</h3>'+
+    '<p class="note" style="margin:0 0 8px">Give a state to a candidate. The map and the polls update right away, and election night counts it. Tip: you can also click a state on the map and use the ✎ Teacher box under its polls.</p>'+
+    '<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">'+
+      '<select id="tState" class="tsel">'+STATES.slice().sort((x,y)=>x.n.localeCompare(y.n)).map(x=>'<option value="'+x.a+'"'+(x.a===tState?' selected':'')+'>'+esc(x.n)+' ('+x.ev+')</option>').join("")+'</select>'+
+      '<select id="tCand" class="tsel">'+S.cands.map((c,i)=>'<option value="'+i+'"'+(i===tCand?' selected':'')+'>'+esc(c.name)+'</option>').join("")+'</select>'+
+      '<select id="tTier" class="tsel">'+["Safe","Likely","Leans","Toss-up"].map(t=>'<option'+(t===tTier?' selected':'')+'>'+t+'</option>').join("")+'</select>'+
+      '<button class="btn sm primary" id="tApply">Set state</button></div>'+
+    '<p class="note" style="margin:6px 0 0">Right now: <b>'+esc(BY[tState].n)+'</b> is '+(pc.tier==="Toss-up"?'a toss-up':pc.tier+' '+esc(lead0.name))+' ('+S.cands.map((c,i)=>esc(c.name)+' '+(pc.p[i]*100).toFixed(0)+'%').join(', ')+').</p>'+
     '<label class="row" style="margin-top:12px;gap:8px;font-weight:700"><input type="checkbox" id="coachOn"'+(S.coach?" checked":"")+' style="width:18px;height:18px"> Show coach tips to students</label>'+
     '<div class="row" style="margin-top:14px;justify-content:space-between">'+
-      (S.phase==="act"||S.phase==="event"?'<button class="btn sm" id="skipTurn">Skip to the next candidate</button>':'<span></span>')+
+      (S.phase==="act"||S.phase==="event"||S.phase==="platform"?'<button class="btn sm" id="skipTurn">Skip this group\'s turn</button>':'<span></span>')+
+      (canGoBack()?'<button class="btn sm" id="teachBack">'+esc(backLabel())+'</button>':'')+
       '<button class="btn primary" id="teachClose">Done</button></div>';
   const d=$("teachDlg"); if(!d.open) d.showModal();
 }
@@ -925,26 +1217,41 @@ function render(){
   S.cands.map((c,i)=>({c,i,ev:pr.ev[i]})).sort((a,b)=>b.ev-a.ev).forEach(x=>{ h+='<i style="width:'+(x.ev/TOTAL_EV*100)+'%;background:'+x.c.color+'" title="'+esc(x.c.name)+': '+x.ev+'"></i>'; });
   h+='<i style="width:'+(pr.toss/TOTAL_EV*100)+'%;background:repeating-linear-gradient(45deg,#cdc6b6 0 4px,#e7e1d3 4px 8px)" title="Toss-up: '+pr.toss+'"></i><span class="mid"></span>';
   $("raceBar").innerHTML=h;
-  $("raceMini").innerHTML='<div class="racebar">'+h+'</div><div class="racekey" style="margin-top:4px">'+S.cands.map((c,i)=>'<span><span class="dot" style="background:'+c.color+'"></span> '+esc(c.name)+' <b class="num">'+pr.ev[i]+'</b></span>').join("")+'<span class="muted">Toss-up <b class="num">'+pr.toss+'</b> · 270 to win</span></div>';
+  $("raceMini").innerHTML='<div class="racebar">'+h+'</div><div class="racekey" style="margin-top:4px">'+S.cands.map((c,i)=>'<span><span class="dot" style="background:'+c.color+'"></span> '+esc(c.name)+' <b class="num">'+pr.ev[i]+'</b></span>').join("")+'<span class="muted">Toss-up <b class="num">'+pr.toss+'</b> · 270 to win</span></div><div class="racekey popkey" style="margin-top:2px">'+popHTML()+'</div>';
+  $("popKey").innerHTML=popHTML();
   $("raceKey").innerHTML=S.cands.map((c,i)=>'<span><span class="dot" style="background:'+c.color+'"></span> '+esc(c.name)+' <b class="num">'+pr.ev[i]+'</b></span>').join("")+'<span class="muted">Toss-up <b class="num">'+pr.toss+'</b></span>';
   paintMap(); renderNow(); renderState(); renderCands(); renderLog();
   if(S.phase==="event" && S.ev) showEvent();
+  if(S.phase==="platform") showPlatform();
   if(S.phase==="debate") showDebate();
 }
+/* national popular vote from the polls: each state's poll weighted by how many people live there */
+function popPoll(){ const n=S.cands.length, v=Array(n).fill(0); let t=0;
+  STATES.forEach(s=>{ const p=pollShares(s.a); p.forEach((x,i)=>v[i]+=x*s.pop); t+=s.pop; });
+  return v.map(x=>x/t*100); }
+function popHTML(){ const pv=popPoll(), order=pv.map((x,i)=>i).sort((a,b)=>pv[b]-pv[a]), lead=order[0], m=pv[lead]-pv[order[1]];
+  return '<span class="pvlab">Popular vote:</span><span class="pvlead"><span class="dot" style="background:'+S.cands[lead].color+'"></span> '+esc(S.cands[lead].name)+' <b class="num">'+pv[lead].toFixed(1)+'%</b></span>'+
+    '<span class="muted">'+(m<1?'too close to call':'leads by '+m.toFixed(1)+' pts')+'</span>'; }
+function turnOrder(){ // who has gone this round, who is up, who is next
+  return '<div class="order" aria-label="Turn order this round"><small>Round '+S.turn+':</small>'+S.cands.map((c,i)=>'<span class="'+(i<S.cur?'done':i===S.cur?'now':'')+'" style="--c:'+c.color+'">'+(i<S.cur?'✓ ':i===S.cur?'▶ ':'')+esc(c.name)+'</span>').join("")+'</div>'; }
 function renderNow(){
+  const tb=$("topBack"); if(tb){ tb.disabled=!canGoBack(); }
   const box=$("nowCard");
   if(S.phase==="ready"||S.phase==="done"){
     box.innerHTML='<div class="eyebrow">'+(S.phase==="done"?"The votes are in":"The campaign is over")+'</div><h2 style="font-size:1.4rem;margin:4px 0 10px">'+(S.phase==="done"?"See the results again":"Election Night")+'</h2>'+
       '<p class="note">Polls are only estimates. On election night, real votes are counted state by state as polls close from east to west.</p>'+
-      '<button class="btn gold" id="goNight" style="width:100%;font-size:1.1rem">'+(S.phase==="done"?"Replay election night":"Start Election Night")+'</button>';
+      '<button class="btn gold" id="goNight" style="width:100%;font-size:1.1rem">'+(S.phase==="done"?"Replay election night":"Start Election Night")+'</button>'+(S.phase==="ready"?backBtn():"");
     return;
   }
   const c=cand(), pips=Array.from({length:Math.max(3,c.actions)},(_,k)=>'<i class="'+(k<c.actions?"on":"")+'"></i>').join("");
   box.innerHTML='<div class="now"><div class="badge" style="background:'+c.color+'">'+esc((c.name.match(/\b\w/g)||["?"]).slice(0,2).join("").toUpperCase())+'</div><div><div class="eyebrow">Now campaigning · '+esc(c.group)+'</div><h2>'+esc(c.name)+'</h2><div class="note">'+PARTIES[c.party].name+' · Home: '+BY[c.home].n+'</div></div></div>'+
+    turnOrder()+
     '<div class="stats"><div class="stat"><small>Money</small><b>'+money(c.money)+'</b></div><div class="stat"><small>Influence</small><b>'+c.inf+'</b></div><div class="stat"><small>Moves left</small><div class="pips">'+pips+'</div></div></div>'+
-    (S.phase==="event"?'<p class="note" style="margin:10px 0 0">Resolve the event card to start campaigning.</p><button class="btn sm" id="reopenEv" style="margin-top:6px">Show the event card</button>':
-    '<p class="note" style="margin:10px 0 8px">'+(c.actions?"Click a state on the map, then choose a move.":"No moves left. End your turn.")+'</p>'+
-    '<div class="turnctl"><button class="btn" id="undoBtn"'+(S.undo?"":" disabled")+'>Undo last move</button><button class="btn primary" id="endBtn">End turn →</button></div>'+
+    (S.phase==="platform"?'<p class="note" style="margin:10px 0 0">Pick 2 issues for your platform to start.</p><button class="btn sm" id="reopenPlat" style="margin-top:6px">Show the platform choices</button>'+backBtn():
+    S.phase==="event"?'<p class="note" style="margin:10px 0 0">Resolve the event card to start campaigning.</p><button class="btn sm" id="reopenEv" style="margin-top:6px">Show the event card</button>'+backBtn():
+    '<p class="note" style="margin:10px 0 8px">'+(c.actions?"Click a state on the map, then choose a move.":"No moves left. End your turn.")+
+      '<br><b>Influence move:</b> '+(c.done.inf?'used in '+esc(BY[c.done.inf].n):c.inf>0?'ready (1 influence = +3 points in a state)':'no influence to spend')+'</p>'+
+    '<div class="turnctl"><button class="btn" id="undoBtn"'+(S.undo?"":" disabled")+'>Undo last move</button><button class="btn primary" id="endBtn">End turn →</button></div>'+backBtn()+
     (S.coach&&c.actions>0?'<div class="coach"><b>Coach tip:</b><span>'+coachTip(c)+'</span><button id="hideCoach">Hide tips</button></div>':''));
 }
 /* a suggestion for the candidate whose turn it is, based on the current polls */
@@ -972,12 +1279,29 @@ function renderState(){
     '<div><small>Voters</small>'+cityWord+'</div><div><small>Economy</small>'+(s.tags.length?s.tags.map(t=>TAGNAME[t]).join(", "):"Mixed")+'</div></div>'+
     (s.a==="ME"||s.a==="NE"?'<p class="note" style="margin:0 0 8px"><b>Splits its votes.</b> The statewide winner gets 2 electoral votes. Each congressional district awards 1 more.</p>':'')+
     (s.a==="DC"?'<p class="note" style="margin:0 0 8px"><b>Not a state</b>, but the 23rd Amendment (1961) gives D.C. 3 electoral votes.</p>':'')+
+    (S.v>=2?'<p class="note" style="margin:0 0 8px"><b>Voters here like:</b> '+(ISSUES.filter(x=>x.plus(s)).map(x=>esc(x.name)).join(", ")||"no issue in particular")+'</p>':'')+
     '<div class="verdict">Poll: '+(call.tier==="Toss-up"?"Toss-up":call.tier+" "+esc(S.cands[call.L.first].name))+' <span class="muted">(margin '+call.L.margin.toFixed(1)+' pts, ± 2.5)</span></div>'+
     '<div class="polls">'+order.map(i=>'<div class="pollrow"><span class="who" title="'+esc(S.cands[i].name)+'">'+esc(S.cands[i].name)+(S.cands[i].field[sel]?' <span class="dot" style="background:'+S.cands[i].color+';width:9px;height:9px" title="Field office"></span>':'')+'</span><div class="pollbar"><i style="width:'+(call.p[i]*100)+'%;background:'+S.cands[i].color+'"></i></div><b class="num">'+(call.p[i]*100).toFixed(1)+'%</b></div>').join("")+'</div>'+
     (Object.values(S.cands).some(c=>c.field[sel])?'<p class="note" style="margin:0">A small dot means that candidate has a field office here.</p>':'');
+  if(S.phase!=="done"){
+    const cur=call.L.first;
+    h+='<details class="tctl" id="tctlState"'+(tOpenState?' open':'')+'><summary>✎ Teacher: change who leads '+esc(s.n)+'</summary>'+
+      '<div class="tctlbody"><label class="note">Give it to <select id="sCand" class="tsel">'+S.cands.map((c,i)=>'<option value="'+i+'"'+(i===cur?' selected':'')+'>'+esc(c.name)+'</option>').join("")+'</select></label>'+
+      '<div class="tiers">'+["Safe","Likely","Leans","Toss-up"].map(t=>'<button class="btn sm" data-tier="'+t+'">'+t+'</button>').join("")+'</div>'+
+      '<p class="note" style="margin:6px 0 0">Click a rating to set it. The map, polls, and election night all update.</p></div></details>';
+  }
   if(S.phase==="act"){
     const c=cand(), dis=k=>(c.actions<=0||c.done[k+"|"+sel])?" disabled":"";
     const fc=fieldCost(c), has=c.field[sel];
+    if(c.plat){ const likes=c.plat.filter(id=>IS[id].plus(s)), hates=c.plat.filter(id=>!IS[id].plus(s)&&IS[id].minus(s));
+      h+=likes.length?'<p class="fit good">✓ Your platform plays well here ('+likes.map(id=>esc(IS[id].name)).join(", ")+'). Rallies and ads win extra support.</p>':
+        hates.length?'<p class="fit bad">✗ Voters here dislike part of your platform ('+hates.map(id=>esc(IS[id].name)).join(", ")+').</p>':''; }
+    const used=c.done.inf, mx=c.inf; infN=Math.max(1,Math.min(infN,mx||1));
+    h+='<div class="infmove" title="Influence move: once per turn, does not use a move. 1 influence = +3 points of support here.">'+
+      (used?'<span class="inflab">Influence move used in '+esc(BY[used].a)+'</span>':
+       mx<1?'<span class="inflab">Influence move: no influence left</span>':
+       '<span class="inflab">Influence <small>(1 = +3 pts)</small></span><button class="ib" id="infMinus"'+(infN<=1?' disabled':'')+' aria-label="Less influence">−</button><b class="infn">'+infN+'</b><button class="ib" id="infPlus"'+(infN>=mx?' disabled':'')+' aria-label="More influence">+</button>'+
+       '<button class="ib go" id="infGo">Spend → +'+(INF_PTS*infN)+'</button>')+'</div>';
     h+='<div class="actions">'+
       '<button class="act" data-act="rally"'+dis("rally")+(c.money<rallyCost(c,s)?" disabled":"")+'><b>Hold a rally</b><span><span class="cost">'+money(rallyCost(c,s))+'</span> · support up, +'+rallyInf(c)+' influence</span></button>'+
       '<button class="act" data-act="ads"'+dis("ads")+(c.money<adCost(c,s)?" disabled":"")+'><b>Buy TV ads</b><span><span class="cost">'+money(adCost(c,s))+'</span> · big support boost</span></button>'+
@@ -988,9 +1312,11 @@ function renderState(){
   box.innerHTML=h;
 }
 function renderCands(){
-  const pr=projection();
-  $("cands").innerHTML=S.cands.map((c,i)=>'<div class="cc'+((S.phase==="act"||S.phase==="event")&&i===S.cur?" on":"")+'" style="--c:'+c.color+'"><h3>'+esc(c.name)+'</h3><div class="sub">'+esc(c.group)+' · '+PARTIES[c.party].name+' · '+BY[c.home].a+'</div>'+
-    '<div class="nums"><span>Money <b>'+money(c.money)+'</b></span><span>Influence <b>'+c.inf+'</b></span><span>Projected <b>'+pr.ev[i]+' EV</b></span><span>Field offices <b>'+Object.keys(c.field).length+'</b></span></div></div>').join("");
+  const pr=projection(), pvAll=popPoll(), pvLead=pvAll.indexOf(Math.max(...pvAll));
+  $("cands").innerHTML=S.cands.map((c,i)=>'<div class="cc'+((S.phase==="act"||S.phase==="event"||S.phase==="platform")&&i===S.cur?" on":"")+'" style="--c:'+c.color+'"><h3>'+esc(c.name)+'</h3><div class="sub">'+esc(c.group)+' · '+PARTIES[c.party].name+' · '+BY[c.home].a+'</div>'+
+    '<div class="nums"><span>Money <b>'+money(c.money)+'</b></span><span>Influence <b>'+c.inf+'</b></span><span>Projected <b>'+pr.ev[i]+' EV</b></span><span>Popular vote <b>'+pvAll[i].toFixed(1)+'%</b>'+(i===pvLead?' ★':'')+'</span><span>Field offices <b>'+Object.keys(c.field).length+'</b></span></div>'+
+    (c.plat?'<div class="cplat">Platform: '+c.plat.map(id=>esc(IS[id].name)).join(" · ")+'</div>':'')+
+    (S.phase!=="done"?'<button class="btn sm cedit" data-edit="'+i+'">✎ Edit money, influence, moves</button>':'')+'</div>').join("");
 }
 function renderLog(){
   $("log").innerHTML=S.log.slice(0,60).map(l=>'<div style="border-color:'+(l.c==null?"var(--line)":S.cands[l.c].color)+'"><span class="muted">T'+l.turn+'</span> '+esc(l.t)+'</div>').join("");
@@ -1091,6 +1417,7 @@ function finishNight(){
       '</ul></div>'+
       '<div class="card"><h3 style="font-size:1.1rem;margin-bottom:8px">Votes that didn\'t change a state\'s result</h3><p class="note" style="margin:0 0 8px">Because the winner takes all of a state\'s electoral votes, votes for the loser in a state, and extra votes past what the winner needed, don\'t change who gets the electoral votes.</p>'+
         S.cands.map((c,i)=>'<div class="pv"><span class="dot" style="background:'+c.color+'"></span> '+esc(c.name)+': <b>'+(pv[i]?(wasted[i]/pv[i]*100).toFixed(0):0)+'%</b> of their votes</div>').join("")+'</div>'+
+      whatIfCard(ev,pv,pvW,winner)+
       '<div class="card"><h3 style="font-size:1.1rem;margin-bottom:8px">Talk about it</h3><ol class="disc">'+
         '<li>Did your group spend more time in big states or close states? Did it work?</li>'+
         '<li>'+(W&&pvW!==winner?"The winner lost the popular vote. Is that fair? Why might the Founders have designed it this way?":"What would have changed if the president were picked by popular vote alone?")+'</li>'+
@@ -1104,9 +1431,39 @@ function finishNight(){
   setTimeout(()=>$("final").scrollIntoView({behavior:"smooth",block:"start"}),300);
 }
 
+/* ---------- what if we counted differently? ---------- */
+const COMPACT=["CA","CO","CT","DE","HI","IL","ME","MD","MA","MN","NJ","NM","NY","OR","RI","VT","WA","VA","DC"]; // National Popular Vote Interstate Compact members (222 electoral votes, April 2026)
+function propEV(){ // split each state's electoral votes by vote share (largest remainder)
+  const n=S.cands.length, tot=Array(n).fill(0);
+  STATES.forEach(s=>{ const r=N.R.st[s.a], q=r.sh.map(v=>v*s.ev), base=q.map(Math.floor);
+    let left=s.ev-base.reduce((x,y)=>x+y,0);
+    q.map((v,i)=>({i,f:v-base[i]})).sort((a,b)=>b.f-a.f).slice(0,left).forEach(x=>base[x.i]++);
+    base.forEach((v,i)=>tot[i]+=v); });
+  return tot;
+}
+function whatIfCard(ev,pv,pvW,winner){
+  const n=S.cands.length, tot=pv.reduce((x,y)=>x+y,0), prop=propEV();
+  const pMax=Math.max(...prop), pW=prop.indexOf(pMax), compactEV=COMPACT.reduce((x,a)=>x+BY[a].ev,0);
+  const nm=i=>i==null?"No one":esc(S.cands[i].name);
+  const wins=(a,i)=>a.indexOf(Math.max(...a))===i;
+  const rows=S.cands.map((c,i)=>({c,i})).sort((a,b)=>ev[b.i]-ev[a.i]).map(({c,i})=>'<tr><td><span class="dot" style="background:'+c.color+'"></span> '+esc(c.name)+'</td>'+
+    '<td class="n">'+(wins(ev,i)?'<b>'+ev[i]+'</b>':ev[i])+'</td><td class="n">'+(wins(prop,i)?'<b>'+prop[i]+'</b>':prop[i])+'</td><td class="n">'+(i===pvW?'<b>':'')+(pv[i]/tot*100).toFixed(1)+'%'+(i===pvW?'</b>':'')+'</td></tr>').join("");
+  const propWinner=pMax>=WIN?pW:null;
+  const same=[winner,propWinner,pvW];
+  return '<div class="card wide"><h3 style="font-size:1.1rem;margin-bottom:4px">What if we counted the votes differently?</h3>'+
+    '<p class="note" style="margin:0 0 10px">Same votes, three different rules. Does the winner change?</p>'+
+    '<div style="overflow-x:auto"><table class="rtable"><thead><tr><th>Candidate</th><th class="n">Winner-take-all<br><small>(real rules)</small></th><th class="n">Split by vote share<br><small>(proportional)</small></th><th class="n">National<br><small>popular vote</small></th></tr></thead><tbody>'+rows+
+    '<tr><td><b>President</b></td><td class="n"><b>'+(Math.max(...ev)>=WIN?nm(winner):'No one reaches 270: '+(winner!=null?'the House picks '+nm(winner):'the House decides'))+'</b></td><td class="n"><b>'+(propWinner!=null?nm(propWinner):'No one reaches 270: the House decides')+'</b></td><td class="n"><b>'+nm(pvW)+'</b></td></tr></tbody></table></div>'+
+    '<div class="whatif">'+
+      '<div><b>Winner-take-all.</b> Today 48 states and D.C. give every electoral vote to whoever wins the state. Maine and Nebraska split some votes by district.</div>'+
+      '<div><b>Proportional.</b> Each state splits its electoral votes to match the vote share. A state that votes 60–40 gives about 60% of its electoral votes to the winner. Third parties win electors more often, so it is harder to reach 270.</div>'+
+      '<div><b>National popular vote.</b> The person with the most votes in the whole country wins. Changing to this directly would take a constitutional amendment, but the <b>National Popular Vote Interstate Compact</b> tries another way: member states promise their electors to the national winner once states with 270 electoral votes join. As of April 2026, 18 states and D.C. had joined, with <b>'+compactEV+'</b> electoral votes, '+(WIN-compactEV)+' short of 270.</div>'+
+    '</div>'+
+    '<p class="note" style="margin:10px 0 0"><b>'+(new Set(same.map(String)).size===1?'In this election, all three rules pick the same winner. Would that always happen?':'In this election, the rules do not agree! Which way is the fairest? Who gains and who loses under each one?')+'</b></p></div>';
+}
 /* ---------- screens ---------- */
 function startGame(){ $("setup").hidden=true; $("night").hidden=true; $("game").hidden=false; sel=null; buildMap($("map"),mapEls,true); render(); }
-function toMenu(){ setBig(false); S=null; ["evDlg","debDlg","teachDlg"].forEach(id=>{ if($(id).open) $(id).close(); }); $("game").hidden=true; $("night").hidden=true; $("setup").hidden=false; renderSaves(); window.scrollTo(0,0); }
+function toMenu(){ setBig(false); S=null; ["evDlg","debDlg","teachDlg","platDlg"].forEach(id=>{ if($(id).open) $(id).close(); }); $("game").hidden=true; $("night").hidden=true; $("setup").hidden=false; renderSaves(); window.scrollTo(0,0); }
 function exportGame(g){
   const blob=new Blob([JSON.stringify(g)],{type:"application/json"}), a=document.createElement("a");
   a.href=URL.createObjectURL(blob); a.download="road-to-270-"+String(g.name).replace(/[^a-z0-9]+/gi,"-").toLowerCase()+".json";
@@ -1143,21 +1500,57 @@ $("map").addEventListener("mousemove",e=>{
   tip.hidden=false; let x=e.clientX-box.left+14, y=e.clientY-box.top+14; if(x>box.width-250) x-=270; tip.style.left=x+"px"; tip.style.top=y+"px";
 });
 $("map").addEventListener("mouseleave",()=>$("tip").hidden=true);
-$("stateCard").addEventListener("click",e=>{ const b=e.target.closest("[data-act]"); if(b&&!b.disabled) doAction(b.dataset.act,sel); });
+$("stateCard").addEventListener("click",e=>{
+  const t=e.target.closest("[data-tier]");
+  if(t&&sel){ const ci=+$("sCand").value, tier=t.dataset.tier, c=S.cands[ci];
+    setControl(sel,ci,tier); tOpenState=true;
+    logIt("Teacher makes "+BY[sel].n+" "+(tier==="Toss-up"?"a toss-up, with "+c.name+" barely ahead":tier+" "+c.name)+".",ci);
+    save(); render(); toast(BY[sel].n+" is now "+(tier==="Toss-up"?"a toss-up":tier+" "+c.name)+"."); return; }
+  if(e.target.id==="infMinus"){ infN=Math.max(1,infN-1); renderState(); return; }
+  if(e.target.id==="infPlus"){ infN=Math.min(cand().inf,infN+1); renderState(); return; }
+  if(e.target.id==="infGo"&&sel){ infMove(sel,infN); return; }
+  const b=e.target.closest("[data-act]"); if(b&&!b.disabled) doAction(b.dataset.act,sel); });
+$("stateCard").addEventListener("toggle",e=>{ if(e.target.id==="tctlState") tOpenState=e.target.open; },true);
+$("cands").addEventListener("click",e=>{ const b=e.target.closest("[data-edit]"); if(!b) return; showTeach(); const row=$("teachBody").querySelectorAll(".adjrow")[+b.dataset.edit];
+  if(row){ row.scrollIntoView({block:"center"}); row.classList.add("flash"); const inp=row.querySelector('input[data-k="money"]'); if(inp){ inp.focus(); inp.select(); } setTimeout(()=>row.classList.remove("flash"),1500); } });
 $("nowCard").addEventListener("click",e=>{
   if(e.target.id==="endBtn"){ const b=e.target; if(cand().actions>0 && !b.dataset.armed){ b.dataset.armed="1"; b.textContent="You have moves left. Click again"; setTimeout(()=>{ if(b.isConnected){ b.dataset.armed=""; b.textContent="End turn →"; } },3000); return; } endTurn(); }
   else if(e.target.id==="undoBtn") undo();
+  else if(e.target.id==="backBtn") armBack(e.target);
   else if(e.target.id==="reopenEv") showEvent();
+  else if(e.target.id==="reopenPlat") showPlatform();
   else if(e.target.id==="hideCoach"){ S.coach=false; save(); renderNow(); toast("Coach tips are off. Turn them back on in Teacher tools."); }
   else if(e.target.id==="goNight") startNight();
 });
-$("evBody").addEventListener("click",e=>{ const b=e.target.closest("[data-opt]"); if(b&&!b.disabled) resolveEvent(b.dataset.opt); });
+$("evBody").addEventListener("click",e=>{ if(e.target.closest("#evDone")){ $("evDlg").close(); return; } if(e.target.id==="backBtn"){ armBack(e.target); return; } const b=e.target.closest("[data-opt]"); if(b&&!b.disabled) resolveEvent(b.dataset.opt); });
 $("evDlg").addEventListener("cancel",e=>e.preventDefault());
+$("platDlg").addEventListener("cancel",e=>e.preventDefault());
+$("platBody").addEventListener("click",e=>{
+  if(e.target.id==="backBtn"){ armBack(e.target); return; }
+  if(e.target.closest("#platGo")){ choosePlatform(); return; }
+  const b=e.target.closest("[data-plat]"); if(!b) return; const id=b.dataset.plat;
+  if(platPick.includes(id)) platPick=platPick.filter(x=>x!==id);
+  else { if(platPick.length>=2) platPick.shift(); platPick.push(id); }
+  showPlatform(); });
 $("debDlg").addEventListener("cancel",e=>e.preventDefault());
 $("debBody").addEventListener("click",e=>{ const b=e.target.closest("[data-deb]"); if(b&&!b.disabled) resolveDebate(b.dataset.deb); });
 $("debBody").addEventListener("change",e=>{ if(e.target.id==="debAll"){ debAll=e.target.checked; showDebate(); } });
+$("topBack").addEventListener("click",e=>{ const b=e.currentTarget; if(!canGoBack()) { toast("There's no earlier turn saved to go back to."); return; }
+  if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent="↶ Back to "+prevName()+"? Click again"; setTimeout(()=>{ b.dataset.armed=""; b.textContent="↶ Back a turn"; },3000); return; }
+  b.dataset.armed=""; b.textContent="↶ Back a turn"; goBack(); });
 $("teachBtn").addEventListener("click",showTeach);
-$("teachBody").addEventListener("change",e=>{ if(e.target.id==="coachOn"){ S.coach=e.target.checked; save(); renderNow(); } });
+$("teachBody").addEventListener("change",e=>{
+  const t=e.target;
+  if(t.id==="coachOn"){ S.coach=t.checked; save(); renderNow(); }
+  else if(t.id==="tState"){ tState=t.value; showTeach(); }
+  else if(t.id==="tCand"){ tCand=+t.value; }
+  else if(t.id==="tTier"){ tTier=t.value; }
+  else if(t.dataset.set!=null){ const i=+t.dataset.set, c=S.cands[i], k=t.dataset.k; let v=parseFloat(t.value); if(!isFinite(v)||v<0) v=0;
+    if(k==="money") v=Math.round(v*10)/10; else v=Math.round(v);
+    const old=c[k]; c[k]=v;
+    logIt("Teacher sets "+c.name+"'s "+(k==="money"?"money to "+money(v):k==="inf"?"influence to "+v:"moves to "+v)+".",i);
+    save(); render(); showTeach(); }
+});
 $("teachBody").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return;
   if(b.dataset.adj!=null){ const c=S.cands[+b.dataset.adj], d=+b.dataset.d;
@@ -1165,7 +1558,13 @@ $("teachBody").addEventListener("click",e=>{
     logIt("Teacher "+(d>0?"gives":"takes")+" "+(b.dataset.k==="money"?"$1M":"1 influence")+(d>0?" to ":" from ")+c.name+".",+b.dataset.adj);
     save(); render(); showTeach(); }
   else if(b.id==="teachClose") $("teachDlg").close();
-  else if(b.id==="skipTurn"){ if($("evDlg").open) $("evDlg").close(); S.ev=null; S.phase="act"; $("teachDlg").close(); endTurn(); }
+  else if(b.id==="teachBack") goBack();
+  else if(b.id==="tApply"){ tState=$("tState").value; tCand=+$("tCand").value; tTier=$("tTier").value;
+    setControl(tState,tCand,tTier); const c=S.cands[tCand];
+    logIt("Teacher makes "+BY[tState].n+" "+(tTier==="Toss-up"?"a toss-up, with "+c.name+" barely ahead":tTier+" "+c.name)+".",tCand);
+    save(); render(); showTeach(); toast(BY[tState].n+" set to "+(tTier==="Toss-up"?"Toss-up":tTier+" "+c.name)+"."); }
+  else if(b.id==="skipTurn"&&!b.dataset.armed){ b.dataset.armed="1"; b.textContent="Skip "+cand().name+"? Click again"; setTimeout(()=>{ if(b.isConnected){ b.dataset.armed=""; b.textContent="Skip this group's turn"; } },3000); }
+  else if(b.id==="skipTurn"){ if($("evDlg").open) $("evDlg").close(); if($("platDlg").open) $("platDlg").close(); platPick=[]; S.ev=null; S.phase="act"; $("teachDlg").close(); endTurn(); }
 });
 $("exportBtn").addEventListener("click",()=>{ exportGame(S); toast("Saved. Load this file on any computer from the main menu."); });
 $("menuBtn").addEventListener("click",toMenu);

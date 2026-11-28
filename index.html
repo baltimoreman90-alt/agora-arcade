@@ -1,13 +1,9 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Agora Arcade · Engaging Games Made by Educators for Educators</title>
 <meta name="description" content="Free, projector-ready classroom games for government and history. No accounts, no ads. Run for president, argue Bill of Rights cases, build colonies, and more.">
 <!-- If you move to your own domain, change the address in the two lines below -->
-<meta property="og:image" content="https://baltimoreman90-alt.github.io/agora-arcade/agora-share.jpg">
-<meta property="og:url" content="https://baltimoreman90-alt.github.io/agora-arcade/">
+<meta property="og:image" content="https://agoraarcade.com/agora-share.jpg">
+<meta property="og:url" content="https://agoraarcade.com/">
 <meta property="og:title" content="Agora Arcade · Engaging Games Made by Educators for Educators">
 <meta property="og:description" content="Free, projector-ready classroom games for government and history. No accounts, no ads.">
 <meta name="twitter:card" content="summary_large_image">
@@ -173,9 +169,6 @@ footer a{color:var(--muted);text-decoration:none}
 footer a:hover{color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:700;border-radius:10px;padding:.6em 1em;z-index:50}
 </style>
-</head>
-<body>
-
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Agora Arcade home"><img src="agora-mark-light.png" alt="" width="53" height="40"><b>AGORA <span>ARCADE</span></b></a>
@@ -309,10 +302,6 @@ const KOFI_URL = "https://ko-fi.com/agoraarcade";
 
 const C = {gov:"#2f63c4", hist:"#c4404a", world:"#178a8f"};
 const GAMES = [
-  {id:"aoa", name:"Arena of Ages", glyph:"AA", cls:"world", clsName:"World History", mode:"solo", demo:"aoa",
-   href:"arena-of-ages.html", time:"Ongoing · 20–40 min sessions", format:"Solo · Chromebooks",
-   blurb:"A one-life history arena game. Students build a warrior and fight through nine eras, from Ancient Egypt to the American Revolution. History questions power their attacks, puzzles unlock real artifacts, and figures like Hatshepsut and Joan of Arc join as followers.",
-   how:["Students open the game on their own Chromebooks and create a warrior. Progress saves in each student's browser, and Get save code backs it up.","Open Teacher tools to paste your own unit questions and make a class code. Students enter it from the title screen.","Students show you the Scroll of Deeds for their score, rank, and accuracy by era. If a warrior dies, the final score screen appears before they start over."]},
   {id:"r270", name:"Road to 270", glyph:"270", cls:"gov", clsName:"Government", mode:"team", demo:"r270",
    href:"road-to-270.html", time:"2–3 days", format:"2–6 groups · Projector",
    blurb:"Groups run for president on the real electoral map. Spend a campaign budget, handle event cards, win debate nights, and find out on election night whether you take the popular vote, the Electoral College, or both.",
@@ -359,7 +348,6 @@ const SIDE = [
    blurb:"Federalists vs. Antifederalists in four stages: sort the delegates, decide who would say it, rapid recall, then write a 1788 pamphlet."}
 ];
 const VIDEOS = [
-  {id:"aoa", file:"demo-arena-of-ages", title:"Arena of Ages", len:"2:12", text:"Create a warrior, shop the Armory, recruit Hatshepsut, fight with throws and a Strike of Knowledge, decode hieroglyphs, and beat a Colosseum boss."},
   {id:"r270", file:"demo-road-to-270", title:"Road to 270", len:"1:32", text:"Set up candidates, follow the tutorial, campaign in swing states, and count the votes on election night."},
   {id:"cts", file:"demo-claim-the-states", title:"Claim the States", len:"1:00", text:"Claim states, check the economy and market, answer a history question before battle, and pass laws."},
   {id:"ybtj", file:"demo-you-be-the-judge", title:"You Be the Judge", len:"0:38", text:"Read a case, unlock clues, let a team buzz in, and reveal the Supreme Court's real ruling."},
@@ -445,5 +433,5 @@ $("yr").textContent=new Date().getFullYear();
 render(); renderVideos();
 })();
 </script>
-</body>
-</html>
+
+</body></html>
