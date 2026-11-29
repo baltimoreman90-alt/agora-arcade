@@ -336,14 +336,14 @@ footer a:hover{color:var(--ink)}
         <div>
           <div class="rule eyebrow">Support Agora Arcade</div>
           <h2 id="supportH">Help us build the next game</h2>
-          <p>Donations are completely optional. They help cover the costs of keeping the site running and building new games and workbooks.</p>
-          <p>Can't donate? Sharing the site with another teacher or family helps just as much.</p>
+          <p>Support is completely optional. Every contribution helps cover the costs of keeping the site running and building new games and workbooks.</p>
+          <p>Can't chip in? Sharing the site with another teacher or family helps just as much.</p>
         </div>
         <div class="give">
           <a class="btn kofi" id="kofiBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V8zM17 9h1.5a2.5 2.5 0 0 1 0 5H17M8 2v3M12 2v3"/></svg><span id="kofiLbl">Support us on Ko-fi</span></a>
           <a class="btn" href="#/workbooks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM4 17a2 2 0 0 1 2-2h12"/></svg>Order a workbook</a>
           <button class="btn" id="shareBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Copy the site link</button>
-          <small id="giveNote">Donations go through Ko-fi. Agora Arcade never sees your card details.</small>
+          <small id="giveNote">Payments are processed securely through Ko-fi. Agora Arcade never sees your card details. Contributions are not tax-deductible.</small>
         </div>
       </div>
     </div>
@@ -463,7 +463,7 @@ footer a:hover{color:var(--ink)}
 
 /* ===== SETTINGS ===== */
 /* Paste your Ko-fi page address between the quotes, for example "https://ko-fi.com/agoraarcade" */
-const KOFI_URL = "";
+const KOFI_URL = "https://ko-fi.com/blvagoraarcade";
 
 /* ===== WORKBOOKS =====
    To add a book: copy one block, change the details, and paste the Amazon link.
@@ -686,7 +686,7 @@ $("home712").textContent=hsn+" games";
 /* Ko-fi */
 const kb=$("kofiBtn");
 if(KOFI_URL){ kb.href=KOFI_URL; }
-else { kb.setAttribute("aria-disabled","true"); kb.removeAttribute("href"); $("kofiLbl").textContent="Donations open soon"; $("giveNote").textContent="Online donations are being set up. Thanks for your patience!"; }
+else { kb.setAttribute("aria-disabled","true"); kb.removeAttribute("href"); $("kofiLbl").textContent="Support opens soon"; $("giveNote").textContent="Online support is being set up. Thanks for your patience!"; }
 $("shareBtn").addEventListener("click",()=>{
   const url=location.href.split("#")[0];
   const fb=()=>toast("Copy this address: "+url);
