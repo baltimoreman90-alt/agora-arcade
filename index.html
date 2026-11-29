@@ -1,30 +1,36 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Agora Arcade · Engaging Games Made by Educators for Educators</title>
-<meta name="description" content="Free, projector-ready classroom games for government and history. No accounts, no ads. Run for president, argue Bill of Rights cases, build colonies, and more.">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agora Arcade · Learning games and workbooks for grades K–12</title>
+<meta name="description" content="History, government, and geography games and workbooks for kids in grades K–12. For classrooms, homeschool families, and parents. No accounts, no ads.">
 <!-- If you move to your own domain, change the address in the two lines below -->
-<meta property="og:image" content="https://agoraarcade.com/agora-share.jpg">
-<meta property="og:url" content="https://agoraarcade.com/">
-<meta property="og:title" content="Agora Arcade · Engaging Games Made by Educators for Educators">
-<meta property="og:description" content="Free, projector-ready classroom games for government and history. No accounts, no ads.">
+<meta property="og:image" content="https://baltimoreman90-alt.github.io/agora-arcade/agora-share.jpg">
+<meta property="og:url" content="https://baltimoreman90-alt.github.io/agora-arcade/">
+<meta property="og:title" content="Agora Arcade · Learning games and workbooks for grades K–12">
+<meta property="og:description" content="History, government, and geography games and workbooks for classrooms, homeschool families, and parents.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#f7f2e8">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Agora Arcade","legalName":"Bishop Learning Ventures LLC","url":"https://agoraarcade.com","email":"learningventures@agoraarcade.com"}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
-/* Layout: warm parchment-and-gold site; the logo sits on a navy plaque. Sticky header; hero with logo; features; game library; demo videos; how it works; Ko-fi support; footer. */
+/* One file, several "pages" switched by the tabs (address ends in #/k6, #/712, #/workbooks ...). */
 :root{
   --bg:#f7f2e8; --bg-2:#efe6d4; --card:#fffdf8; --card-2:#faf5ea; --line:#e3d8c2; --line-2:#cbbb98;
   --ink:#16213b; --muted:#5b6377; --gold:#e3b04b; --gold-2:#c9922a; --gold-ink:#1d1405; --gold-text:#9a6a0e; --navy:#14233f;
-  --blue:#2f63c4; --red:#c4404a; --green:#24895c; --teal:#178a8f; --sky:#2f63c4;
-  --gov:#2f63c4; --hist:#c4404a;
+  --blue:#2f63c4; --red:#c4404a; --green:#24895c; --teal:#178a8f; --purple:#7a4fc0;
   --display:"Cinzel", "Trajan Pro", Georgia, "Times New Roman", serif;
   --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:124px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
 img,video{max-width:100%;height:auto;display:block}
@@ -36,54 +42,81 @@ h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.12;margin:0;te
 .wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-text)}
 .lede{color:var(--muted);font-size:1.08rem;max-width:62ch}
-section{padding-block:76px}
-.sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:30px;max-width:720px}
-.sec-head h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+section{padding-block:64px}
+.sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;max-width:720px}
+.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem)}
 .rule{display:flex;align-items:center;gap:12px;color:var(--gold-text)}
 .rule::before,.rule::after{content:"";height:2px;width:34px;background:var(--gold);border-radius:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;padding:.78em 1.3em;font-weight:700;text-decoration:none;border:1.5px solid var(--line-2);background:transparent;color:var(--ink);min-height:48px;transition:background .15s,border-color .15s,transform .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;padding:.78em 1.3em;font-weight:700;text-decoration:none;border:1.5px solid var(--line-2);background:var(--card);color:var(--ink);min-height:48px;transition:background .15s,border-color .15s}
 .btn:hover{border-color:var(--gold)}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
 .btn.gold:hover{background:#ebbd5e}
-.btn:not(.gold):not(.kofi){background:var(--card)}
 .btn.sm{min-height:38px;padding:.45em .9em;font-size:.92rem;border-radius:10px}
 .btn svg{width:18px;height:18px;flex:none}
 .btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.alt{background:var(--bg-2);border-block:1px solid rgba(22,33,59,.06)}
 
-/* header */
-.top{position:sticky;top:0;z-index:30;background:rgba(247,242,232,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(22,33,59,.1)}
-.top .wrap{display:flex;align-items:center;gap:20px;min-height:66px}
+/* header + tabs */
+.top{position:sticky;top:0;z-index:30;background:rgba(247,242,232,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(22,33,59,.1)}
+.top .bar{display:flex;align-items:center;gap:16px;min-height:62px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.brand img{height:40px;width:auto}
-.brand b{font-family:var(--display);font-size:1.15rem;letter-spacing:.06em}
+.brand img{height:38px;width:auto}
+.brand b{font-family:var(--display);font-size:1.15rem;letter-spacing:.06em;white-space:nowrap}
 .brand b span{color:var(--gold-text)}
-.nav{display:flex;gap:4px;margin-left:auto}
-.nav a{color:var(--muted);text-decoration:none;font-weight:700;padding:8px 12px;border-radius:9px}
-.nav a:hover{color:var(--ink);background:rgba(22,33,59,.06)}
-@media (max-width:860px){.nav{display:none}.top .btn{margin-left:auto}}
+.top .bar .btn{margin-left:auto;white-space:nowrap}
+@media (max-width:420px){.top .bar .btn{display:none}}
+.tabbar{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.tabbar::-webkit-scrollbar{display:none}
+.tabbar a{flex:none;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--muted);font-weight:700;font-size:.95rem;padding:8px 14px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.tabbar a:hover{color:var(--ink);background:rgba(22,33,59,.06)}
+.tabbar a[aria-current="page"]{background:var(--ink);color:#fff}
+.tabbar a i{width:9px;height:9px;border-radius:3px;background:var(--dot)}
 
 /* hero */
-.hero{position:relative;overflow:hidden;padding-block:56px 70px;background:radial-gradient(900px 520px at 80% 40%,rgba(47,99,196,.10),transparent 60%),radial-gradient(700px 420px at 12% 8%,rgba(227,176,75,.20),transparent 60%)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
-@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero .logo{order:-1;max-width:280px;margin:0 auto}}
-.hero h1{font-size:clamp(2.1rem,4.6vw,3.5rem);margin:14px 0 18px}
+.hero{position:relative;overflow:hidden;padding-block:48px 60px;background:radial-gradient(900px 520px at 80% 40%,rgba(47,99,196,.10),transparent 60%),radial-gradient(700px 420px at 12% 8%,rgba(227,176,75,.20),transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero .logo{order:-1;max-width:240px;margin:0 auto}}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.4rem);margin:14px 0 18px}
 .hero h1 em{font-style:normal;color:var(--gold-text)}
 .hero p{margin:0 0 14px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding:0;list-style:none}
+.logo{max-width:460px;margin-inline:auto;width:100%}
+.logo img{width:100%;filter:drop-shadow(0 18px 28px rgba(20,35,63,.16))}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;padding:0;list-style:none}
 .chips li{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.92rem}
 .chips li i{width:9px;height:9px;border-radius:50%}
-.logo{max-width:520px;margin-inline:auto;width:100%}
-.logo img{width:100%;filter:drop-shadow(0 18px 28px rgba(20,35,63,.16))}
 
-/* features */
-.features{background:var(--bg-2);border-block:1px solid rgba(22,33,59,.06)}
-.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+/* grade picker (home screen) */
+.picker h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:6px}
+.picker>p{margin:0 0 18px;color:var(--muted)}
+.grades{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.gcard{position:relative;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:22px;padding:24px;overflow:hidden;transition:border-color .15s,transform .15s,box-shadow .15s;box-shadow:0 1px 2px rgba(22,33,59,.05),0 10px 26px rgba(22,33,59,.07)}
+.gcard:hover{border-color:var(--bc);transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.gcard,.gcard:hover,.game,.game:hover,.book,.book:hover{transition:none;transform:none}}
+.gcard::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:var(--bc);opacity:.09}
+.gcard .row{display:flex;align-items:center;gap:16px}
+.bdg{flex:none;width:68px;height:68px;border-radius:18px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.2rem;color:#fff;background:var(--bc)}
+.gcard h3{font-size:1.6rem}
+.gcard .sub{color:var(--muted);font-size:.95rem}
+.gcard ul{margin:0;padding-left:1.1rem;color:var(--ink);display:grid;gap:3px}
+.gcard .go{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;font-weight:700;color:var(--bc)}
+.gcard .cnt{font-size:.8rem;font-weight:700;border-radius:999px;padding:3px 10px;background:rgba(22,33,59,.08);color:var(--ink)}
+
+/* audience + features */
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
 .feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
 .feat .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px}
 .feat .ic svg{width:24px;height:24px}
 .feat h3{font-size:1.2rem;margin-bottom:8px}
 .feat p{margin:0;color:var(--muted)}
+
+/* grade page header */
+.ghead{padding-block:40px 34px;background:linear-gradient(135deg,color-mix(in srgb,var(--bc) 12%,var(--bg)),var(--bg))}
+.ghead .row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ghead h1{font-size:clamp(2rem,4.4vw,3.1rem)}
+.ghead p{margin:8px 0 0}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--muted);text-decoration:none;margin-bottom:18px}
+.back:hover{color:var(--ink)}
+.switch{margin-top:18px;font-size:.95rem;color:var(--muted)}
 
 /* games */
 .lib-bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:22px}
@@ -96,10 +129,8 @@ section{padding-block:76px}
 .subhead h3{font-size:1.25rem}
 .subhead span{color:var(--muted);font-size:.92rem}
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px;margin-bottom:34px}
-.game{background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;min-width:0;overflow:hidden;transition:border-color .15s,transform .15s}
-.game{box-shadow:0 1px 2px rgba(22,33,59,.05),0 8px 22px rgba(22,33,59,.06)}
+.game{background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;min-width:0;overflow:hidden;transition:border-color .15s,transform .15s;box-shadow:0 1px 2px rgba(22,33,59,.05),0 8px 22px rgba(22,33,59,.06)}
 .game:hover{border-color:var(--line-2);transform:translateY(-2px)}
-@media (prefers-reduced-motion:reduce){.game,.game:hover{transition:none;transform:none}}
 .game .head{display:flex;align-items:center;gap:12px;padding:18px 18px 0}
 .glyph{flex:none;width:50px;height:50px;border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.05rem;color:#fff;background:var(--c)}
 .game h4{font-family:var(--display);font-size:1.2rem;line-height:1.15;margin:0;flex:1;min-width:0}
@@ -111,15 +142,20 @@ section{padding-block:76px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:.78rem;font-weight:700;border-radius:6px;padding:3px 8px;background:var(--card-2);color:var(--muted);border:1px solid var(--line)}
 .tag.cls{color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);border-color:color-mix(in srgb,var(--c) 35%,#fff)}
+.tag.gr{color:var(--ink);background:#fff3d6;border-color:#ecd59c}
 .blurb{margin:0;color:var(--ink)}
 details.how{border-top:1px dashed var(--line);padding-top:10px}
 details.how summary{cursor:pointer;font-weight:700;color:var(--muted);font-size:.95rem}
-details.how ol{margin:8px 0 0;padding-left:1.2rem;display:grid;gap:4px;font-size:.95rem;color:var(--ink)}
+details.how ol{margin:8px 0 0;padding-left:1.2rem;display:grid;gap:4px;font-size:.95rem}
 .note{font-size:.88rem;color:var(--muted);background:var(--card-2);border-radius:8px;padding:8px 10px;margin:0}
 .actions{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
 .actions .btn{flex:1;min-width:130px}
 .empty{border:1px dashed var(--line-2);border-radius:14px;padding:16px;color:var(--muted);display:flex;gap:10px;align-items:center;margin-bottom:34px}
 .empty svg{width:20px;height:20px;flex:none;color:var(--gold-2)}
+.soon{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--card);border:2px dashed var(--line-2);border-radius:20px;padding:26px;margin-bottom:34px}
+.soon h4{font-family:var(--display);font-size:1.35rem;margin:0 0 6px}
+.soon p{margin:0 0 12px;color:var(--muted)}
+@media (max-width:560px){.soon{grid-template-columns:1fr}}
 details.folder{background:var(--bg-2);border:1px solid var(--line);border-radius:18px}
 details.folder>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:18px 20px}
 details.folder>summary::-webkit-details-marker{display:none}
@@ -130,15 +166,41 @@ details.folder>summary::-webkit-details-marker{display:none}
 details.folder[open] .chev{transform:rotate(90deg)}
 .folder-inner{padding:0 20px 4px}
 
-/* demos */
-.demos{background:var(--bg-2);border-block:1px solid rgba(22,33,59,.06)}
-.vid-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:22px}
-.vid{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-width:0}
-.vid video{width:100%;aspect-ratio:16/9;background:#000;object-fit:contain}
-.vid .cap{padding:14px 18px 18px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
-.vid h3{font-size:1.15rem;margin-bottom:4px}
-.vid p{margin:0;color:var(--muted);font-size:.95rem}
-.vid .len{flex:none;font-size:.8rem;font-weight:700;color:var(--gold-text);border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+/* workbooks */
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:22px}
+.book{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:0 1px 2px rgba(22,33,59,.05),0 8px 22px rgba(22,33,59,.06);transition:transform .15s,border-color .15s}
+.book:hover{transform:translateY(-2px);border-color:var(--line-2)}
+.cover{position:relative;aspect-ratio:4/3;background:var(--bc);display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#fff;overflow:hidden}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.cover::before{content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.14)}
+.cover::after{content:"";position:absolute;left:-30px;bottom:-60px;width:160px;height:160px;border-radius:50%;background:rgba(0,0,0,.10)}
+.cover small{position:relative;z-index:1;font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;opacity:.9}
+.cover strong{position:relative;z-index:1;font-family:var(--display);font-size:2rem;line-height:1.05}
+.cover .emj{position:absolute;right:20px;top:16px;font-size:3rem;z-index:1}
+.book .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.book h4{font-family:var(--display);font-size:1.15rem;margin:0}
+.amz{background:#ffb84d!important;border-color:#ffb84d!important;color:#1a1204!important}
+.amz:hover{background:#ffc66e!important}
+.small-note{margin-top:20px;color:var(--muted);font-size:.92rem}
+
+/* video reel */
+.reel{position:relative}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 2px 6px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(100%,620px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.slide video{width:100%;aspect-ratio:16/9;background:#000;object-fit:contain}
+.slide .cap{padding:14px 18px 18px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.slide h3{font-size:1.15rem;margin-bottom:4px}
+.slide p{margin:0;color:var(--muted);font-size:.95rem}
+.slide .len{flex:none;font-size:.8rem;font-weight:700;color:var(--gold-text);border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.arrow{position:absolute;top:calc(50% - 60px);z-index:2;width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(20,35,63,.3);transition:opacity .15s}
+.arrow svg{width:24px;height:24px}
+.arrow.prev{left:-14px}.arrow.next{right:-14px}
+.arrow:disabled{opacity:0;pointer-events:none}
+@media (max-width:640px){.arrow{width:44px;height:44px}.arrow.prev{left:4px}.arrow.next{right:4px}}
+.dots{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line-2)}
+.dots button[aria-current="true"]{background:var(--gold-2);width:26px;border-radius:999px}
 
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;counter-reset:s;padding:0;margin:0;list-style:none}
@@ -159,108 +221,112 @@ details.folder[open] .chev{transform:rotate(90deg)}
 .give{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}
 .give .btn{width:100%}
 .give small{color:var(--muted);text-align:center}
-.kofi{background:#ff5e5b;border-color:#ff5e5b;color:#fff}
-.kofi:hover{background:#ff7471;border-color:#ff7471}
+.kofi{background:#ff5e5b!important;border-color:#ff5e5b!important;color:#fff!important}
+.kofi:hover{background:#ff7471!important}
 
 footer{border-top:1px solid rgba(22,33,59,.1);padding-block:34px;color:var(--muted);font-size:.92rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;justify-content:space-between}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
 footer a{color:var(--muted);text-decoration:none}
 footer a:hover{color:var(--ink)}
+.legal{flex-basis:100%;border-top:1px dashed var(--line);padding-top:14px;font-size:.85rem;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between}
+.legal a{text-decoration:underline}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:700;border-radius:10px;padding:.6em 1em;z-index:50}
 </style>
+</head>
+<body>
+
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Agora Arcade home"><img src="agora-mark-light.png" alt="" width="53" height="40"><b>AGORA <span>ARCADE</span></b></a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#games">Games</a><a href="#demos">Demos</a><a href="#how">How it works</a><a href="#support">Support</a>
+    <div class="bar">
+      <a class="brand" href="#/" aria-label="Agora Arcade home"><img src="agora-mark-light.png" alt="" width="51" height="38"><b>AGORA <span>ARCADE</span></b></a>
+      <a class="btn gold sm" href="#/#grades">Pick a grade</a>
+    </div>
+    <nav class="tabbar" aria-label="Site sections">
+      <a href="#/" data-r="home">Home</a>
+      <a href="#/k6" data-r="k6" style="--dot:var(--purple)"><i></i>Grades K–6</a>
+      <a href="#/712" data-r="712" style="--dot:var(--navy)"><i></i>Grades 7–12</a>
+      <a href="#/workbooks" data-r="workbooks">Workbooks</a>
+      <a href="#/demos" data-r="demos">Demo videos</a>
+      <a href="#/how" data-r="how">How it works</a>
+      <a href="#/support" data-r="support">Support us</a>
     </nav>
-    <a class="btn gold sm" href="#games">Play free</a>
   </div>
 </header>
 
-<main id="top">
+<main>
+<!-- ================= HOME ================= -->
+<div class="page" data-page="home">
   <section class="hero">
     <div class="wrap">
       <div>
-        <div class="eyebrow">Free classroom games · No accounts · No ads</div>
-        <h1>Engaging games made by educators, <em>for educators</em></h1>
-        <p class="lede">Projector-ready group games and daily challenges for government and history classes. Open a link, split the class into groups, and play.</p>
-        <p class="lede">In ancient Athens, the <i>agora</i> was the public square where people met to trade, argue, and vote. Agora Arcade brings that square into your classroom.</p>
-        <div class="cta">
-          <a class="btn gold" href="#games">Browse the games</a>
-          <a class="btn" href="#demos"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch a demo</a>
-        </div>
+        <div class="eyebrow">Games &amp; workbooks · Grades K–12 · No accounts · No ads</div>
+        <h1>Learning games for every kid, <em>in class or at home</em></h1>
+        <p class="lede">History, government, and geography games kids actually want to play, plus workbooks to keep the learning going off the screen. Made for classrooms, homeschool families, and parents.</p>
+        <p class="lede">In ancient Athens, the <i>agora</i> was the public square where people met to trade, argue, and vote. Agora Arcade brings that square to your classroom or kitchen table.</p>
         <ul class="chips" aria-label="At a glance">
-          <li><i style="background:var(--gold)"></i><span id="gameCount">8</span> games</li>
-          <li><i style="background:var(--green)"></i>100% free</li>
-          <li><i style="background:var(--blue)"></i>Works on any projector</li>
+          <li><i style="background:var(--gold)"></i><span id="gameCount">10</span> games</li>
+          <li><i style="background:var(--purple)"></i>Grades K–6 &amp; 7–12</li>
+          <li><i style="background:var(--green)"></i>Printed workbooks</li>
           <li><i style="background:var(--red)"></i>Nothing to install</li>
         </ul>
       </div>
-      <div class="logo"><img src="agora-logo-light.png" alt="Agora Arcade logo: a Greek temple with a globe and a game controller" width="720" height="704"></div>
+      <div class="logo"><img src="agora-logo-no-tagline.png" alt="Agora Arcade logo: a Greek temple with a globe and a game controller" width="560" height="488"></div>
     </div>
   </section>
 
-  <section class="features" aria-labelledby="whyH">
+  <section id="grades" class="picker alt" aria-labelledby="pickH">
     <div class="wrap">
-      <div class="sec-head"><div class="rule eyebrow">Why teachers use it</div><h2 id="whyH">Built for real class periods</h2></div>
-      <div class="feat-grid">
-        <div class="feat"><div class="ic" style="background:rgba(47,99,196,.12);color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5M14.5 14.6c.8-.4 1.6-.6 2.5-.6 2.3 0 4.1 1.4 4.5 4"/></svg></div><h3>Made for groups</h3><p>Teams play together on one projector, with a timer, points, and built-in scorekeeping.</p></div>
-        <div class="feat"><div class="ic" style="background:rgba(36,137,92,.12);color:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Ready in a minute</h3><p>No sign-ups, logins, or student data. Games save in your browser, and long games can be saved to a file.</p></div>
-        <div class="feat"><div class="ic" style="background:rgba(227,176,75,.22);color:var(--gold-text)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM4 17a2 2 0 0 1 2-2h12M9 7h6M9 11h4"/></svg></div><h3>Real content</h3><p>Bill of Rights cases, the Electoral College, colonial economies, and government vocabulary, with real history in every round.</p></div>
-        <div class="feat"><div class="ic" style="background:rgba(196,64,74,.12);color:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div><h3>Every learner can play</h3><p>Multiple-choice options, clear fonts, and clues that unlock over time help English learners and struggling readers join in.</p></div>
+      <h2 id="pickH">Who are you finding resources for?</h2>
+      <p>Pick a grade level to see the games and workbooks made for that age.</p>
+      <div class="grades">
+        <a class="gcard" href="#/k6" style="--bc:var(--purple)">
+          <div class="row"><span class="bdg" aria-hidden="true">K–6</span><div><h3>Grades K–6</h3><div class="sub">Elementary learners</div></div></div>
+          <ul><li>Workbooks about the world's continents</li><li>Elementary games on the way</li><li>Great for one-on-one learning at home</li></ul>
+          <div class="go"><span>Explore K–6 →</span><span class="cnt" id="homeK6"></span></div>
+        </a>
+        <a class="gcard" href="#/712" style="--bc:var(--navy)">
+          <div class="row"><span class="bdg" aria-hidden="true">7–12</span><div><h3>Grades 7–12</h3><div class="sub">Middle and high school</div></div></div>
+          <ul><li>Run for president on the real electoral map</li><li>Argue Bill of Rights cases and rule on them</li><li>Daily challenges on flags, leaders, and government</li></ul>
+          <div class="go"><span>Explore 7–12 →</span><span class="cnt" id="home712"></span></div>
+        </a>
       </div>
     </div>
   </section>
 
-  <section id="games" aria-labelledby="gamesH">
+  <section aria-labelledby="whoH">
     <div class="wrap">
-      <div class="sec-head"><div class="rule eyebrow">The game library</div><h2 id="gamesH">Pick a game and play</h2><p class="lede" style="margin:0">Every game opens in a new tab, ready for the projector. Star the ones you use most to keep them at the top.</p></div>
-      <div class="lib-bar">
-        <div class="tabs" role="group" aria-label="Show games">
-          <button class="tab" data-f="all" aria-pressed="true">All <span class="n" id="nAll"></span></button>
-          <button class="tab" data-f="team" aria-pressed="false">Team games <span class="n" id="nTeam"></span></button>
-          <button class="tab" data-f="solo" aria-pressed="false">Solo &amp; daily <span class="n" id="nSolo"></span></button>
-        </div>
+      <div class="sec-head"><div class="rule eyebrow">Who it's for</div><h2 id="whoH">Built for classrooms and kitchen tables</h2></div>
+      <div class="cards3">
+        <div class="feat"><div class="ic" style="background:rgba(47,99,196,.12);color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Teachers</h3><p>Projector-ready team games with timers and scorekeeping built in. Open a link, split the class into groups, and play.</p></div>
+        <div class="feat"><div class="ic" style="background:rgba(36,137,92,.12);color:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-5h4v5"/></svg></div><h3>Homeschool families</h3><p>Ready-made history and civics lessons in game form. They work with one learner, a group of siblings, or a whole co-op.</p></div>
+        <div class="feat"><div class="ic" style="background:rgba(196,64,74,.12);color:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div><h3>Parents</h3><p>Screen time that teaches. Pick your child's grade and find games and workbooks that fit where they are.</p></div>
       </div>
-      <div id="starredWrap">
-        <div class="subhead"><h3>Starred</h3><span id="starCount"></span></div>
-        <div id="starred"></div>
-      </div>
-      <div class="subhead"><h3 id="mainH">All games</h3><span id="mainCount"></span></div>
-      <div class="shelf" id="main"></div>
-      <details class="folder" id="sideFolder">
-        <summary>
-          <svg class="folder-icon" viewBox="0 0 40 32" fill="none" aria-hidden="true"><path d="M2 6a3 3 0 0 1 3-3h10l4 4h16a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V6Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
-          <div><div class="folder-title">Side Projects</div><div class="folder-sub" id="sideSub"></div></div>
-          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </summary>
-        <div class="folder-inner"><div class="shelf" id="side"></div></div>
-      </details>
     </div>
   </section>
 
-  <section id="demos" class="demos" aria-labelledby="demosH">
+  <section class="alt" aria-labelledby="whyH">
     <div class="wrap">
-      <div class="sec-head"><div class="rule eyebrow">See it in action</div><h2 id="demosH">Demo videos</h2><p class="lede" style="margin:0">Short, silent walkthroughs with captions. Watch one before class to see how a game runs.</p></div>
-      <div class="vid-grid" id="vids"></div>
+      <div class="sec-head"><div class="rule eyebrow">Why it works</div><h2 id="whyH">Real learning, real fun</h2></div>
+      <div class="cards3">
+        <div class="feat"><div class="ic" style="background:rgba(227,176,75,.22);color:var(--gold-text)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM4 17a2 2 0 0 1 2-2h12M9 7h6M9 11h4"/></svg></div><h3>Real content</h3><p>Bill of Rights cases, the Electoral College, ancient empires, and world geography, with real history in every round.</p></div>
+        <div class="feat"><div class="ic" style="background:rgba(36,137,92,.12);color:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Ready in a minute</h3><p>No sign-ups, logins, or personal data. Games save in your browser, and longer games can be saved to a file.</p></div>
+        <div class="feat"><div class="ic" style="background:rgba(122,79,192,.12);color:var(--purple)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5M14.5 14.6c.8-.4 1.6-.6 2.5-.6 2.3 0 4.1 1.4 4.5 4"/></svg></div><h3>Every learner can play</h3><p>Multiple-choice options, clear fonts, and clues that unlock over time help English learners and struggling readers join in.</p></div>
+      </div>
     </div>
   </section>
 
-  <section id="how" aria-labelledby="howH">
+  <section aria-labelledby="homeVidH">
     <div class="wrap">
-      <div class="sec-head"><div class="rule eyebrow">How it works</div><h2 id="howH">From link to game in three steps</h2></div>
-      <ol class="steps">
-        <li><h3>Pick a game</h3><p>Choose a game from the library. It opens in a new browser tab. Nothing to download or install.</p></li>
-        <li><h3>Put it on the projector</h3><p>Split the class into groups, type in their names, and press Full screen.</p></li>
-        <li><h3>Play and talk</h3><p>Groups take turns while you run the clock and keep score. Every game ends with results to discuss.</p></li>
-      </ol>
-      <div class="tips">
-        <div><b>Saving.</b> Games save in the browser you play them in. Use the same computer and browser next class, or use "Save to a file" where a game offers it.</div>
-        <div><b>School filters.</b> If a game is blocked at school, ask your IT team to allow this site's address. It collects no student data.</div>
-        <div><b>Keyboard shortcuts.</b> Most games use number keys for teams, Space to pause, and F for full screen.</div>
-      </div>
+      <div class="sec-head"><div class="rule eyebrow">See it in action</div><h2 id="homeVidH">Watch a game in under two minutes</h2></div>
+      <div class="reel" data-reel></div>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="homeBooksH">
+    <div class="wrap">
+      <div class="sec-head"><div class="rule eyebrow">Workbooks</div><h2 id="homeBooksH">Take the learning off the screen</h2><p class="lede" style="margin:0">Printed workbooks for school or home. Each one opens on Amazon, where you can order a paperback.</p></div>
+      <div class="books" data-books="all"></div>
     </div>
   </section>
 
@@ -269,25 +335,124 @@ footer a:hover{color:var(--ink)}
       <div class="panel">
         <div>
           <div class="rule eyebrow">Support Agora Arcade</div>
-          <h2 id="supportH">Free for every classroom, always</h2>
-          <p>Every game here is free to use, with no accounts, ads, or paid upgrades. Donations are completely optional. They help cover the costs of keeping the site running and building new games.</p>
-          <p>Can't donate? Sharing the site with another teacher helps just as much.</p>
+          <h2 id="supportH">Help us build the next game</h2>
+          <p>Donations are completely optional. They help cover the costs of keeping the site running and building new games and workbooks.</p>
+          <p>Can't donate? Sharing the site with another teacher or family helps just as much.</p>
         </div>
         <div class="give">
           <a class="btn kofi" id="kofiBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V8zM17 9h1.5a2.5 2.5 0 0 1 0 5H17M8 2v3M12 2v3"/></svg><span id="kofiLbl">Support us on Ko-fi</span></a>
+          <a class="btn" href="#/workbooks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM4 17a2 2 0 0 1 2-2h12"/></svg>Order a workbook</a>
           <button class="btn" id="shareBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Copy the site link</button>
           <small id="giveNote">Donations go through Ko-fi. Agora Arcade never sees your card details.</small>
         </div>
       </div>
     </div>
   </section>
+</div>
+
+<!-- ================= GRADE PAGE (K–6 or 7–12) ================= -->
+<div class="page" data-page="grade" hidden>
+  <section class="ghead" id="gHead">
+    <div class="wrap">
+      <a class="back" href="#/#grades">← All grade levels</a>
+      <div class="row"><span class="bdg" id="gBadge" aria-hidden="true"></span><div><div class="eyebrow" id="gEyebrow"></div><h1 id="gTitle"></h1></div></div>
+      <p class="lede" id="gDesc"></p>
+      <div class="switch" id="gSwitch"></div>
+    </div>
+  </section>
+  <section aria-labelledby="gGamesH">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:18px"><h2 id="gGamesH">Games</h2></div>
+      <div id="gLib">
+        <div class="lib-bar">
+          <div class="tabs" role="group" aria-label="Show games">
+            <button class="tab" data-f="all" aria-pressed="true">All <span class="n" id="nAll"></span></button>
+            <button class="tab" data-f="team" aria-pressed="false">Team &amp; class games <span class="n" id="nTeam"></span></button>
+            <button class="tab" data-f="solo" aria-pressed="false">Solo &amp; daily <span class="n" id="nSolo"></span></button>
+          </div>
+        </div>
+        <div class="subhead"><h3>Starred</h3><span id="starCount"></span></div>
+        <div id="starred"></div>
+        <div class="subhead"><h3 id="mainH">All games</h3><span id="mainCount"></span></div>
+        <div class="shelf" id="main"></div>
+        <details class="folder" id="sideFolder">
+          <summary>
+            <svg class="folder-icon" viewBox="0 0 40 32" fill="none" aria-hidden="true"><path d="M2 6a3 3 0 0 1 3-3h10l4 4h16a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V6Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+            <div><div class="folder-title">Side Projects</div><div class="folder-sub" id="sideSub"></div></div>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="folder-inner"><div class="shelf" id="side"></div></div>
+        </details>
+      </div>
+      <div class="soon" id="gSoon" hidden>
+        <span class="bdg" style="--bc:var(--purple)" aria-hidden="true">K–6</span>
+        <div>
+          <h4>Elementary games are on the way</h4>
+          <p>We're building games for grades K–6 now. Until they arrive, the workbooks below are a great fit for younger learners.</p>
+          <a class="btn gold sm" href="#gBooksSec" data-scroll="gBooksSec">See the workbooks</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="gBooksSec" class="alt" aria-labelledby="gBooksH">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="gBooksH">Workbooks</h2><p class="lede" style="margin:0">Printed workbooks for school or home, ordered through Amazon.</p></div>
+      <div class="books" id="gBooks"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= WORKBOOKS ================= -->
+<div class="page" data-page="workbooks" hidden>
+  <section aria-labelledby="booksH">
+    <div class="wrap">
+      <div class="sec-head"><div class="rule eyebrow">Agora Arcade workbooks</div><h1 id="booksH" style="font-size:clamp(1.9rem,4vw,2.8rem)">Take the learning off the screen</h1><p class="lede" style="margin:0">Printed workbooks for the classroom or home, made by the same educators behind the games. Each one opens on Amazon, where you can order a paperback.</p></div>
+      <div class="books" data-books="all"></div>
+      <p class="small-note">Ordering happens on Amazon. Agora Arcade never sees your payment details.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ================= DEMOS ================= -->
+<div class="page" data-page="demos" hidden>
+  <section aria-labelledby="demosH">
+    <div class="wrap">
+      <div class="sec-head"><div class="rule eyebrow">See it in action</div><h1 id="demosH" style="font-size:clamp(1.9rem,4vw,2.8rem)">Demo videos</h1><p class="lede" style="margin:0">Short, silent walkthroughs with captions. Use the arrows to flip through them.</p></div>
+      <div class="reel" data-reel id="demoReel"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= HOW IT WORKS ================= -->
+<div class="page" data-page="how" hidden>
+  <section aria-labelledby="howH">
+    <div class="wrap">
+      <div class="sec-head"><div class="rule eyebrow">How it works</div><h1 id="howH" style="font-size:clamp(1.9rem,4vw,2.8rem)">From link to game in three steps</h1></div>
+      <ol class="steps">
+        <li><h3>Pick a grade</h3><p>Choose K–6 or 7–12 to see the games and workbooks made for that age.</p></li>
+        <li><h3>Open a game</h3><p>It opens in a new browser tab on a laptop, tablet, Chromebook, or classroom projector. Nothing to download or install.</p></li>
+        <li><h3>Play and talk</h3><p>Play as a class, a family, or solo. Every game ends with results worth talking about.</p></li>
+      </ol>
+      <div class="tips">
+        <div><b>In the classroom.</b> Split students into groups, type in their names, and press Full screen on the projector.</div>
+        <div><b>At home.</b> Team games work well with siblings, a co-op, or a parent playing along. Solo and daily games are made for one player.</div>
+        <div><b>Saving.</b> Games save in the browser you play them in. Use the same device and browser next time, or use "Save to a file" where a game offers it.</div>
+        <div><b>School filters.</b> If a game is blocked at school, ask your IT team to allow this site's address. It collects no student data.</div>
+        <div><b>Keyboard shortcuts.</b> Most games use number keys for teams, Space to pause, and F for full screen.</div>
+      </div>
+    </div>
+  </section>
+</div>
 </main>
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#top"><img src="agora-mark-light.png" alt="" width="45" height="34" style="height:34px;width:auto"><b>AGORA <span>ARCADE</span></b></a>
-    <nav aria-label="Footer"><a href="#games">Games</a><a href="#demos">Demos</a><a href="#how">How it works</a><a href="#support">Support</a></nav>
-    <div>Engaging games made by educators for educators · Free forever · © <span id="yr">2026</span></div>
+    <a class="brand" href="#/"><img src="agora-mark-light.png" alt="" width="45" height="34" style="height:34px;width:auto"><b>AGORA <span>ARCADE</span></b></a>
+    <nav aria-label="Footer"><a href="#/k6">Grades K–6</a><a href="#/712">Grades 7–12</a><a href="#/workbooks">Workbooks</a><a href="#/demos">Demo videos</a><a href="#/how">How it works</a><a href="#/support">Support us</a></nav>
+    <div class="legal">
+      <span>© <span id="yr">2026</span> Bishop Learning Ventures LLC. Agora Arcade is a trade name of Bishop Learning Ventures LLC.</span>
+      <span>Contact: <a href="mailto:learningventures@agoraarcade.com">learningventures@agoraarcade.com</a></span>
+    </div>
   </div>
 </footer>
 <div class="toast" id="toast" hidden></div>
@@ -298,52 +463,64 @@ footer a:hover{color:var(--ink)}
 
 /* ===== SETTINGS ===== */
 /* Paste your Ko-fi page address between the quotes, for example "https://ko-fi.com/agoraarcade" */
-const KOFI_URL = "https://ko-fi.com/agoraarcade";
+const KOFI_URL = "";
+
+/* ===== WORKBOOKS =====
+   To add a book: copy one block, change the details, and paste the Amazon link.
+   cover: leave "" for the colored placeholder, or put an image file name like "africa-cover.jpg".
+   grades: the age or grade range printed on the book, e.g. "Grades 3–6".
+   band: which grade page it shows on: ["k6"], ["712"], or both ["k6","712"]. */
+const WORKBOOKS = [
+  {id:"sam", title:"South America Workbook", continent:"South America", emoji:"🌎", color:"#24895c", cover:"",
+   grades:"", band:["k6"], url:"https://www.amazon.com/dp/B0HSPFB9TN",
+   blurb:"Countries, capitals, landforms, and cultures of South America, with activities to complete in class or at home."},
+  {id:"afr", title:"Africa Workbook", continent:"Africa", emoji:"🌍", color:"#c9922a", cover:"",
+   grades:"", band:["k6"], url:"https://www.amazon.com/dp/B0HT3GPKQW",
+   blurb:"Countries, capitals, landforms, and cultures of Africa, with activities to complete in class or at home."}
+];
 
 const C = {gov:"#2f63c4", hist:"#c4404a", world:"#178a8f"};
+/* band: "712" for grades 7–12, "k6" for grades K–6. A game can be in both: band:["k6","712"] */
 const GAMES = [
-  {id:"r270", name:"Road to 270", glyph:"270", cls:"gov", clsName:"Government", mode:"team", demo:"r270",
+  {id:"r270", name:"Road to 270", glyph:"270", cls:"gov", clsName:"Government", mode:"team", band:"712", demo:"r270",
    href:"road-to-270.html", time:"2–3 days", format:"2–6 groups · Projector",
    blurb:"Groups run for president on the real electoral map. Spend a campaign budget, handle event cards, win debate nights, and find out on election night whether you take the popular vote, the Electoral College, or both.",
-   how:["Each group picks a candidate, a real or made-up party, and a home state. A built-in tutorial explains the rest.","Each turn: an event card, then 3 moves (rally, TV ads, field office, fundraiser).","Debates on turns 3, 6, and 9: run them in class and pick the winner.","After the last turn, run Election Night."]},
-  {id:"ybtj", name:"You Be the Judge", glyph:"YJ", cls:"gov", clsName:"Government", mode:"team", demo:"ybtj",
+   how:["Each group picks a candidate, a real or made-up party, and a home state. A built-in tutorial explains the rest.","Each turn: an event card, then 3 moves (rally, TV ads, field office, fundraiser).","Debates on turns 3, 6, and 9: hold them out loud and pick the winner.","After the last turn, run Election Night."]},
+  {id:"ybtj", name:"You Be the Judge", glyph:"YJ", cls:"gov", clsName:"Government", mode:"team", band:"712", demo:"ybtj",
    href:"you-be-the-judge.html", time:"20–45 min", format:"2–8 teams · Projector",
    blurb:"A Bill of Rights mock trial. Teams hear a case, real or made-up, and rule on which amendment is at stake and whether the right was violated.",
    how:["Choose real cases, made-up cases, or both, and which amendments are in play. Turn on multiple choice if you like.","Read the facts aloud and press Space to start the clock. Clues unlock as time runs.","A team buzzes in with its number key. Mark the amendment and verdict, then reveal the real ruling."]},
-  {id:"cts", name:"Claim the States", glyph:"CS", cls:"hist", clsName:"U.S. History", mode:"team", demo:"cts",
+  {id:"cts", name:"Claim the States", glyph:"CS", cls:"hist", clsName:"U.S. History", mode:"team", band:"712", demo:"cts",
    href:"claim-the-states.html", time:"Multi-day unit", format:"Up to 8 groups · Projector",
    blurb:"Each group runs a colony on a real 50-state map: claim land, trade on a shifting market, answer a history question before every attack, and pass laws through all three branches.",
-   how:["Set up your groups. European powers and Native nations are already on the map.","Run five-minute turns with the built-in clock.","Each class period keeps its own saved game in this browser."]},
-  {id:"ensi", name:"Ensi of Sumer", glyph:"ES", cls:"world", clsName:"World History", mode:"team",
-   href:"ensi-of-sumer.html", time:"1 period to a full unit", format:"2–6 teams · Projector or Chromebooks",
+   how:["Set up your groups. European powers and Native nations are already on the map.","Run five-minute turns with the built-in clock.","Each group of players keeps its own saved game in this browser."]},
+  {id:"ensi", name:"Ensi of Sumer", glyph:"ES", cls:"world", clsName:"World History", mode:"team", band:"712",
+   href:"ensi-of-sumer.html", time:"1 session to a full unit", format:"2–6 teams · Projector or Chromebooks",
    blurb:"Grand strategy in ancient Sumer, about 2500 BCE. Each team rules a real city-state: feed the people, raise a ziggurat, and send merchants, envoys, armies, and assassins against rivals until Sargon of Akkad marches south.",
-   how:["Pick Rival Councils (teams share the projector and take secret turns) or Parallel Worlds (each team on its own Chromebook with the same World Code).","Choose a length: 8 years fits one period, 15 fits 2–3, and 25 fits a full unit. Progress saves after every turn.","Use the Teacher panel to add or cut years, turn off assassination or war, and copy a save code. End with the built-in debrief questions."]},
-  {id:"ntl", name:"Name That Leader", glyph:"NL", cls:"gov", clsName:"Government", mode:"team",
+   how:["Pick Rival Councils (teams share one screen and take secret turns) or Parallel Worlds (each team on its own device with the same World Code).","Choose a length: 8 years fits one session, 15 fits 2–3, and 25 fits a full unit. Progress saves after every turn.","Use the Teacher panel to add or cut years, turn off assassination or war, and copy a save code. End with the built-in debrief questions."]},
+  {id:"ntl", name:"Name That Leader", glyph:"NL", cls:"gov", clsName:"Government", mode:"team", band:"712",
    href:"name-that-leader.html", time:"10–30 min", format:"2–6 teams · Projector",
    blurb:"A portrait appears and a new clue unlocks every 15 seconds. Teams call out the leader: 4 points from the picture alone, down to 1 after the last clue.",
-   how:["Name your teams and pick categories: Presidents, Justices, Founders & Lawmakers, Civil Rights & Reformers.","Teams can type their answer: pick the team, type the name and press Enter. Close spellings count, and a right answer scores automatically. Turn on multiple choice to show four names on screen.","Click a team's Got it button (or press 1–6) when they say the right name."]},
-  {id:"ccq", name:"Capitol Clues Quick Pick", glyph:"QP", cls:"gov", clsName:"Government", mode:"solo", demo:"ccq",
+   how:["Name your teams and pick categories: Presidents, Justices, Founders & Lawmakers, Civil Rights & Reformers.","Turn on multiple choice to show four names on screen.","Click a team's Got it button (or press 1–6) when they say the right name."],
+   note:"Portraits load from Wikipedia. If your network blocks it, load a saved photo pack from Manage leaders & photos."},
+  {id:"ccq", name:"Capitol Clues Quick Pick", glyph:"QP", cls:"gov", clsName:"Government", mode:"solo", band:"712", demo:"ccq",
    href:"capitol-clues-quick-pick.html", time:"5 min", format:"Solo · Any device",
    blurb:"Ten multiple-choice government questions a day, the same set for everyone. A clue unlocks every few seconds, and one wrong answer gets crossed out.",
-   how:["Press 1–4 or click to pick. One pick per question.","Use it as a warm-up on the projector, or let students play on their own devices.","Teacher settings change the number of questions, points, and timing, and make a class link."]},
-  {id:"ccd", name:"Capitol Clues Daily", glyph:"CC", cls:"gov", clsName:"Government", mode:"solo",
+   how:["Press 1–4 or click to pick. One pick per question.","Use it as a warm-up on a big screen, or play solo on any device.","Settings change the number of questions, points, and timing, and make a shareable link."]},
+  {id:"ccd", name:"Capitol Clues Daily", glyph:"CC", cls:"gov", clsName:"Government", mode:"solo", band:"712",
    href:"capitol-clues-daily.html", time:"5 min", format:"Solo · Any device",
-   blurb:"Seven government questions a day from 15 chapters of U.S. Government. Students type the answer or switch to multiple choice, with clues that unlock over time.",
-   how:["Play it on the projector as a class warm-up, or have students play on their own.","Pause freezes the clock with the question still showing, for discussion.","Teacher settings change the questions, points, timing, and starting answer style."]},
-  {id:"mm", name:"Masterpiece Mystery", glyph:"MM", cls:"world", clsName:"Art History", mode:"team",
-   href:"masterpiece-mystery.html", time:"10–30 min", format:"Teams · Projector",
-   blurb:"A famous work appears in a gold frame and a new clue unlocks every 15 seconds. Teams name the creator: painters, sculptors, architects, photographers and inventors, from the ancient world to the 20th century. 279 works.",
-   how:["Name your teams and filter by type (painting, drawing, sculpture, architecture, inventions, photography) and time period.","Turn on multiple choice and click the letter a team calls out. Wrong picks are crossed off.","Click a team's Got it button to award 4 points from the work alone, down to 1 after the last clue."]},
-  {id:"flag", name:"Flag Finder Daily", glyph:"FF", cls:"world", clsName:"Geography", mode:"solo",
+   blurb:"Seven government questions a day from 15 chapters of U.S. Government. Type the answer or switch to multiple choice, with clues that unlock over time.",
+   how:["Play it together as a warm-up, or solo on any device.","Pause freezes the clock with the question still showing, for discussion.","Settings change the questions, points, timing, and starting answer style."]},
+  {id:"flag", name:"Flag Finder Daily", glyph:"FF", cls:"world", clsName:"Geography", mode:"solo", band:"712",
    href:"flag-finder.html", time:"3–5 min", format:"Solo · Any device",
-   blurb:"A country's name appears, modern or historical, with three look-alike flags. Pick the right one within 20 seconds; faster answers earn more points. Over 280 flags: every country, 30+ territories, and 51 historical countries like the Soviet Union and the Republic of Texas.",
-   how:["Students choose 5 to 10 questions and a region: World mix, a single continent, or Historical only.","The daily challenge gives everyone the same flags, so the class can compare scores. Practice mode is unlimited.","Use Copy class link to share a link with your question count and region already set."]}
+   blurb:"A country's name appears, modern or historical, with three look-alike flags. Pick the right one within 20 seconds; faster answers earn more points. Over 280 flags, including 51 historical countries like the Soviet Union and the Republic of Texas.",
+   how:["Choose 5 to 10 questions and a region: World mix, a single continent, or Historical only.","The daily challenge gives everyone the same flags, so players can compare scores. Practice mode is unlimited.","Use Copy class link to share a link with your question count and region already set."]}
 ];
 const SIDE = [
-  {id:"spark", name:"Spark of Revolution", glyph:"SR", cls:"world", clsName:"World History", mode:"team",
-   href:"spark-of-revolution.html", time:"One class period", format:"Rival groups · Projector",
-   blurb:"Ideas spread instead of disease. Rival groups take turns at the projector spreading revolutions across the world map, 1775 to 1848."},
-  {id:"ratify", name:"Ratification Showdown 1788", glyph:"RS", cls:"gov", clsName:"Government", mode:"solo",
+  {id:"spark", name:"Spark of Revolution", glyph:"SR", cls:"world", clsName:"World History", mode:"team", band:"712",
+   href:"spark-of-revolution.html", time:"One session", format:"Rival groups · Projector",
+   blurb:"Ideas spread instead of disease. Rival groups take turns spreading revolutions across the world map, 1775 to 1848."},
+  {id:"ratify", name:"Ratification Showdown 1788", glyph:"RS", cls:"gov", clsName:"Government", mode:"solo", band:"712",
    href:"ratification-showdown.html", time:"About 25 min", format:"Solo · Any device",
    blurb:"Federalists vs. Antifederalists in four stages: sort the delegates, decide who would say it, rapid recall, then write a 1788 pamphlet."}
 ];
@@ -353,6 +530,12 @@ const VIDEOS = [
   {id:"ybtj", file:"demo-you-be-the-judge", title:"You Be the Judge", len:"0:38", text:"Read a case, unlock clues, let a team buzz in, and reveal the Supreme Court's real ruling."},
   {id:"ccq", file:"demo-capitol-clues-quick-pick", title:"Capitol Clues Quick Pick", len:"0:42", text:"Answer daily government questions, use clues when stuck, and share a result card."}
 ];
+const BANDS = {
+  k6:{label:"Grades K–6", badge:"K–6", color:"var(--purple)", eyebrow:"Elementary learners",
+      desc:"Games and workbooks for elementary kids. Use them with a class, a homeschool group, or one-on-one at home."},
+  "712":{label:"Grades 7–12", badge:"7–12", color:"var(--navy)", eyebrow:"Middle and high school",
+      desc:"Strategy games, mock trials, and daily challenges for middle and high schoolers. Play on a classroom projector or at home on any device."}
+};
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -364,60 +547,141 @@ function load(){ try{ const v=JSON.parse(localStorage.getItem(KEY)||"{}"); retur
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
 const state=Object.assign({stars:[],filter:"all",side:false},load());
 if(!Array.isArray(state.stars)) state.stars=[];
+let band="712";
 
 const STAR='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+const CART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L22 8H6"/></svg>';
+const ARROW=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(d<0?"m15 5-7 7 7 7":"m9 5 7 7-7 7")+'"/></svg>';
 
+const bandsOf=g=>[].concat(g.band||"712");
+const inBand=(g,b)=>bandsOf(g).indexOf(b)>=0;
+const ALL=GAMES.concat(SIDE);
+const countIn=b=>ALL.filter(g=>inBand(g,b)).length;
+
+/* ---------- game cards ---------- */
 function card(g){
   const on=state.stars.indexOf(g.id)>=0, c=C[g.cls];
   return '<article class="game" style="--c:'+c+'">'+
     '<div class="head"><div class="glyph" aria-hidden="true">'+g.glyph+'</div><h4>'+esc(g.name)+'</h4>'+
     '<button class="star" data-star="'+g.id+'" aria-pressed="'+on+'" aria-label="'+(on?"Unstar ":"Star ")+esc(g.name)+'">'+STAR+'</button></div>'+
     '<div class="body">'+
-      '<div class="tags"><span class="tag cls">'+esc(g.clsName)+'</span><span class="tag">'+esc(g.time)+'</span><span class="tag">'+esc(g.format)+'</span></div>'+
+      '<div class="tags">'+bandsOf(g).map(b=>'<span class="tag gr">'+BANDS[b].label+'</span>').join("")+'<span class="tag cls">'+esc(g.clsName)+'</span><span class="tag">'+esc(g.time)+'</span><span class="tag">'+esc(g.format)+'</span></div>'+
       '<p class="blurb">'+esc(g.blurb)+'</p>'+
       (g.note?'<p class="note">'+esc(g.note)+'</p>':'')+
       (g.how?'<details class="how"><summary>How to run it</summary><ol>'+g.how.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol></details>':'')+
       '<div class="actions"><a class="btn gold sm" href="'+esc(g.href)+'" target="_blank" rel="noopener">'+PLAY+'Play</a>'+
-      (g.demo?'<a class="btn sm" href="#vid-'+g.demo+'" data-demo="'+g.demo+'">Watch demo</a>':'')+'</div>'+
+      (g.demo?'<a class="btn sm" href="#/demos" data-demo="'+g.demo+'">Watch demo</a>':'')+'</div>'+
     '</div></article>';
 }
-const pass=g=>state.filter==="all"||g.mode===state.filter;
-function render(){
-  const all=GAMES.concat(SIDE);
-  const starred=all.filter(g=>state.stars.indexOf(g.id)>=0&&pass(g));
-  $("starred").className=starred.length?"shelf":"";
-  $("starred").innerHTML=starred.length?starred.map(card).join(""):'<div class="empty">'+STAR+'<span>'+(state.stars.length?"No starred games in this view.":"Tap the star on any game to pin it here.")+'</span></div>';
-  $("starCount").textContent=starred.length?starred.length+" pinned":"";
-  const main=GAMES.filter(pass);
-  $("main").innerHTML=main.map(card).join("");
-  $("mainH").textContent=state.filter==="team"?"Team games":state.filter==="solo"?"Solo & daily games":"All games";
-  $("mainCount").textContent=main.length+" game"+(main.length===1?"":"s");
-  const side=SIDE.filter(pass);
-  $("side").innerHTML=side.map(card).join("");
-  $("sideSub").textContent=side.length+" in progress: "+side.map(g=>g.name).join(", ");
-  $("sideFolder").hidden=!side.length;
-  $("nAll").textContent=all.length; $("gameCount").textContent=all.length;
-  $("nTeam").textContent=all.filter(g=>g.mode==="team").length;
-  $("nSolo").textContent=all.filter(g=>g.mode==="solo").length;
-  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-pressed",String(t.dataset.f===state.filter)));
+const pass=g=>inBand(g,band)&&(state.filter==="all"||g.mode===state.filter);
+function renderGrade(){
+  const B=BANDS[band], inB=ALL.filter(g=>inBand(g,band));
+  $("gHead").style.setProperty("--bc",B.color);
+  $("gBadge").style.setProperty("--bc",B.color);
+  $("gBadge").textContent=B.badge; $("gTitle").textContent=B.label; $("gEyebrow").textContent=B.eyebrow; $("gDesc").textContent=B.desc;
+  const other=band==="k6"?"712":"k6";
+  $("gSwitch").innerHTML='Looking for a different age? <a href="#/'+other+'">See '+BANDS[other].label+'</a>';
+  $("gLib").hidden=!inB.length; $("gSoon").hidden=!!inB.length;
+  if(inB.length){
+    const starred=ALL.filter(g=>state.stars.indexOf(g.id)>=0&&pass(g));
+    $("starred").className=starred.length?"shelf":"";
+    $("starred").innerHTML=starred.length?starred.map(card).join(""):'<div class="empty">'+STAR+'<span>'+(state.stars.length?"No starred games in this view.":"Tap the star on any game to pin it here.")+'</span></div>';
+    $("starCount").textContent=starred.length?starred.length+" pinned":"";
+    const main=GAMES.filter(pass);
+    $("main").innerHTML=main.map(card).join("");
+    $("mainH").textContent=state.filter==="team"?"Team & class games":state.filter==="solo"?"Solo & daily games":"All games";
+    $("mainCount").textContent=main.length+" game"+(main.length===1?"":"s");
+    const side=SIDE.filter(pass);
+    $("side").innerHTML=side.map(card).join("");
+    $("sideSub").textContent=side.length+" in progress: "+side.map(g=>g.name).join(", ");
+    $("sideFolder").hidden=!side.length;
+    $("nAll").textContent=inB.length;
+    $("nTeam").textContent=inB.filter(g=>g.mode==="team").length;
+    $("nSolo").textContent=inB.filter(g=>g.mode==="solo").length;
+    document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-pressed",String(t.dataset.f===state.filter)));
+  }
+  const books=WORKBOOKS.filter(b=>[].concat(b.band||[]).indexOf(band)>=0);
+  $("gBooks").innerHTML=books.length?books.map(bookCard).join(""):'<div class="empty">'+STAR+'<span>Workbooks for this grade level are coming soon.</span></div>';
 }
-function renderVideos(){
-  $("vids").innerHTML=VIDEOS.map(v=>'<article class="vid" id="vid-'+v.id+'">'+
-    '<video controls muted playsinline preload="none" poster="'+v.file+'.jpg" aria-label="'+esc(v.title)+' demo video"><source src="'+v.file+'.mp4" type="video/mp4"></video>'+
-    '<div class="cap"><div><h3>'+esc(v.title)+'</h3><p>'+esc(v.text)+'</p></div><span class="len">'+v.len+'</span></div></article>').join("");
+
+/* ---------- workbooks ---------- */
+function bookCard(b){
+  return '<article class="book">'+
+    '<div class="cover" style="--bc:'+esc(b.color)+'">'+
+      (b.cover?'<img src="'+esc(b.cover)+'" alt="Cover of '+esc(b.title)+'" loading="lazy">':
+        '<span class="emj" aria-hidden="true">'+b.emoji+'</span><small>Agora Arcade Workbook</small><strong>'+esc(b.continent)+'</strong>')+
+    '</div>'+
+    '<div class="body"><h4>'+esc(b.title)+'</h4>'+
+      '<div class="tags">'+(b.grades?'<span class="tag gr">'+esc(b.grades)+'</span>':[].concat(b.band||[]).map(x=>'<span class="tag gr">'+BANDS[x].label+'</span>').join(''))+'<span class="tag">Paperback</span><span class="tag">Geography</span></div>'+
+      '<p class="blurb">'+esc(b.blurb)+'</p>'+
+      '<div class="actions"><a class="btn amz sm" href="'+esc(b.url)+'" target="_blank" rel="noopener">'+CART+'Order on Amazon</a></div>'+
+    '</div></article>';
 }
+document.querySelectorAll("[data-books]").forEach(el=>el.innerHTML=WORKBOOKS.map(bookCard).join(""));
+
+/* ---------- video reel ---------- */
+function buildReel(el){
+  el.innerHTML='<button class="arrow prev" type="button" aria-label="Previous video">'+ARROW(-1)+'</button>'+
+    '<div class="track" tabindex="0" aria-label="Demo videos">'+VIDEOS.map((v,i)=>'<article class="slide" data-vid="'+v.id+'" aria-label="Video '+(i+1)+' of '+VIDEOS.length+'">'+
+      '<video controls muted playsinline preload="none" poster="'+v.file+'.jpg" aria-label="'+esc(v.title)+' demo video"><source src="'+v.file+'.mp4" type="video/mp4"></video>'+
+      '<div class="cap"><div><h3>'+esc(v.title)+'</h3><p>'+esc(v.text)+'</p></div><span class="len">'+v.len+'</span></div></article>').join("")+'</div>'+
+    '<button class="arrow next" type="button" aria-label="Next video">'+ARROW(1)+'</button>'+
+    '<div class="dots">'+VIDEOS.map((v,i)=>'<button type="button" aria-label="Show '+esc(v.title)+'" data-i="'+i+'"></button>').join("")+'</div>';
+  const track=el.querySelector(".track"), slides=[...el.querySelectorAll(".slide")], prev=el.querySelector(".prev"), next=el.querySelector(".next"), dots=[...el.querySelectorAll(".dots button")];
+  const idx=()=>{ let best=0,d=1e9; slides.forEach((s,i)=>{ const dd=Math.abs(s.offsetLeft-track.offsetLeft-track.scrollLeft); if(dd<d){d=dd;best=i;} }); return best; };
+  const go=i=>{ i=Math.max(0,Math.min(slides.length-1,i)); slides.forEach(s=>{ const v=s.querySelector("video"); if(v&&!v.paused) v.pause(); }); track.scrollTo({left:slides[i].offsetLeft-track.offsetLeft,behavior:"smooth"}); };
+  const upd=()=>{ const i=idx(), end=track.scrollLeft+track.clientWidth>=track.scrollWidth-4; prev.disabled=track.scrollLeft<=4; next.disabled=end; dots.forEach((d,j)=>d.setAttribute("aria-current",String(j===i))); };
+  prev.addEventListener("click",()=>go(idx()-1));
+  next.addEventListener("click",()=>go(idx()+1));
+  dots.forEach(d=>d.addEventListener("click",()=>go(+d.dataset.i)));
+  track.addEventListener("scroll",()=>{ cancelAnimationFrame(el._raf); el._raf=requestAnimationFrame(upd); },{passive:true});
+  track.addEventListener("keydown",e=>{ if(e.key==="ArrowRight"){e.preventDefault();go(idx()+1);} if(e.key==="ArrowLeft"){e.preventDefault();go(idx()-1);} });
+  window.addEventListener("resize",upd);
+  el._go=id=>{ const i=VIDEOS.findIndex(v=>v.id===id); if(i>=0) go(i); };
+  el._upd=upd; upd();
+}
+document.querySelectorAll("[data-reel]").forEach(buildReel);
+
+/* ---------- pages (tabs) ---------- */
+const ROUTES=["home","k6","712","workbooks","demos","how","support"];
+const TITLES={home:"Learning games and workbooks for grades K–12",k6:"Grades K–6",712:"Grades 7–12",workbooks:"Workbooks",demos:"Demo videos",how:"How it works",support:"Support us"};
+let pendingDemo=null;
+function route(){
+  const raw=location.hash.replace(/^#\/?/,"");
+  const [path,anchor]=raw.split("#");
+  let r=path.split("/")[0]||"home"; if(ROUTES.indexOf(r)<0) r="home";
+  const page=(r==="k6"||r==="712")?"grade":(r==="support"?"home":r);
+  document.querySelectorAll(".page").forEach(p=>p.hidden=p.dataset.page!==page);
+  document.querySelectorAll(".tabbar a").forEach(a=>{ if(a.dataset.r===r) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  const cur=document.querySelector('.tabbar a[aria-current]'); if(cur&&cur.scrollIntoView) cur.scrollIntoView({block:"nearest",inline:"nearest"});
+  if(page==="grade"){ band=r; renderGrade(); }
+  document.title="Agora Arcade · "+TITLES[r];
+  document.querySelectorAll("[data-reel]").forEach(el=>el._upd&&el._upd());
+  const target=r==="support"?"support":anchor;
+  if(target&&$(target)) requestAnimationFrame(()=>$(target).scrollIntoView({block:"start"}));
+  else window.scrollTo(0,0);
+  if(page==="demos"&&pendingDemo){ const id=pendingDemo; pendingDemo=null; setTimeout(()=>$("demoReel")._go(id),60); }
+}
+window.addEventListener("hashchange",route);
 
 document.addEventListener("click",e=>{
   const s=e.target.closest("[data-star]");
-  if(s){ const id=s.dataset.star, i=state.stars.indexOf(id); if(i>=0) state.stars.splice(i,1); else state.stars.push(id); save(); render(); return; }
+  if(s){ const id=s.dataset.star, i=state.stars.indexOf(id); if(i>=0) state.stars.splice(i,1); else state.stars.push(id); save(); renderGrade(); return; }
   const t=e.target.closest(".tab");
-  if(t){ state.filter=t.dataset.f; save(); render(); return; }
+  if(t){ state.filter=t.dataset.f; save(); renderGrade(); return; }
   const d=e.target.closest("[data-demo]");
-  if(d){ e.preventDefault(); const box=$("vid-"+d.dataset.demo); if(!box) return; box.scrollIntoView({block:"center"}); const v=box.querySelector("video"); try{ const r=v.play(); if(r&&r.catch) r.catch(()=>{}); }catch(err){} }
+  if(d){ pendingDemo=d.dataset.demo; if(location.hash==="#/demos"){ e.preventDefault(); route(); } return; }
+  const sc=e.target.closest("[data-scroll]");
+  if(sc){ e.preventDefault(); $(sc.dataset.scroll).scrollIntoView({block:"start"}); }
 });
 const folder=$("sideFolder"); folder.open=!!state.side;
 folder.addEventListener("toggle",()=>{ state.side=folder.open; save(); });
+
+$("gameCount").textContent=ALL.length;
+const k6n=countIn("k6"), hsn=countIn("712");
+$("homeK6").textContent=k6n?k6n+" games":"Workbooks now · Games soon";
+$("home712").textContent=hsn+" games";
 
 /* Ko-fi */
 const kb=$("kofiBtn");
@@ -426,12 +690,12 @@ else { kb.setAttribute("aria-disabled","true"); kb.removeAttribute("href"); $("k
 $("shareBtn").addEventListener("click",()=>{
   const url=location.href.split("#")[0];
   const fb=()=>toast("Copy this address: "+url);
-  try{ navigator.clipboard.writeText(url).then(()=>toast("Link copied. Share it with a colleague!"),fb); }catch(err){ fb(); }
+  try{ navigator.clipboard.writeText(url).then(()=>toast("Link copied. Share it with a friend!"),fb); }catch(err){ fb(); }
 });
 $("yr").textContent=new Date().getFullYear();
 
-render(); renderVideos();
+route();
 })();
 </script>
-
-</body></html>
+</body>
+</html>
