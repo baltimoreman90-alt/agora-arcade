@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dino Match</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
+<style>
+:root{--ink:#26304a;--orange:#ff7a1a;--green:#3bb54a;--yellow:#ffd23f;--blue:#2f80ed;--display:"Baloo 2","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:linear-gradient(180deg,#8fd6ff 0%,#d4f3ff 60%,#b9ec9c 100%) #b9ec9c;min-height:100%}
+body{margin:0;min-height:100vh;font-family:var(--display);color:var(--ink);user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+.app{max-width:1100px;margin:0 auto;padding:10px max(14px,env(safe-area-inset-right,0px)) 20px max(14px,env(safe-area-inset-left,0px));min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{border:3px solid var(--ink);background:#fff;border-radius:14px;padding:4px 14px;font-weight:800;font-size:1.1rem;text-decoration:none;color:var(--ink);display:inline-flex;gap:6px;align-items:center}
+.chip[aria-pressed="false"]{opacity:.55}
+h1{margin:0;font-size:clamp(2.6rem,9vw,5rem);line-height:.9;color:var(--orange);-webkit-text-stroke:6px #fff;paint-order:stroke fill;text-shadow:0 6px 0 rgba(38,48,74,.2);text-align:center}
+h1 span{color:var(--green)}
+.menu{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center}
+.menu h2{margin:0;font-size:1.6rem;background:rgba(255,255,255,.85);border-radius:16px;padding:2px 16px}
+.opts{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.opt{border:4px solid var(--ink);background:#fff;border-radius:22px;padding:12px 18px;min-width:150px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800;font-size:1.3rem;box-shadow:0 6px 0 rgba(38,48,74,.2)}
+.opt .em{font-size:2.6rem;line-height:1}
+.opt small{font-size:.9rem;color:#6a7389}
+.opt[aria-pressed="true"]{background:var(--yellow);box-shadow:0 6px 0 #c79a00}
+.go{border:4px solid var(--ink);background:var(--orange);color:#fff;border-radius:22px;padding:8px 44px;font-size:2.4rem;font-weight:800;box-shadow:0 8px 0 #b34f00;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+.go:active{transform:translateY(5px);box-shadow:0 3px 0 #b34f00}
+.go.small{font-size:1.5rem;padding:6px 26px}
+.go.blue{background:var(--blue);box-shadow:0 8px 0 #1d5bb0}
+.hero{width:min(280px,60vw)}
+.play{flex:1;display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.status{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.found{background:rgba(255,255,255,.9);border:3px solid var(--ink);border-radius:16px;padding:4px 16px;font-weight:800;font-size:1.3rem;display:flex;align-items:center;gap:8px}
+.found i{font-style:normal;font-size:1.4rem;filter:grayscale(1);opacity:.35}
+.found i.on{filter:none;opacity:1}
+.board{flex:1;display:grid;gap:clamp(8px,1.6vw,16px);align-content:center;justify-content:center;margin:0 auto;width:100%}
+.card{position:relative;aspect-ratio:3/4;perspective:800px;border:0;background:none;padding:0;width:100%}
+.card .in{position:absolute;inset:0;transition:transform .45s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.card.up .in,.card.done .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;border:4px solid var(--ink);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;overflow:hidden;box-shadow:0 6px 0 rgba(38,48,74,.22)}
+.back{background:radial-gradient(circle at 30% 25%,#7be06a,#3bb54a 70%);}
+.back svg{width:62%;height:auto;opacity:.95}
+.front{transform:rotateY(180deg);background:#fff;flex-direction:column;padding:6%}
+.front .pic{width:100%;flex:1;display:grid;place-items:center;font-size:clamp(2.2rem,8vw,4.6rem);line-height:1}
+.front .pic svg,.front .pic canvas{width:100%;height:auto;max-height:100%}
+.front .lbl{font-weight:800;font-size:clamp(.8rem,2vw,1.15rem);line-height:1.05;text-align:center;min-height:1.1em}
+.card.done .front{background:#eafbe4;border-color:var(--green)}
+.card.done{animation:yay .6s}
+@keyframes yay{40%{transform:scale(1.08) rotate(-3deg)}}
+.card:not(.up):not(.done):hover .in{transform:translateY(-4px)}
+.card:focus-visible{outline:4px solid var(--orange);outline-offset:4px;border-radius:18px}
+.say{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);font-weight:800;font-size:clamp(2rem,7vw,4rem);color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 rgba(0,0,0,.2);pointer-events:none;white-space:nowrap;animation:sayin .5s;z-index:5}
+@keyframes sayin{from{transform:translate(-50%,-50%) scale(.3);opacity:0}}
+.win{position:fixed;inset:0;background:rgba(27,36,64,.45);display:grid;place-items:center;z-index:6;padding:16px}
+.win .box{background:#fff;border:5px solid var(--ink);border-radius:28px;padding:20px 26px;text-align:center;max-width:520px;width:100%;box-shadow:0 10px 0 rgba(0,0,0,.2)}
+.win h2{margin:0;font-size:clamp(2rem,6vw,3rem);color:var(--orange)}
+.win .stars{font-size:3rem;letter-spacing:6px}
+.win .hero{width:220px;margin:0 auto}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.conf{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;z-index:7;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="chip" href="index.html#/k6">← Agora Arcade</a>
+    <div style="display:flex;gap:8px">
+      <button class="chip" id="sndBtn" aria-pressed="true">🔊 Sound</button>
+      <button class="chip" id="menuBtn" hidden>🏠 Menu</button>
+    </div>
+  </header>
+
+  <section class="menu" id="scrMenu">
+    <h1>Dino <span>Match</span></h1>
+    <div class="hero" id="heroArt"></div>
+    <h2>What do you want to match?</h2>
+    <div class="opts" id="decks"></div>
+    <h2>How many cards?</h2>
+    <div class="opts" id="sizes"></div>
+    <button class="go" id="goBtn">Play! 🦖</button>
+  </section>
+
+  <section class="play" id="scrPlay" hidden>
+    <div class="status"><div class="found" id="found"></div></div>
+    <div class="board" id="board"></div>
+  </section>
+</div>
+<div id="sayBox"></div>
+<div class="win" id="win" hidden><div class="box" id="winBox"></div></div>
+
+<script>
+/* The four Dino Dash racers, drawn as SVG.
+   dinoSVG(id, "side")  -> side view (character select, results, matching cards)
+   dinoSVG(id, "rear")  -> rear view (racing on the track)                     */
+const DINOS = [
+  { id: "rex",    name: "Rex",    kind: "T. rex",        body: "#5cbf4a", belly: "#c9ef9a", dark: "#2f7d27", kart: "#e8433a", kart2: "#b22a22", num: 1 },
+  { id: "tops",   name: "Tops",   kind: "Triceratops",   body: "#ff9f2e", belly: "#ffe0a6", dark: "#c46a0c", kart: "#2f80ed", kart2: "#1d5bb0", num: 2 },
+  { id: "steggy", name: "Steggy", kind: "Stegosaurus",   body: "#9b6be0", belly: "#e3d2ff", dark: "#6a3fb0", kart: "#ffd23f", kart2: "#d9a400", num: 3 },
+  { id: "bronty", name: "Bronty", kind: "Brachiosaurus", body: "#39b8c9", belly: "#c4f1f6", dark: "#1f7f8c", kart: "#ff6fa3", kart2: "#d13f78", num: 4 }
+];
+// unlockable racers (Dino Dash only; Dino Match keeps the four above)
+const BONUS_DINOS = [
+  { id: "zippy",  name: "Zippy",  kind: "Velociraptor", base: "rex",    extra: "feathers", body: "#ef6b4a", belly: "#ffd2b8", dark: "#a8381f", kart: "#7bd389", kart2: "#3f9b52", num: 5 },
+  { id: "sail",   name: "Sail",   kind: "Spinosaurus",  base: "rex",    extra: "sail",     body: "#4a7bd6", belly: "#cfe0ff", dark: "#2a4f9a", kart: "#ff9f2e", kart2: "#c46a0c", num: 6 },
+  { id: "clubby", name: "Clubby", kind: "Ankylosaurus", base: "steggy", extra: "armor",    body: "#b08850", belly: "#f1dcb4", dark: "#6e5326", kart: "#3bb5a0", kart2: "#22806f", num: 7 },
+  { id: "ptera",  name: "Ptera",  kind: "Pteranodon",   base: "steggy", extra: "wings",    body: "#f07ab0", belly: "#ffd6e8", dark: "#b8467c", kart: "#4fc3f7", kart2: "#1f8fc0", num: 8 },
+  { id: "goldie", name: "Goldie", kind: "Golden T. rex",base: "rex",    extra: "crown",    body: "#f2c230", belly: "#fff1b0", dark: "#b8860b", kart: "#2b2f3a", kart2: "#111522", num: 9 }
+];
+const ALL_DINOS = DINOS.concat(BONUS_DINOS);
+// kart paint jobs
+const KARTS = [
+  { id: "classic", name: "Classic" },
+  { id: "flame",   name: "Fire Kart",    k1: "#2b2f3a", k2: "#141824" },
+  { id: "rainbow", name: "Rainbow Kart", k1: "#ffffff", k2: "#9b5de5" },
+  { id: "galaxy",  name: "Space Kart",   k1: "#3b2a7a", k2: "#22184d" },
+  { id: "ice",     name: "Ice Kart",     k1: "#9fe3ff", k2: "#4fb3e0" },
+  { id: "gold",    name: "Gold Kart",    k1: "#f2c230", k2: "#b8860b" }
+];
+const OL = "#26304a";   // outline
+function starPts(cx, cy, r) { let p = ""; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; p += `${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)} `; } return p; }
+function kartDecal(skin, view) {
+  const side = view === "side";
+  const y = side ? 128 : 130, x1 = side ? 44 : 40, x2 = side ? 206 : 160;
+  if (!skin || skin === "classic") return `<path d="M${x1} ${y} L${x2} ${y + (side ? 2 : 0)}" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/>`;
+  if (skin === "flame") return side
+    ? `<path d="M112 144 C120 122 132 134 138 116 C146 134 156 120 164 110 C168 124 182 122 194 118 C198 132 190 142 180 144 Z" fill="#ff8c1a" stroke="#ffd23f" stroke-width="3" stroke-linejoin="round"/>`
+    : `<path d="M44 146 C48 128 58 136 62 122 C70 138 78 124 84 118 M116 118 C122 124 130 138 138 122 C142 136 152 128 156 146" fill="#ff8c1a" stroke="#ffd23f" stroke-width="3" stroke-linejoin="round"/>`;
+  if (skin === "rainbow") return ["#f24646", "#ffd23f", "#3bb54a", "#3a86ff"].map((c, i) =>
+    `<path d="M${x1} ${y - 7 + i * 5} L${x2} ${y - 7 + i * 5 + (side ? 2 : 0)}" stroke="${c}" stroke-width="4.5" stroke-linecap="round"/>`).join("");
+  if (skin === "galaxy") return (side ? [[60, 122, 7], [130, 134, 6], [170, 122, 8], [196, 136, 5]] : [[52, 126, 6], [76, 138, 5], [126, 138, 5], [148, 126, 6]])
+    .map(([cx, cy, r]) => `<polygon points="${starPts(cx, cy, r)}" fill="#ffd23f"/>`).join("") + `<circle cx="${side ? 150 : 64}" cy="${side ? 124 : 134}" r="2" fill="#fff"/><circle cx="${side ? 82 : 138}" cy="${side ? 138 : 134}" r="2" fill="#fff"/>`;
+  if (skin === "ice") return `<path d="M${x1} ${y} l12 -6 l12 6 l12 -6 l12 6 l12 -6 l12 6 l12 -6 l12 6 l12 -6 l12 6${side ? " l12 -6 l12 6 l12 -6 l6 3" : ""}" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>`;
+  if (skin === "gold") return `<path d="M${x1} ${y} L${x2} ${y + (side ? 2 : 0)}" stroke="#7a5600" stroke-width="6" stroke-linecap="round"/><path d="M${x1 + 6} ${y - 7} L${x1 + 40} ${y - 7}" stroke="#fff6c8" stroke-width="3" stroke-linecap="round"/>`;
+  return "";
+}
+
+/* ---------------- wearable gear: hats, neck pieces, eyewear ---------------- */
+const GEAR = {
+  hat:  [ { id: "cap", name: "Racing Cap" }, { id: "beanie", name: "Winter Beanie" }, { id: "party", name: "Party Hat" }, { id: "cowboy", name: "Cowboy Hat" },
+          { id: "viking", name: "Viking Helmet" }, { id: "tophat", name: "Top Hat" }, { id: "wizard", name: "Wizard Hat" } ],
+  neck: [ { id: "scarf", name: "Red Scarf" }, { id: "bowtie", name: "Bow Tie" }, { id: "stripes", name: "Striped Scarf" }, { id: "rainbow", name: "Rainbow Scarf" }, { id: "cape", name: "Super Cape" } ],
+  eyes: [ { id: "goggles", name: "Racing Goggles" }, { id: "shades", name: "Cool Shades" }, { id: "ski", name: "Snow Goggles" }, { id: "hearts", name: "Heart Glasses" }, { id: "stars", name: "Star Glasses" } ]
+};
+// where things sit on each body type: hat [x, y, scale, tilt], eye [x, y, r], neck [x, y, width, angle], cape [x, y], band (rear) [x1, x2, y]
+const ANCH = {
+  side: {
+    rex:    { hat: [172, 42, 1, -10],  eye: [176, 56, 11],  neck: [150, 90, 30, 14],  cape: [140, 86] },
+    tops:   { hat: [186, 53, .78, -4], eye: [172, 66, 10],  neck: [142, 93, 30, 8],   cape: [134, 88] },
+    steggy: { hat: [174, 66, .85, -6], eye: [176, 78, 9],   neck: [150, 96, 28, 8],   cape: [142, 90] },
+    bronty: { hat: [180, 6, .72, -8],  eye: [184, 16, 7.5], neck: [146, 64, 24, -58], cape: [126, 92] }
+  },
+  rear: {
+    rex:    { hat: [100, 36, 1, 0],   eye: [132, 58, 9], band: [61, 139, 58], neck: [100, 89, 56], cape: [100, 80] },
+    tops:   { hat: [100, 27, .95, 0], eye: [126, 66, 7], band: [72, 128, 66], neck: [100, 92, 52], cape: [100, 84] },
+    steggy: { hat: [100, 57, .85, 0], eye: [120, 70, 6], band: [77, 123, 72], neck: [100, 92, 46], cape: [100, 84] },
+    bronty: { hat: [114, 4, .7, 0],   eye: [128, 14, 5], band: [95, 133, 15], neck: [103, 66, 24], cape: [100, 84] }
+  }
+};
+const GS = `stroke="${OL}" stroke-width="3" stroke-linejoin="round"`;
+function hatArt(k, view) {
+  const side = view === "side";
+  if (k === "cap") return side
+    ? `<path d="M-20 0 C-20 -24 18 -26 20 0 Z" fill="#e8433a" ${GS}/><path d="M16 -3 Q32 -2 40 4 L17 4 Z" fill="#b22a22" ${GS}/><circle cx="-1" cy="-21" r="3" fill="#b22a22"/>`
+    : `<path d="M-21 0 C-21 -26 21 -26 21 0 Z" fill="#e8433a" ${GS}/><path d="M-7 0 Q0 -8 7 0 Z" fill="#fff" ${GS}/><circle cx="0" cy="-22" r="3" fill="#b22a22"/>`;
+  if (k === "beanie") return `<path d="M-21 2 C-21 -28 21 -28 21 2 Z" fill="#3a86ff" ${GS}/><rect x="-23" y="-6" width="46" height="10" rx="4" fill="#ffd23f" ${GS}/><circle cx="0" cy="-28" r="7" fill="#fff" ${GS}/>`;
+  if (k === "party") return `<path d="M-15 2 L0 -42 L15 2 Z" fill="#ff5fa8" ${GS}/><path d="M-9 -14 L9 -14 M-5 -27 L5 -27" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="-44" r="6" fill="#ffd23f" ${GS}/>`;
+  if (k === "cowboy") return `<ellipse cx="0" cy="0" rx="34" ry="7" fill="#b07a3c" ${GS}/><path d="M-16 -1 C-19 -30 -5 -31 0 -24 C5 -31 19 -30 16 -1 Z" fill="#c98a48" ${GS}/><path d="M-16 -7 L16 -7" stroke="#6e4a24" stroke-width="4"/>`;
+  if (k === "tophat") return `<ellipse cx="0" cy="0" rx="26" ry="5" fill="#2b2f3a" ${GS}/><rect x="-16" y="-38" width="32" height="37" rx="3" fill="#2b2f3a" ${GS}/><rect x="-16" y="-11" width="32" height="6" fill="#e2332f"/>`;
+  if (k === "viking") return `<path d="M-17 -10 C-32 -14 -36 -28 -30 -40 C-27 -28 -22 -22 -12 -18 Z M17 -10 C32 -14 36 -28 30 -40 C27 -28 22 -22 12 -18 Z" fill="#fff6e0" ${GS}/><path d="M-21 2 C-21 -26 21 -26 21 2 Z" fill="#b8c2d3" ${GS}/><rect x="-22" y="-6" width="44" height="9" rx="3" fill="#8a94ab" ${GS}/><circle cx="-12" cy="-2" r="2" fill="#fff"/><circle cx="0" cy="-2" r="2" fill="#fff"/><circle cx="12" cy="-2" r="2" fill="#fff"/>`;
+  if (k === "wizard") return `<ellipse cx="0" cy="0" rx="28" ry="6" fill="#6a3fb0" ${GS}/><path d="M-18 -2 L8 -52 C10 -40 14 -20 18 -2 Z" fill="#9b5de5" ${GS}/><polygon points="${starPts(1, -18, 7)}" fill="#ffd23f"/>`;
+  return "";
+}
+function eyeArt(k, view, a) {
+  const [ex, ey, r] = a.eye;
+  const lens = {
+    goggles: `<circle cx="${ex}" cy="${ey}" r="${r + 3}" fill="#c98a48" ${GS}/><circle cx="${ex}" cy="${ey}" r="${r}" fill="#7fd3ff" fill-opacity=".8" ${GS}/><ellipse cx="${ex - r * .35}" cy="${ey - r * .4}" rx="${r * .3}" ry="${r * .18}" fill="#fff"/>`,
+    shades: `<rect x="${ex - r - 3}" y="${ey - r * .8}" width="${2 * r + 6}" height="${r * 1.6}" rx="${r * .55}" fill="#26304a" ${GS}/><path d="M${ex - r * .6} ${ey - r * .3} l${r * .5} 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`,
+    ski: `<rect x="${ex - r * 1.3}" y="${ey - r * .85}" width="${r * 2.6}" height="${r * 1.7}" rx="${r * .8}" fill="#ff8c1a" fill-opacity=".92" ${GS}/><path d="M${ex - r * .7} ${ey - r * .35} l${r * .6} 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`,
+    hearts: `<path d="M${ex} ${ey + r * 1.1} C${ex - r * 1.9} ${ey - r * .1} ${ex - r * .9} ${ey - r * 1.6} ${ex} ${ey - r * .55} C${ex + r * .9} ${ey - r * 1.6} ${ex + r * 1.9} ${ey - r * .1} ${ex} ${ey + r * 1.1} Z" fill="#ff5fa8" fill-opacity=".92" ${GS}/>`,
+    stars: `<polygon points="${starPts(ex, ey, r * 1.5)}" fill="#ffd23f" fill-opacity=".95" ${GS}/>`
+  }[k];
+  const strap = { goggles: ["#7a4a1f", 6], shades: ["#26304a", 3.5], ski: ["#ff5fa8", 7], hearts: ["#ff5fa8", 3.5], stars: ["#d9a400", 3.5] }[k];
+  if (view === "side") return `<path d="M${ex - r} ${ey + 1} L${ex - r - 30} ${ey + 5}" stroke="${strap[0]}" stroke-width="${strap[1]}" stroke-linecap="round"/>` + lens;
+  const [x1, x2, y] = a.band, full = k === "goggles" || k === "ski";
+  const band = full ? `<path d="M${x1} ${y} Q${(x1 + x2) / 2} ${y + 5} ${x2} ${y}" fill="none" stroke="${strap[0]}" stroke-width="${strap[1]}" stroke-linecap="round"/><rect x="${(x1 + x2) / 2 - 5}" y="${y - 2}" width="10" height="8" rx="2" fill="#c9ced8" ${GS}/>`
+    : `<path d="M${x1} ${y} l14 1 M${x2} ${y} l-14 1" stroke="${strap[0]}" stroke-width="${strap[1]}" stroke-linecap="round"/>`;
+  return band + lens;
+}
+const SCARF_FILL = { scarf: "#e2332f", stripes: "#3a86ff", rainbow: "url(#rbw)" };
+const RBW = `<defs><linearGradient id="rbw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f24646"/><stop offset=".33" stop-color="#ffd23f"/><stop offset=".66" stop-color="#3bb54a"/><stop offset="1" stop-color="#3a86ff"/></linearGradient></defs>`;
+function neckArt(k, view, a) {
+  if (k === "cape") { // only the clasp in front; the cape itself is drawn behind the body
+    const [cx, cy] = view === "side" ? a.cape : a.neck;
+    return view === "side" ? `<circle cx="${cx + 4}" cy="${cy}" r="5" fill="#ffd23f" ${GS}/>` : `<path d="M${cx - 26} ${cy - 4} Q${cx} ${cy + 4} ${cx + 26} ${cy - 4}" fill="none" stroke="#e2332f" stroke-width="7" stroke-linecap="round"/>`;
+  }
+  const [nx, ny, w, rot] = a.neck;
+  if (k === "bowtie") return view === "side"
+    ? `<g transform="translate(${nx} ${ny}) rotate(${rot || 0}) translate(${w * .38} 5)"><path d="M0 0 L-11 -8 L-11 8 Z M0 0 L11 -8 L11 8 Z" fill="#e2332f" ${GS}/><circle r="4" fill="#b22a22" ${GS}/></g>`
+    : `<rect x="${nx - w / 2}" y="${ny - 3}" width="${w}" height="6" rx="3" fill="#e2332f" ${GS}/>`;
+  const f = SCARF_FILL[k], stripes = k === "stripes";
+  if (view === "side") {
+    const h = w / 2;
+    return (k === "rainbow" ? RBW : "") + `<g transform="translate(${nx} ${ny}) rotate(${rot || 0})">
+      <path d="M${-h + 4} 2 C${-h - 10} 6 ${-h - 20} 0 ${-h - 32} 8 L${-h - 30} 18 C${-h - 18} 12 ${-h - 8} 16 ${-h + 6} 10 Z" fill="${f}" ${GS}/>
+      <path d="M${-h} -5 Q0 4 ${h} -5 L${h} 5 Q0 14 ${-h} 5 Z" fill="${f}" ${GS}/>
+      ${stripes ? `<path d="M${-h / 2} -2 L${-h / 2} 9 M0 1 L0 11 M${h / 2} -2 L${h / 2} 9 M${-h - 14} 5 L${-h - 12} 14 M${-h - 24} 5 L${-h - 22} 15" stroke="#fff" stroke-width="3"/>` : ""}</g>`;
+  }
+  return (k === "rainbow" ? RBW : "") + `<path d="M${nx - w / 2 + 8} ${ny + 3} L${nx - w / 2 - 4} ${ny + 30} L${nx - w / 2 + 9} ${ny + 33} L${nx - w / 2 + 19} ${ny + 5} Z" fill="${f}" ${GS}/>
+    <rect x="${nx - w / 2}" y="${ny - 6}" width="${w}" height="13" rx="6" fill="${f}" ${GS}/>
+    ${stripes ? `<path d="M${nx - w / 4} ${ny - 5} l0 11 M${nx} ${ny - 5} l0 11 M${nx + w / 4} ${ny - 5} l0 11" stroke="#fff" stroke-width="3"/>` : ""}`;
+}
+function capeArt(view, a) {
+  const [cx, cy] = a.cape;
+  return view === "side"
+    ? `<path d="M${cx + 4} ${cy - 6} C${cx - 30} ${cy - 24} ${cx - 72} ${cy - 30} ${cx - 104} ${cy - 22} L${cx - 96} ${cy - 8} L${cx - 108} ${cy + 4} C${cx - 70} ${cy + 2} ${cx - 34} ${cy + 10} ${cx + 4} ${cy + 6} Z" fill="#e2332f" ${GS}/><path d="M${cx - 20} ${cy - 4} C${cx - 46} ${cy - 12} ${cx - 72} ${cy - 14} ${cx - 92} ${cy - 10}" stroke="#b22a22" stroke-width="3" fill="none"/>`
+    : `<path d="M${cx - 30} ${cy - 6} Q${cx} ${cy + 2} ${cx + 30} ${cy - 6} L${cx + 46} ${cy + 34} Q${cx} ${cy + 44} ${cx - 46} ${cy + 34} Z" fill="#e2332f" ${GS}/><path d="M${cx} ${cy + 2} L${cx} ${cy + 38}" stroke="#b22a22" stroke-width="3"/>`;
+}
+function gearBehind(gear, B, view) { return gear && gear.neck === "cape" ? capeArt(view, ANCH[view][B]) : ""; }
+function gearFront(gear, B, view) {
+  if (!gear) return "";
+  const a = ANCH[view][B]; let s = "";
+  if (gear.neck) s += neckArt(gear.neck, view, a);
+  if (gear.eyes) s += eyeArt(gear.eyes, view, a);
+  if (gear.hat) { const [x, y, sc, t] = a.hat; s += `<g transform="translate(${x} ${y}) rotate(${t}) scale(${sc})">${hatArt(gear.hat, view)}</g>`; }
+  return s;
+}
+
+function skinned(d, skin) {
+  const k = KARTS.find(x => x.id === skin);
+  return (!k || !k.k1) ? d : Object.assign({}, d, { kart: k.k1, kart2: k.k2 });
+}
+
+function wheelSide(cx, cy, r) {
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#2b2f3a" stroke="${OL}" stroke-width="4"/>
+    <circle cx="${cx}" cy="${cy}" r="${r * 0.45}" fill="#c9ced8" stroke="${OL}" stroke-width="3"/>
+    <circle cx="${cx}" cy="${cy}" r="${r * 0.15}" fill="${OL}"/>`;
+}
+
+function dinoSide(d, skin, gear) {
+  const B = d.base || d.id, X = d.extra; d = skinned(d, skin);
+  // kart (facing right)
+  let s = `<ellipse cx="120" cy="168" rx="96" ry="9" fill="rgba(0,0,0,.18)"/>`;
+  // dino body parts behind the kart
+  if (B === "steggy" && !X) {
+    s += [[70, 72], [92, 60], [114, 58], [136, 64]].map(([x, y], i) =>
+      `<path d="M${x - 12} ${y + 30} L${x} ${y - 4} L${x + 12} ${y + 30} Z" fill="#ff8a65" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`).join("");
+  }
+  if (X === "sail") s += `<path d="M64 98 C66 44 92 24 112 28 C134 32 148 58 152 94 Z" fill="#ff8a65" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M86 92 L88 44 M104 90 L108 32 M122 90 L128 40 M138 92 L142 62" stroke="${OL}" stroke-width="3" stroke-linecap="round" opacity=".55"/>`;
+  if (X === "wings") s += `<path d="M104 92 L36 22 L150 80 Z" fill="${d.belly}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M104 92 L60 44" stroke="${OL}" stroke-width="3" opacity=".5"/>`;
+  if (B === "rex" || B === "steggy" || B === "tops") {
+    // tail curling out the back
+    s += `<path d="M58 118 C30 112 18 96 10 80 C30 92 44 98 62 100 Z" fill="${d.body}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`;
+    if (X === "armor") s += `<ellipse cx="14" cy="80" rx="13" ry="10" fill="${d.dark}" stroke="${OL}" stroke-width="4"/>`;
+    if (X === "feathers") s += `<path d="M14 82 l-10 -10 l14 2 l-6 -12 l12 8" fill="${d.dark}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>`;
+  }
+  if (B === "bronty") {
+    s += `<path d="M58 118 C34 118 20 108 12 96 C32 102 44 104 62 104 Z" fill="${d.body}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`;
+  }
+  s += gearBehind(gear, B, "side");
+  // torso
+  s += `<ellipse cx="110" cy="104" rx="44" ry="34" fill="${d.body}" stroke="${OL}" stroke-width="4"/>
+        <ellipse cx="126" cy="110" rx="22" ry="22" fill="${d.belly}"/>`;
+  if (X === "armor") s += [[78, 84], [96, 74], [116, 72], [136, 78], [86, 98], [106, 92]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7.5" fill="${d.dark}" stroke="${OL}" stroke-width="3"/>`).join("");
+  // head & neck
+  if (B === "rex") {
+    s += `<path d="M120 86 C122 52 150 36 182 40 C210 44 222 62 216 78 C212 90 196 96 176 96 L150 104 Z" fill="${d.body}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M176 82 C192 84 206 82 214 76" fill="none" stroke="${OL}" stroke-width="4" stroke-linecap="round"/>
+      <path d="M184 82 l4 7 l4 -6 M196 81 l4 7 l3 -7" fill="#fff" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="176" cy="56" r="11" fill="#fff" stroke="${OL}" stroke-width="3.5"/><circle cx="179" cy="57" r="6" fill="${OL}"/><circle cx="181" cy="54" r="2.2" fill="#fff"/>
+      <circle cx="204" cy="58" r="2.5" fill="${OL}"/>
+      <path d="M150 112 q14 2 18 -8" fill="none" stroke="${OL}" stroke-width="4" stroke-linecap="round"/>
+      <path d="M134 50 l6 -10 l6 10 M150 42 l6 -10 l6 10" fill="${d.dark}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>`;
+  } else if (B === "tops") {
+    s += `<path d="M118 60 C122 20 168 14 170 52 Z" fill="#ffd166" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>
+      ${[[128, 40], [140, 28], [154, 26]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="${d.dark}"/>`).join("")}
+      <path d="M128 92 C126 60 150 44 178 50 C206 56 216 74 208 88 C200 100 170 104 148 100 Z" fill="${d.body}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M204 74 L226 64 L210 84 Z" fill="#fff6e0" stroke="${OL}" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M164 52 L172 22 L180 54 Z M184 54 L196 28 L198 58 Z" fill="#fff6e0" stroke="${OL}" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="172" cy="66" r="10" fill="#fff" stroke="${OL}" stroke-width="3.5"/><circle cx="175" cy="67" r="5.5" fill="${OL}"/><circle cx="177" cy="64" r="2" fill="#fff"/>
+      <path d="M184 88 q10 4 18 -4" fill="none" stroke="${OL}" stroke-width="3.5" stroke-linecap="round"/>`;
+  } else if (B === "steggy") {
+    s += `<path d="M138 92 C140 70 158 60 180 64 C202 68 208 84 200 94 C192 104 166 104 150 102 Z" fill="${d.body}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="176" cy="78" r="9" fill="#fff" stroke="${OL}" stroke-width="3.5"/><circle cx="178" cy="79" r="5" fill="${OL}"/><circle cx="180" cy="76" r="1.8" fill="#fff"/>
+      <path d="M184 94 q8 3 14 -3" fill="none" stroke="${OL}" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse cx="160" cy="92" rx="5" ry="3" fill="#ff9db8" opacity=".8"/>`;
+  } else {
+    s += `<path d="M124 96 C124 60 140 30 160 14 C168 8 182 10 184 20 L170 32 C156 50 150 76 150 100 Z" fill="${d.body}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M152 18 C156 2 196 0 206 14 C214 26 200 36 182 34 C168 34 156 30 152 18 Z" fill="${d.body}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="184" cy="16" r="7.5" fill="#fff" stroke="${OL}" stroke-width="3"/><circle cx="186" cy="17" r="4.2" fill="${OL}"/><circle cx="187.5" cy="14.5" r="1.6" fill="#fff"/>
+      <path d="M190 28 q8 2 12 -4" fill="none" stroke="${OL}" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="140" cy="60" r="4" fill="${d.dark}" opacity=".5"/><circle cx="146" cy="44" r="3" fill="${d.dark}" opacity=".5"/>`;
+  }
+  if (X === "feathers") s += `<path d="M132 58 l-16 -8 l16 -2 l-12 -12 l18 6 l-2 -14 l12 14" fill="${d.dark}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>`;
+  if (X === "crown" && !(gear && gear.hat)) s += `<path d="M158 42 l3 -18 l9 10 l7 -15 l7 15 l9 -10 l2 18 Z" fill="#ffd23f" stroke="${OL}" stroke-width="3.5" stroke-linejoin="round"/><circle cx="177" cy="36" r="3" fill="#f24646"/>`;
+  if (X === "wings") s += `<path d="M196 80 L236 90 L198 96 Z" fill="#ffd166" stroke="${OL}" stroke-width="3.5" stroke-linejoin="round"/><path d="M152 74 L112 50 L160 66 Z" fill="${d.dark}" stroke="${OL}" stroke-width="3.5" stroke-linejoin="round"/>`;
+  s += gearFront(gear, B, "side");
+  // kart body (in front of the dino's lower half)
+  s += `<path d="M30 118 C30 106 40 100 54 100 L150 104 C174 104 196 112 214 124 C222 130 222 142 212 146 L40 146 C32 146 28 138 30 118 Z" fill="${d.kart}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>
+    ${kartDecal(skin, "side")}
+    <circle cx="96" cy="126" r="13" fill="#fff" stroke="${OL}" stroke-width="3"/>
+    <text x="96" y="131.5" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="15" fill="${OL}">${d.num}</text>
+    <path d="M22 98 L48 98 L52 110 L28 112 Z" fill="${d.kart2}" stroke="${OL}" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M150 100 L162 86" stroke="${OL}" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="164" cy="84" rx="9" ry="4" fill="#3a3f4f" stroke="${OL}" stroke-width="3" transform="rotate(-35 164 84)"/>
+    <rect x="16" y="130" width="16" height="8" rx="3" fill="#9aa3b5" stroke="${OL}" stroke-width="3"/>
+    ${wheelSide(62, 148, 20)}${wheelSide(188, 150, 16)}`;
+  // little arm on the wheel (rex)
+  if (B === "rex") s += `<path d="M138 106 q14 -2 20 -14" fill="none" stroke="${OL}" stroke-width="9" stroke-linecap="round"/><path d="M138 106 q14 -2 20 -14" fill="none" stroke="${d.body}" stroke-width="5" stroke-linecap="round"/>`;
+  if (gear && gear.neck === "bowtie") s += neckArt("bowtie", "side", ANCH.side[B]);   // over the little arms
+  return gear && gear.hat ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -30 240 210" width="240" height="210">${s}</svg>`
+    : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180">${s}</svg>`;
+}
+
+function dinoRear(d, skin, gear) {
+  const B = d.base || d.id, X = d.extra; d = skinned(d, skin);
+  let s = `<ellipse cx="100" cy="160" rx="88" ry="9" fill="rgba(0,0,0,.25)"/>`;
+  // dino seen from behind, sitting in the kart
+  if (B === "bronty") {
+    s += `<path d="M84 96 C84 60 92 30 104 16 C110 8 124 10 126 20 L120 28 C110 46 108 72 112 96 Z" fill="${d.body}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="114" cy="16" rx="20" ry="13" fill="${d.body}" stroke="${OL}" stroke-width="4"/>
+      <circle cx="128" cy="14" r="5" fill="#fff" stroke="${OL}" stroke-width="2.5"/><circle cx="129.5" cy="14.5" r="2.6" fill="${OL}"/>`;
+  }
+  if (B === "tops") {
+    s += `<path d="M58 70 C58 26 142 26 142 70 C142 84 58 84 58 70 Z" fill="#ffd166" stroke="${OL}" stroke-width="4"/>
+      ${[[70, 52], [84, 40], [100, 36], [116, 40], [130, 52]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="${d.dark}"/>`).join("")}
+      <path d="M70 46 L62 20 L82 40 Z M130 46 L138 20 L118 40 Z" fill="#fff6e0" stroke="${OL}" stroke-width="3.5" stroke-linejoin="round"/>`;
+  }
+  if (X === "sail") s += `<path d="M48 98 C40 0 160 0 152 98 Z" fill="#ff8a65" stroke="${OL}" stroke-width="4"/><path d="M68 84 L64 52 M84 76 L82 32 M116 76 L118 32 M132 84 L136 52" stroke="${OL}" stroke-width="3" opacity=".55"/>`;
+  if (X === "wings") s += `<path d="M70 88 L0 34 L14 104 L76 112 Z M130 88 L200 34 L186 104 L124 112 Z" fill="${d.belly}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`;
+  if (B === "steggy" && !X) {
+    s += [[72, 70, 15], [100, 58, 19], [128, 70, 15]].map(([x, y, r]) =>
+      `<path d="M${x - r} ${y + 26} L${x} ${y - r} L${x + r} ${y + 26} Z" fill="#ff8a65" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`).join("");
+  }
+  // shoulders / back
+  s += `<ellipse cx="100" cy="98" rx="44" ry="30" fill="${d.body}" stroke="${OL}" stroke-width="4"/>`;
+  s += gearBehind(gear, B, "rear");
+  if (X === "armor") s += [[74, 88], [100, 80], [126, 88], [86, 102], [114, 102]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="${d.dark}" stroke="${OL}" stroke-width="3"/>`).join("");
+  if (B === "rex") {
+    s += `<path d="M60 66 C60 34 140 34 140 66 C140 92 60 92 60 66 Z" fill="${d.body}" stroke="${OL}" stroke-width="4"/>
+      <path d="M84 40 l6 -10 l6 10 M98 36 l6 -10 l6 10" fill="${d.dark}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="132" cy="58" r="9" fill="#fff" stroke="${OL}" stroke-width="3"/><circle cx="134.5" cy="59" r="5" fill="${OL}"/><circle cx="136" cy="56.5" r="1.8" fill="#fff"/>
+      <path d="M50 96 q-12 -6 -10 -20" fill="none" stroke="${OL}" stroke-width="9" stroke-linecap="round"/><path d="M50 96 q-12 -6 -10 -20" fill="none" stroke="${d.body}" stroke-width="5" stroke-linecap="round"/>`;
+  } else if (B === "tops") {
+    s += `<ellipse cx="100" cy="70" rx="30" ry="22" fill="${d.body}" stroke="${OL}" stroke-width="4"/>
+      <circle cx="126" cy="66" r="7" fill="#fff" stroke="${OL}" stroke-width="3"/><circle cx="128" cy="67" r="3.6" fill="${OL}"/>`;
+  } else if (B === "steggy") {
+    s += `<ellipse cx="100" cy="74" rx="24" ry="18" fill="${d.body}" stroke="${OL}" stroke-width="4"/>
+      <circle cx="120" cy="70" r="6" fill="#fff" stroke="${OL}" stroke-width="3"/><circle cx="121.5" cy="71" r="3.2" fill="${OL}"/>`;
+  }
+  if (X === "feathers") s += `<path d="M86 40 l-6 -14 l12 8 l8 -14 l8 14 l12 -8 l-6 14" fill="${d.dark}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>`;
+  if (X === "crown" && !(gear && gear.hat)) s += `<path d="M80 40 l2 -18 l9 10 l9 -15 l9 15 l9 -10 l2 18 Z" fill="#ffd23f" stroke="${OL}" stroke-width="3.5" stroke-linejoin="round"/><circle cx="100" cy="33" r="3" fill="#f24646"/>`;
+  if (X === "wings") s += `<path d="M94 60 L72 34 L106 58 Z" fill="${d.dark}" stroke="${OL}" stroke-width="3.5" stroke-linejoin="round"/>`;
+  s += [[84, 96], [100, 104], [116, 96]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="${d.dark}" opacity=".45"/>`).join("");
+  s += gearFront(gear, B, "rear");
+  // kart rear
+  s += `<path d="M24 92 L176 92 L170 104 L30 104 Z" fill="${d.kart2}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="40" y="104" width="12" height="16" fill="${d.kart2}" stroke="${OL}" stroke-width="3"/><rect x="148" y="104" width="12" height="16" fill="${d.kart2}" stroke="${OL}" stroke-width="3"/>
+    <path d="M34 116 L166 116 C172 116 176 122 174 130 L168 148 L32 148 L26 130 C24 122 28 116 34 116 Z" fill="${d.kart}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>
+    ${kartDecal(skin, "rear")}
+    <circle cx="100" cy="132" r="12" fill="#fff" stroke="${OL}" stroke-width="3"/>
+    <text x="100" y="137.5" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="15" fill="${OL}">${d.num}</text>
+    <rect x="62" y="146" width="14" height="9" rx="3" fill="#9aa3b5" stroke="${OL}" stroke-width="3"/><rect x="124" y="146" width="14" height="9" rx="3" fill="#9aa3b5" stroke="${OL}" stroke-width="3"/>
+    <rect x="4" y="112" width="32" height="46" rx="10" fill="#2b2f3a" stroke="${OL}" stroke-width="4"/>
+    <rect x="164" y="112" width="32" height="46" rx="10" fill="#2b2f3a" stroke="${OL}" stroke-width="4"/>
+    <path d="M10 124 h20 M10 136 h20 M10 148 h20 M170 124 h20 M170 136 h20 M170 148 h20" stroke="#4a5060" stroke-width="3"/>`;
+  return gear && gear.hat ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -30 200 200" width="200" height="200">${s}</svg>`
+    : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" width="200" height="170">${s}</svg>`;
+}
+
+function dinoSVG(id, view, skin, gear) {
+  const d = ALL_DINOS.find(x => x.id === id);
+  return view === "rear" ? dinoRear(d, skin, gear) : dinoSide(d, skin, gear);
+}
+if (typeof module !== "undefined") module.exports = { DINOS, dinoSVG };
+
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+function load(k,d){ try{ return JSON.parse(localStorage.getItem(k))||d; }catch(e){ return d; } }
+function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+const PREF=load("dinoMatch_v1",{deck:"mix",size:6,sound:true});
+
+/* ---------- shapes (same art as Dino Dash) ---------- */
+const COLORS={red:"#f24646",blue:"#3a86ff",yellow:"#ffd23f",green:"#3bb54a",purple:"#9b5de5",orange:"#ff8c1a"};
+function roundRect(c,x,y,w,h,r){ c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+function shapePath(c,shape,x,y,r){
+  c.beginPath();
+  if(shape==="circle") c.arc(x,y,r,0,Math.PI*2);
+  else if(shape==="square") roundRect(c,x-r*.9,y-r*.9,r*1.8,r*1.8,r*.18);
+  else if(shape==="rectangle") roundRect(c,x-r*1.2,y-r*.65,r*2.4,r*1.3,r*.15);
+  else if(shape==="oval") c.ellipse(x,y,r*1.2,r*.75,0,0,Math.PI*2);
+  else if(shape==="triangle"){ c.moveTo(x,y-r); c.lineTo(x+r*1.05,y+r*.8); c.lineTo(x-r*1.05,y+r*.8); c.closePath(); }
+  else if(shape==="diamond"){ c.moveTo(x,y-r*1.1); c.lineTo(x+r*.8,y); c.lineTo(x,y+r*1.1); c.lineTo(x-r*.8,y); c.closePath(); }
+  else if(shape==="star"){ for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, rr=i%2?r*.45:r*1.05; const px=x+rr*Math.cos(a), py=y+rr*Math.sin(a); i?c.lineTo(px,py):c.moveTo(px,py); } c.closePath(); }
+  else if(shape==="heart"){ c.moveTo(x,y+r*.95); c.bezierCurveTo(x-r*1.5,y-r*.1,x-r*.75,y-r*1.25,x,y-r*.45); c.bezierCurveTo(x+r*.75,y-r*1.25,x+r*1.5,y-r*.1,x,y+r*.95); c.closePath(); }
+}
+function shapeCanvas(shape,color){
+  const c=document.createElement("canvas"); c.width=c.height=200; const g=c.getContext("2d"), x=100,y=104,r=62;
+  shapePath(g,shape,x,y,r); g.lineJoin="round"; g.lineWidth=r*.3; g.strokeStyle="#26304a"; g.stroke(); g.fillStyle=COLORS[color]; g.fill();
+  g.save(); shapePath(g,shape,x,y,r); g.clip(); g.fillStyle="rgba(255,255,255,.35)"; g.beginPath(); g.ellipse(x-r*.35,y-r*.45,r*.45,r*.22,-.5,0,Math.PI*2); g.fill(); g.restore();
+  return c;
+}
+
+/* ---------- decks ---------- */
+const DINO_CARDS=DINOS.map(d=>({id:"d-"+d.id, name:d.name, say:`${d.name} the ${d.kind}`, svg:dinoSVG(d.id,"side")}));
+const PICS=[
+  ["trex","🦖","T. rex"],["longneck","🦕","Long neck"],["egg","🥚","Dino egg"],["volcano","🌋","Volcano"],["bone","🦴","Bone"],
+  ["fire","🚒","Fire truck"],["police","🚓","Police car"],["ambulance","🚑","Ambulance"],["bus","🚌","School bus"],["tractor","🚜","Tractor"],
+  ["race","🏎️","Race car"],["truck","🚚","Truck"],["taxi","🚕","Taxi"],["train","🚂","Train"]
+].map(([id,e,name])=>({id,e,name,say:name}));
+const SHAPE_CARDS=[["circle","red"],["square","blue"],["triangle","green"],["star","yellow"],["heart","purple"],["rectangle","orange"],["oval","blue"],["diamond","red"]]
+  .map(([s,c])=>({id:"s-"+s, shape:s, color:c, name:s.charAt(0).toUpperCase()+s.slice(1), say:`${c} ${s}`}));
+const DECKS={
+  mix:{label:"Dinos & cars", em:"🦖🚗", pool:()=>DINO_CARDS.concat(PICS)},
+  dinos:{label:"Race dinos", em:"🏁", pool:()=>DINO_CARDS.concat(PICS.filter(p=>["trex","longneck","egg","volcano"].includes(p.id)))},
+  shapes:{label:"Shapes", em:"🔺", pool:()=>SHAPE_CARDS}
+};
+const SIZES={3:{label:"6 cards",em:"🐣",cols:3},6:{label:"12 cards",em:"🦕",cols:4},8:{label:"16 cards",em:"🦖",cols:4}};
+
+/* ---------- sound ---------- */
+function speak(t){ if(!PREF.sound||!("speechSynthesis" in window)) return; try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.rate=.95; u.pitch=1.15; const v=(speechSynthesis.getVoices()||[]).find(v=>/^en(-|_)US/i.test(v.lang)); if(v) u.voice=v; speechSynthesis.speak(u); }catch(e){} }
+let AC=null;
+function blip(freqs,dur,type,vol){ if(!PREF.sound) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const t=AC.currentTime; freqs.forEach((f,i)=>{ const o=AC.createOscillator(), g=AC.createGain(); o.type=type||"sine"; o.frequency.value=f; g.gain.setValueAtTime(.0001,t+i*dur); g.gain.exponentialRampToValueAtTime(vol||.2,t+i*dur+.02); g.gain.exponentialRampToValueAtTime(.0001,t+(i+1)*dur+.12); o.connect(g).connect(AC.destination); o.start(t+i*dur); o.stop(t+(i+1)*dur+.15); }); }catch(e){} }
+function say(text){ $("sayBox").innerHTML=`<div class="say">${text}</div>`; clearTimeout(say.t); say.t=setTimeout(()=>$("sayBox").innerHTML="",1200); }
+
+/* ---------- menu ---------- */
+const FOOT=`<svg viewBox="0 0 100 100"><g fill="#fff" stroke="#26304a" stroke-width="4"><ellipse cx="50" cy="64" rx="22" ry="20"/><ellipse cx="24" cy="38" rx="9" ry="12"/><ellipse cx="50" cy="26" rx="9" ry="12"/><ellipse cx="76" cy="38" rx="9" ry="12"/></g></svg>`;
+function menu(){
+  $("scrMenu").hidden=false; $("scrPlay").hidden=true; $("menuBtn").hidden=true; $("win").hidden=true;
+  $("heroArt").innerHTML=dinoSVG("rex","side");
+  $("decks").innerHTML=Object.keys(DECKS).map(k=>`<button class="opt" data-deck="${k}" aria-pressed="${k===PREF.deck}"><span class="em">${DECKS[k].em}</span>${DECKS[k].label}</button>`).join("");
+  $("sizes").innerHTML=Object.keys(SIZES).map(k=>`<button class="opt" data-size="${k}" aria-pressed="${+k===PREF.size}"><span class="em">${SIZES[k].em}</span>${SIZES[k].label}</button>`).join("");
+  $("decks").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ PREF.deck=b.dataset.deck; save("dinoMatch_v1",PREF); menu(); speak(DECKS[PREF.deck].label); });
+  $("sizes").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ PREF.size=+b.dataset.size; save("dinoMatch_v1",PREF); menu(); speak(SIZES[PREF.size].label); });
+}
+
+/* ---------- game ---------- */
+let M=null;
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function start(){
+  const pool=shuffle(DECKS[PREF.deck].pool()).slice(0,PREF.size);
+  const cards=shuffle(pool.concat(pool)).map((c,i)=>({...c,key:i}));
+  M={cards, open:[], found:0, tries:0, lock:false};
+  $("scrMenu").hidden=true; $("scrPlay").hidden=false; $("menuBtn").hidden=false; $("win").hidden=true;
+  layout();
+  $("board").innerHTML=cards.map((c,i)=>`<button class="card" data-i="${i}" aria-label="Card ${i+1}, face down"><div class="in"><div class="face back">${FOOT}</div><div class="face front"><div class="pic" data-pic="${i}"></div><div class="lbl">${c.name}</div></div></div></button>`).join("");
+  cards.forEach((c,i)=>{ const p=$("board").querySelector(`[data-pic="${i}"]`); if(c.svg) p.innerHTML=c.svg; else if(c.shape) p.appendChild(shapeCanvas(c.shape,c.color)); else p.textContent=c.e; });
+  $("board").querySelectorAll(".card").forEach(b=>b.addEventListener("click",()=>flip(+b.dataset.i)));
+  renderFound();
+  speak("Find two that match!");
+}
+function layout(){
+  if(!M) return;
+  const n=M.cards.length, cols=SIZES[PREF.size].cols, rows=Math.ceil(n/cols);
+  const wide=innerWidth>innerHeight*1.15;
+  const c=wide?Math.max(cols,Math.ceil(n/Math.min(rows,3))):cols, r=Math.ceil(n/c);
+  // fit cards into the space left on screen (cards are 3:4)
+  const availH=innerHeight-150, availW=Math.min(1100,innerWidth)-40, gap=14;
+  const wByH=((availH-gap*(r-1))/r)*0.75, wByW=(availW-gap*(c-1))/c;
+  const w=Math.max(70,Math.min(wByH,wByW,190));
+  $("board").style.gridTemplateColumns=`repeat(${c}, ${Math.floor(w)}px)`;
+}
+addEventListener("resize",layout);
+function renderFound(){
+  const total=M.cards.length/2;
+  $("found").innerHTML=`Matches ${Array.from({length:total},(_,i)=>`<i class="${i<M.found?"on":""}">⭐</i>`).join("")}`;
+}
+function flip(i){
+  if(!M||M.lock) return;
+  const c=M.cards[i], el=$("board").querySelector(`[data-i="${i}"]`);
+  if(el.classList.contains("up")||el.classList.contains("done")) return;
+  el.classList.add("up"); el.setAttribute("aria-label",`Card ${i+1}: ${c.name}`);
+  blip([520],.06,"triangle",.12); speak(c.say);
+  M.open.push(i);
+  if(M.open.length<2) return;
+  M.tries++; M.lock=true;
+  const [a,b]=M.open, A=M.cards[a], B=M.cards[b];
+  if(A.id===B.id){
+    setTimeout(()=>{
+      [a,b].forEach(k=>{ const e=$("board").querySelector(`[data-i="${k}"]`); e.classList.remove("up"); e.classList.add("done"); });
+      M.found++; M.open=[]; M.lock=false; renderFound();
+      blip([660,880,1180],.09,"triangle",.2);
+      const praise=["Match!","You did it!","Great job!","Yay!","Super!"][Math.floor(Math.random()*5)];
+      say(praise+" ⭐"); speak(`${praise} Two ${plural(A)}!`);
+      if(M.found===M.cards.length/2) setTimeout(win,1100);
+    },650);
+  } else {
+    setTimeout(()=>{ [a,b].forEach(k=>{ const e=$("board").querySelector(`[data-i="${k}"]`); e.classList.remove("up"); e.setAttribute("aria-label",`Card ${k+1}, face down`); }); M.open=[]; M.lock=false; },1300);
+  }
+}
+function plural(c){
+  const n=c.shape?`${c.color} ${c.shape}s`:c.name;
+  if(c.shape) return n;
+  if(/^(Rex|Tops|Steggy|Bronty)$/.test(n)) return n+"s";
+  if(/s$/.test(n)) return n+"es"; if(/x$/.test(n)) return n+"es";
+  return n.charAt(0).toLowerCase()+n.slice(1)+"s";
+}
+function win(){
+  const total=M.cards.length/2, perfect=M.tries<=total+2, ok=M.tries<=total*2;
+  const stars=perfect?3:ok?2:1;
+  $("winBox").innerHTML=`<div class="hero">${dinoSVG(["rex","tops","steggy","bronty"][Math.floor(Math.random()*4)],"side")}</div>
+    <h2>You matched them all!</h2><div class="stars">${"⭐".repeat(stars)}${"<span style='opacity:.25'>⭐</span>".repeat(3-stars)}</div>
+    <div class="row"><button class="go small" id="againBtn">Play again</button><button class="go small blue" id="menu2Btn">Change cards</button></div>`;
+  $("win").hidden=false; $("againBtn").onclick=start; $("menu2Btn").onclick=menu;
+  blip([523,659,784,1047,1319],.12,"triangle",.22); speak("Hooray! You matched them all!");
+  for(let i=0;i<40;i++){ const d=document.createElement("div"); d.className="conf"; d.style.left=Math.random()*100+"vw"; d.style.background=Object.values(COLORS)[i%6]; d.style.animationDuration=(1.6+Math.random()*1.6)+"s"; d.style.animationDelay=(Math.random()*.6)+"s"; document.body.appendChild(d); setTimeout(()=>d.remove(),3800); }
+}
+
+$("goBtn").onclick=start;
+$("menuBtn").onclick=menu;
+$("sndBtn").onclick=()=>{ PREF.sound=!PREF.sound; save("dinoMatch_v1",PREF); $("sndBtn").setAttribute("aria-pressed",String(PREF.sound)); $("sndBtn").textContent=PREF.sound?"🔊 Sound":"🔇 Sound"; if(!PREF.sound) try{speechSynthesis.cancel();}catch(e){} };
+$("sndBtn").setAttribute("aria-pressed",String(PREF.sound)); $("sndBtn").textContent=PREF.sound?"🔊 Sound":"🔇 Sound";
+menu();
+window.__match={get M(){return M;}, start, flip};
+})();
+</script>
+</body>
+</html>

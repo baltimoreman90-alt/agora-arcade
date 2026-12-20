@@ -150,6 +150,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
 .custom-tag{display:inline-block;background:#fffaf0;border:1px solid var(--brass);color:var(--brass-text);border-radius:999px;padding:.15em .7em;font-size:.8rem;font-weight:800;margin-bottom:8px}
 @media (prefers-reduced-motion:reduce){.teacher summary::before{transition:none}}
 </style>
+<script src="agora-questions.js"></script>
 </head>
 <body>
 
@@ -264,6 +265,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
       <ul class="recap" id="recap"></ul>
       <div class="share" id="shareText"></div>
       <button class="btn" id="copyBtn">Copy result to share</button>
+      <button class="btn" id="againBtn" hidden style="margin-left:8px">Play again</button>
     </div>
   </div>
 </section>
@@ -762,13 +764,15 @@ function modeOf(s){
   return std?"":"q"+s.count+"-p"+s.points.join(".")+"-t"+s.secs+"-b"+(s.bonus?1:0);
 }
 function linkFor(s){
-  const u=new URL(location.href); u.search=""; u.hash="";
+  const u=new URL(location.href); u.search=""; u.hash=CSET?location.hash:"";
   const m=modeOf(s);
   if(m){ u.searchParams.set("q",s.count); u.searchParams.set("p",s.points.join("-")); u.searchParams.set("t",s.secs); u.searchParams.set("b",s.bonus?1:0); }
   return u.toString();
 }
 const S = readSettings(), MODE = modeOf(S), BASE_PER_DAY = DEFAULTS.count;
-const HINT_SECS = S.secs, PER_DAY = S.count, BONUS_MAX = S.bonus?Math.round(S.points[0]/10):0;
+/* Custom question set from the Question Builder link (questions.html). Null for the regular daily game. */
+const CSET = (window.AgoraQuestions && AgoraQuestions.current()) || null;
+const HINT_SECS = S.secs, PER_DAY = CSET ? Math.min(CSET.questions.length, new URLSearchParams(location.search).has("q") ? S.count : 20) : S.count, BONUS_MAX = S.bonus?Math.round(S.points[0]/10):0;
 
 /* ---------- helpers ---------- */
 function $(id){ return document.getElementById(id); }
@@ -806,8 +810,8 @@ function dailyList(d){
 function optionsFor(q,d){
   const r=rng(hashStr("pick-"+d+"-"+q.answer));
   const opts=shuffle([q.answer].concat(q.wrong),r);
-  const cut=q.wrong[Math.floor(r()*q.wrong.length)];
-  return {opts,cut:opts.indexOf(cut)};
+  const cut=q.wrong.length>1?q.wrong[Math.floor(r()*q.wrong.length)]:null;
+  return {opts,cut:cut==null?-1:opts.indexOf(cut)};
 }
 
 
@@ -823,7 +827,13 @@ function todaysList(d){
 
 /* ---------- game ---------- */
 const TODAY=todayStr();
-const LIST=todaysList(TODAY);
+function customList(){
+  const all=CSET.questions.slice();
+  for(let i=all.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [all[i],all[j]]=[all[j],all[i]]; }
+  return all.slice(0,PER_DAY).map((x,k)=>({i:-1-k,ch:0,answer:x.a,wrong:x.wrong,prompt:x.q,fact:x.ex,
+    clues:["",x.hint||"No hint for this one. Keep thinking!",x.wrong.length>1?"One wrong answer is crossed out below.":"Last chance: make your pick."]}));
+}
+const LIST=CSET?customList():todaysList(TODAY);
 const C=2*Math.PI*34;
 let G=null, tick=null;
 
@@ -862,7 +872,7 @@ function nextQuestion(){
   G.cur={q,opts:o.opts,cut:o.cut,stage:0,left:HINT_SECS*1000,done:false,correct:false,picked:-1};
   G.paused=false; $("pauseBtn").hidden=false; $("pauseBtn").textContent="Pause"; $("pauseCard").hidden=true; $("clockBox").classList.remove("paused"); $("skipBtn").disabled=false;
   $("progLabel").textContent="Question "+(G.i+1)+" of "+LIST.length;
-  $("chapNum").textContent="Chapter "+q.ch+" · "+(CHAPTERS[q.ch]||"");
+  $("chapNum").textContent=CSET?CSET.title:"Chapter "+q.ch+" · "+(CHAPTERS[q.ch]||"");
   $("qText").textContent=q.prompt;
   $("reveal").hidden=true; $("nextBtn").hidden=true; $("skipBtn").hidden=false;
   $("feedback").textContent=""; $("feedback").className="feedback";
@@ -937,7 +947,7 @@ function endQuestion(k,why){
   G.score+=pts;
   G.results[G.i]={answer:c.q.answer,correct,stage:c.stage,pts};
   $("reveal").hidden=false; $("revealWho").textContent=c.q.answer;
-  $("revealFact").textContent="Why it matters: "+c.q.fact;
+  $("revealFact").textContent=c.q.fact?(CSET?c.q.fact:"Why it matters: "+c.q.fact):""; $("revealFact").hidden=!c.q.fact;
   const fb=$("feedback");
   fb.className="feedback "+(correct?"good":"bad");
   fb.textContent=correct?("Correct! +"+fmt(pts)+" points"):(why? why+" The answer was "+c.q.answer+"." : "Not quite. The answer was "+c.q.answer+".");
@@ -949,14 +959,14 @@ function endQuestion(k,why){
 
 function shareLines(res){
   const sq={0:"🟩",1:"🟨",2:"🟧"};
-  return "Capitol Clues Quick Pick"+(MODE?" (class game)":"")+" · "+prettyDate(TODAY).replace(/^\w+, /,"")+"\n"+fmt(res.score)+" pts · "+res.correct+"/"+PER_DAY+"\n"+res.marks.map(m=>m<0?"⬛":sq[m]).join("");
+  return "Capitol Clues Quick Pick"+(CSET?" · "+CSET.title:(MODE?" (class game)":""))+" · "+prettyDate(TODAY).replace(/^\w+, /,"")+"\n"+fmt(res.score)+" pts · "+res.correct+"/"+PER_DAY+"\n"+res.marks.map(m=>m<0?"⬛":sq[m]).join("");
 }
 function finish(){
   stop();
   const correct=G.results.filter(r=>r.correct).length;
   const res={date:TODAY,score:G.score,correct,secs:Math.round((performance.now()-G.t0-G.pausedMs)/1000),
     marks:G.results.map(r=>r.correct?r.stage:-1),list:G.results.map(r=>({answer:r.answer,pts:r.pts,correct:r.correct,stage:r.stage}))};
-  lsSet("cp_day_"+TODAY+MODE,res);
+  if(!CSET) lsSet("cp_day_"+TODAY+MODE,res);
   showResults(res);
 }
 function showResults(res){
@@ -967,7 +977,8 @@ function showResults(res){
   const col={0:"var(--good)",1:"var(--brass)",2:"#e08a4f"};
   $("recap").innerHTML=(res.list||[]).map(r=>'<li><i style="background:'+(r.correct?col[r.stage]:"#7a8599")+'"></i><span>'+esc(r.answer)+'</span><b>'+(r.correct?"+"+fmt(r.pts):"—")+'</b></li>').join("");
   $("shareText").textContent=shareLines(res);
-  $("submitMsg").textContent="Saved on this device.";
+  $("submitMsg").textContent=CSET?"":"Saved on this device.";
+  $("againBtn").hidden=!CSET;
 }
 
 
@@ -984,6 +995,12 @@ function renderRules(){
   $("ladder").innerHTML=p.map((v,k)=>'<span'+(k===0?' class="on"':'')+'>'+fmt(v)+'</span>').join("");
   $("playBtn").textContent="Play today's "+n;
   $("playedNote").textContent="Come back after midnight Eastern for "+n+" new questions.";
+  if(CSET){
+    $("startTitle").textContent=CSET.title;
+    $("startSub").textContent=n+" questions from your teacher's set"+(CSET.questions.length>n?" (a new mix of "+CSET.questions.length+" each time)":"")+". Play as many times as you like.";
+    $("customTag").textContent="Custom questions"; $("customTag").hidden=false;
+    $("playBtn").textContent="Play "+n+" questions";
+  }
 }
 function panelSettings(){
   return {count:clampInt($("setCount").value,3,20,S.count),
@@ -1013,7 +1030,7 @@ function initPanel(){
 function home(){
   $("dateLabel").textContent=prettyDate(TODAY);
   renderRules(); initPanel();
-  const done=lsGet("cp_day_"+TODAY+MODE);
+  const done=CSET?null:lsGet("cp_day_"+TODAY+MODE);
   if(done){
     $("startCard").hidden=true; $("playedCard").hidden=false;
     $("playedSummary").innerHTML='<p style="font-size:1.2rem;margin:.2rem 0"><b>'+fmt(done.score)+' pts</b> · '+done.correct+'/'+PER_DAY+' correct</p><button class="btn" id="viewRes">See my result</button>';
@@ -1022,6 +1039,7 @@ function home(){
 }
 
 $("playBtn").addEventListener("click",start);
+$("againBtn").addEventListener("click",()=>location.reload());
 $("choices").addEventListener("click",e=>{ const b=e.target.closest(".choice"); if(b && !b.disabled) pick(Number(b.dataset.k)); });
 $("skipBtn").addEventListener("click",()=>endQuestion(-1,"Skipped."));
 $("pauseBtn").addEventListener("click",()=>{ if(G&&G.paused) resume(); else pause(); });
