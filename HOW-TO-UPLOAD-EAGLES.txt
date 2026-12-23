@@ -1,0 +1,17 @@
+EAGLES AND ELEPHANTS - adding the game to Agora Arcade
+
+Upload these 4 files:
+  eagles-and-elephants.html       the game
+  demo-eagles-and-elephants.mp4   the demo video
+  demo-eagles-and-elephants.jpg   the picture shown before the video plays
+  index.html                      your home page, with the new game and video added
+
+1. Unzip this file and open the folder.
+2. In your agora-arcade repository, click Add file > Upload files.
+3. Drag the 4 files onto the page and wait until all of them finish loading.
+4. Click Commit changes. The new index.html replaces the old one.
+5. Wait a minute or two, open your site, and press Ctrl + Shift + R.
+
+This index.html was made from the one you uploaded on December 22, 2026 at 8:32 PM.
+If you change your home page before uploading this one, ask for a fresh copy first,
+or your newer changes will be replaced.

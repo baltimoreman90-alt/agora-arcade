@@ -492,7 +492,7 @@ footer a:hover{color:var(--ink)}
 <div class="page" data-page="demos" hidden>
   <section aria-labelledby="demosH">
     <div class="wrap">
-      <div class="sec-head"><div class="rule eyebrow">See it in action</div><h1 id="demosH" style="font-size:clamp(1.9rem,4vw,2.8rem)">Demo videos</h1><p class="lede" style="margin:0">Short, silent walkthroughs with captions. Use the arrows to flip through them.</p></div>
+      <div class="sec-head"><div class="rule eyebrow">See it in action</div><h1 id="demosH" style="font-size:clamp(1.9rem,4vw,2.8rem)">Demo videos</h1><p class="lede" style="margin:0">Short walkthroughs with captions. Use the arrows to flip through them.</p></div>
       <div class="reel" data-reel id="demoReel"></div>
     </div>
   </section>
@@ -726,6 +726,10 @@ const GAMES = [
    href:"ensi-of-sumer.html", time:"1 session to a full unit", format:"2–6 teams · Projector or Chromebooks",
    blurb:"Grand strategy in ancient Sumer, about 2500 BCE. Each team rules a real city-state: feed the people, raise a ziggurat, and send merchants, envoys, armies, and assassins against rivals until Sargon of Akkad marches south.",
    how:["Pick Rival Councils (teams share one screen and take secret turns) or Parallel Worlds (each team on its own device with the same World Code).","Choose a length: 8 years fits one session, 15 fits 2–3, and 25 fits a full unit. Progress saves after every turn.","Use the Teacher panel to add or cut years, turn off assassination or war, and copy a save code. End with the built-in debrief questions."]},
+  {id:"eagles", name:"Eagles and Elephants", glyph:"EE", cls:"world", clsName:"World History", mode:"team", band:"712", demo:"eagles",
+   href:"eagles-and-elephants.html", time:"15 min to a full unit", format:"Solo or 2–4 teams · Computer or Chromebook",
+   blurb:"Command the armies of the ancient world. Lead one of 10 civilizations from the Roman era across a map of 58 regions, build up your lands, make alliances, and fight big formation battles against the computer or another team.",
+   how:["For a single class period, pick a quick battle or one of 9 historical battles. Each historical battle ends with what really happened.","For a longer unit, start a campaign with 1 to 4 teams. Each turn opens with a history question that earns money or troops.","In battle, drag a box to select troops, then right-click to send them. Answering a history, science or math question can bring a second army.","Campaigns save in the browser. Use the campaign menu to copy a save code and carry on using another computer."]},
   {id:"ntl", name:"Name That Leader", glyph:"NL", cls:"gov", clsName:"Government", mode:"team", band:"712",
    href:"name-that-leader.html", time:"10–30 min", format:"2–6 teams · Projector",
    blurb:"A portrait appears and a new clue unlocks every 15 seconds. Teams call out the leader: 4 points from the picture alone, down to 1 after the last clue.",
@@ -759,6 +763,7 @@ const SIDE = [
 const VIDEOS = [
   {id:"critters", file:"demo-scholar-critters", title:"Scholar Critters", len:"2:24", text:"Pick a challenge and a starter, answer questions to attack and catch critters, check the Critterdex, and play a Quick Battle."},
   {id:"pin", file:"demo-pin-the-past", title:"Pin the Past", len:"1:14", text:"Spin the globe, use the terrain as a clue, drop a pin, and see how close you got to three moments in history."},
+  {id:"eagles", file:"demo-eagles-and-elephants", title:"Eagles and Elephants", len:"1:33", text:"Design a banner, answer the question of the turn, build an empire, and lead legions and elephants into battle."},
   {id:"r270", file:"demo-road-to-270", title:"Road to 270", len:"1:32", text:"Set up candidates, follow the tutorial, campaign in swing states, and count the votes on election night."},
   {id:"cts", file:"demo-claim-the-states", title:"Claim the States", len:"1:00", text:"Claim states, check the economy and market, answer a history question before battle, and pass laws."},
   {id:"ybtj", file:"demo-you-be-the-judge", title:"You Be the Judge", len:"0:38", text:"Read a case, unlock clues, let a team buzz in, and reveal the Supreme Court's real ruling."},
