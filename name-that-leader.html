@@ -159,7 +159,11 @@ kbd{font-family:var(--body);font-weight:800;font-size:.8em;border:1px solid var(
 .recap{max-width:900px;margin:0 auto;text-align:left}
 .recap li{margin-bottom:4px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--panel-2);border:1px solid var(--brass);border-radius:10px;padding:.6em 1em;font-weight:600;z-index:10}
+.qcard{padding:clamp(16px,2.4vw,34px);text-align:center;font-family:var(--display);color:var(--text);line-height:1.2;overflow-wrap:anywhere;max-height:100%;overflow:auto}
+.custom .frame-inner{aspect-ratio:4/3}
+.custom .stage>div:first-child{min-width:0}
 </style>
+<script src="agora-questions.js"></script>
 </head>
 <body>
 
@@ -167,11 +171,11 @@ kbd{font-family:var(--body);font-weight:800;font-size:.8em;border:1px solid var(
 <section id="setup" class="wrap">
   <header class="masthead">
     <div>
-      <div class="eyebrow">Government &amp; Law · Classroom Game</div>
-      <h1>Name That Leader</h1>
-      <p class="muted">A portrait appears. Every 15 seconds without a correct answer, a new clue unlocks. Name the leader early for more points.</p>
+      <div class="eyebrow" id="topTag">Government &amp; Law · Classroom Game</div>
+      <h1 id="gName">Name That Leader</h1>
+      <p class="muted" id="gIntro">A portrait appears. Every 15 seconds without a correct answer, a new clue unlocks. Name the leader early for more points.</p>
     </div>
-    <div class="keys">Keys in play: <kbd>Space</kbd> pause · <kbd>H</kbd> next hint · <kbd>R</kbd> reveal · <kbd>1</kbd>–<kbd>6</kbd> award team · <kbd>N</kbd> next leader · <kbd>M</kbd> choices on/off · <kbd>F</kbd> full screen</div>
+    <div class="keys">Keys in play: <kbd>Space</kbd> pause · <kbd>H</kbd> next hint · <kbd>R</kbd> reveal · <kbd>1</kbd>–<kbd>6</kbd> award team · <kbd>N</kbd> next · <kbd>M</kbd> choices on/off · <kbd>F</kbd> full screen</div>
   </header>
 
   <div class="setup-grid">
@@ -187,12 +191,12 @@ kbd{font-family:var(--body);font-weight:800;font-size:.8em;border:1px solid var(
     </div>
 
     <div class="card">
-      <h2>Leaders</h2>
+      <h2 id="poolH">Leaders</h2>
       <div id="catChecks" class="checks"></div>
-      <label class="check" style="margin-top:10px"><input type="checkbox" id="typeOn"><span><b>Typed answers:</b> show an answer box to type the name</span></label>
-      <label class="check" style="margin-top:6px"><input type="checkbox" id="mcOn"><span><b>Multiple choice:</b> show 4 names on screen</span></label>
+      <label class="check" style="margin-top:10px"><input type="checkbox" id="typeOn"><span id="typeLbl"><b>Typed answers:</b> show an answer box to type the name</span></label>
+      <label class="check" style="margin-top:6px"><input type="checkbox" id="mcOn"><span id="mcLbl"><b>Multiple choice:</b> show 4 names on screen</span></label>
       <div class="field" style="margin-top:14px">
-        <label for="roundCount">Leaders this game</label>
+        <label for="roundCount" id="roundLbl">Leaders this game</label>
         <select id="roundCount"></select>
       </div>
       <div class="field">
@@ -206,7 +210,7 @@ kbd{font-family:var(--body);font-weight:800;font-size:.8em;border:1px solid var(
     <div class="card">
       <h2>Scoring</h2>
       <div class="ladder" aria-hidden="true"><span class="on">4</span><span>3</span><span>2</span><span>1</span></div>
-      <p>Portrait only: <b>4 points</b>. After hint 1: <b>3</b>. After hint 2: <b>2</b>. After hint 3: <b>1</b>.</p>
+      <p><span id="onlyLbl">Portrait only</span>: <b>4 points</b>. After hint 1: <b>3</b>. After hint 2: <b>2</b>. After hint 3: <b>1</b>.</p>
       <p class="muted">With typed answers on, pick the team, type their guess and press Enter: a correct name scores automatically, and close spellings count. Otherwise, when a team calls out the right name, click that team's award button (or press its number). The answer is revealed and points are added. Use the small +/− buttons to correct a score.</p>
     </div>
   </div>
@@ -638,6 +642,19 @@ const BUILT_IN = [
    fact:"His conviction was overturned in 1983, and the Court repudiated Korematsu in 2018."}
 ];
 
+/* A teacher's own set from the Question Builder (questions.html). Null for the regular leader game.
+   Each question becomes a round: the question fills the frame, and three clues unlock over time. */
+const CSET = (window.AgoraQuestions && AgoraQuestions.current()) || null;
+function customRounds(){
+  return CSET.questions.map((x,k)=>{
+    const h=[], outs={}, w=shuffle(x.wrong.slice());
+    const no=()=>{ if(!w.length) return false; const t=w.pop(); h.push('It is not \u201c'+t+'\u201d.'); outs[t]=h.length; return true; };
+    if(x.hint) h.push(x.hint); else no() || h.push("No hint for this one. Keep thinking!");
+    no() || h.push(x.a.length>2 ? "The answer has "+x.a.length+" letters, numbers or spaces." : "Look at the question again.");
+    if(x.a.length>3) h.push('The answer starts with \u201c'+x.a.slice(0,1)+'\u201d.'); else no() || h.push("Last chance: talk it over and make your best guess.");
+    return {id:"q"+k, cat:"custom", name:x.a, role:"", prompt:x.q, hints:h, outs, fact:x.ex, wrong:x.wrong};
+  });
+}
 const STORE_KEY = "nameThatLeader_v1";
 
 /* ---------- Storage (safe) ---------- */
@@ -646,11 +663,14 @@ function loadStore(){
   return {custom:[], photos:{}, urls:{}, teams:null};
 }
 function saveStore(){
+  /* a custom game does not change the settings of the regular game */
+  if(CSET){ try{ const o=JSON.parse(localStorage.getItem(STORE_KEY)||"{}"); o.teams=store.teams; localStorage.setItem(STORE_KEY,JSON.stringify(Object.assign({custom:[],photos:{},urls:{}},o))); }catch(e){} return true; }
   try{ localStorage.setItem(STORE_KEY, JSON.stringify(store)); return true; }
   catch(e){ toast("Couldn't save in this browser (storage is full or blocked)."); return false; }
 }
 let store = loadStore();
 store.custom = store.custom || []; store.photos = store.photos || {}; store.urls = store.urls || {};
+if(CSET){ store.mc=true; store.typeOn=false; }
 
 function allLeaders(){ return BUILT_IN.concat(store.custom); }
 function commonsUrl(f){ return "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + "?width=640"; }
@@ -724,6 +744,11 @@ function renderTeamInputs(){
 
 function renderCatChecks(){
   const box=$("catChecks"); box.innerHTML="";
+  if(CSET){
+    const n=CSET.questions.length;
+    box.innerHTML='<p style="margin:0"><b>'+esc(CSET.title)+'</b><br><span class="muted">'+n+' question'+(n===1?'':'s')+'</span></p>';
+    renderRoundOptions(); return;
+  }
   const list=allLeaders();
   Object.keys(CATS).forEach(k=>{
     const n=list.filter(L=>L.cat===k).length;
@@ -735,7 +760,7 @@ function renderCatChecks(){
   renderRoundOptions();
 }
 function chosenCats(){ return Object.keys(CATS).filter(k=>$("cat_"+k) && $("cat_"+k).checked); }
-function pool(){ const cats=chosenCats(); return allLeaders().filter(L=>cats.includes(L.cat)); }
+function pool(){ if(CSET) return customRounds(); const cats=chosenCats(); return allLeaders().filter(L=>cats.includes(L.cat)); }
 function renderRoundOptions(){
   const sel=$("roundCount"), max=pool().length, prev=+sel.value||10;
   sel.innerHTML="";
@@ -846,10 +871,10 @@ function nextLeader(){
   if(G.idx>=G.list.length){ showFinal(); return; }
   const L=G.list[G.idx];
   G.cur={ L, stage:0, left:G.secs*1000, paused:false, done:false };
-  $("roundLabel").textContent="Leader "+(G.idx+1)+" of "+G.list.length;
-  $("catLabel").textContent=CATS[L.cat]||"";
+  $("roundLabel").textContent=(CSET?"Question ":"Leader ")+(G.idx+1)+" of "+G.list.length;
+  $("catLabel").textContent=CSET?CSET.title:(CATS[L.cat]||"");
   $("plate").classList.add("hidden-name");
-  $("plateWho").textContent="? ? ?"; $("plateWhat").textContent="Who is this leader?";
+  $("plateWho").textContent="? ? ?"; $("plateWhat").textContent=CSET?"What is the answer?":"Who is this leader?";
   $("factBox").hidden=true; $("statusLine").textContent="";
   $("nextBtn").hidden=true; $("revealBtn").hidden=false; $("hintBtn").hidden=false; $("pauseBtn").hidden=false;
   $("pauseBtn").textContent="Pause";
@@ -860,11 +885,12 @@ function nextLeader(){
 
 function renderPortrait(L){
   const box=$("portrait");
+  if(CSET){ const n=L.prompt.length, z=n<50?3:n<100?2.4:n<170?1.9:1.45; box.innerHTML='<div class="qcard" style="font-size:clamp(1.25rem,'+(z*1.5)+'vw,'+z+'rem)">'+esc(L.prompt)+'</div>'; return; }
   box.innerHTML='<div class="no-photo"><p>Loading portrait…</p></div>';
   const fallback=()=>{ if(G&&G.cur&&G.cur.L===L) box.innerHTML='<div class="no-photo"><div class="q">?</div><p>Portrait did not load.<br>Go by the clues, or add a photo in Manage leaders.</p></div>'; };
   loadPortrait(L, im=>{ if(!(G&&G.cur&&G.cur.L===L)) return; im.alt="Portrait of the mystery leader"; box.innerHTML=""; box.appendChild(im); }, fallback);
 }
-function preload(L){ if(L) loadPortrait(L, ()=>{}, ()=>{}); }
+function preload(L){ if(L && !CSET) loadPortrait(L, ()=>{}, ()=>{}); }
 
 function renderHints(fresh){
   const c=G.cur, box=$("hints"); box.innerHTML="";
@@ -881,6 +907,7 @@ function renderHints(fresh){
 /* ---------- multiple choice ---------- */
 /* three wrong names from the same category (topped up from others if a category is small); one is crossed out at hint 2 */
 function makeOptions(L){
+  if(CSET) return {opts:shuffle([L.name].concat(L.wrong)), cut:-1};
   const all=allLeaders().filter(x=>x.name!==L.name);
   let wrong=shuffle(all.filter(x=>x.cat===L.cat)).slice(0,3);
   if(wrong.length<3) wrong=wrong.concat(shuffle(all.filter(x=>x.cat!==L.cat)).slice(0,3-wrong.length));
@@ -901,7 +928,7 @@ function renderChoices(){
   box.innerHTML=c.opts.map((n,k)=>{
     let cls="opt";
     if(c.done && n===c.L.name) cls+=" right";
-    else if(c.stage>=2 && k===c.cut) cls+=" out";
+    else if((c.stage>=2 && k===c.cut) || (c.L.outs && c.stage>=(c.L.outs[n]||9))) cls+=" out";
     return '<div class="'+cls+'"><span class="let">'+"ABCD"[k]+'</span><span>'+esc(n)+'</span></div>';
   }).join("");
 }
@@ -941,7 +968,16 @@ function lev(a,b){
   return prev[b.length];
 }
 /* returns {id} for a single leader, {ambiguous:true} when the guess fits several, or null */
+const plain=t=>String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[\u2018\u2019\u201c\u201d"'!?;:]/g,"").replace(/\u2212/g,"-").replace(/(\d),(?=\d{3})/g,"$1").replace(/^(the|a|an)\s+/,"").replace(/[.\s]+$/,"").replace(/\s+/g," ").trim();
 function judgeGuess(text){
+  if(CSET){
+    const a=plain(G.cur.L.name), g=plain(text), tight=s=>s.replace(/ /g,"");
+    if(!g) return null;
+    if(tight(a)===tight(g)) return {id:G.cur.L.id};
+    /* small spelling slips are fine in words, never in numbers or symbols, and never if it matches a wrong choice */
+    if(/[^a-z ,.-]/.test(a) || G.cur.L.wrong.some(w=>plain(w)===g)) return null;
+    return lev(g,a)<=(a.length>=9?2:a.length>=5?1:0) ? {id:G.cur.L.id} : null;
+  }
   if(!FORMS) buildForms();
   const g=normName(text); if(!g) return null;
   if(FORMS.has(g)){ const ids=[...FORMS.get(g)]; return ids.length===1?{id:ids[0]}:{ambiguous:true,ids}; }
@@ -1030,7 +1066,7 @@ function advanceHint(){
   const c=G.cur; if(c.done || c.stage>=3) return;
   c.stage++; c.left=G.secs*1000;
   renderHints(c.stage-1); renderWorth(); renderChoices();
-  $("statusLine").textContent = (store.mc&&c.stage===2?"One wrong choice crossed out. ":"")+"Hint "+c.stage+" unlocked — now worth "+worth()+(worth()===1?" point.":" points.");
+  $("statusLine").textContent = (store.mc&&(CSET?Object.values(c.L.outs).includes(c.stage):c.stage===2)?"One wrong choice crossed out. ":"")+"Hint "+c.stage+" unlocked — now worth "+worth()+(worth()===1?" point.":" points.");
 }
 
 function togglePause(){
@@ -1043,10 +1079,10 @@ function reveal(teamIdx){
   c.done=true;
   const pts = teamIdx>=0 ? Math.max(1,4-c.stage) : 0;
   if(teamIdx>=0){ G.teams[teamIdx].score+=pts; }
-  G.log.push({name:c.L.name, team: teamIdx>=0 ? G.teams[teamIdx].name : null, pts, hints:c.stage});
+  G.log.push({name:c.L.name, q:c.L.prompt||"", team: teamIdx>=0 ? G.teams[teamIdx].name : null, pts, hints:c.stage});
   $("plate").classList.remove("hidden-name");
   $("plateWho").textContent=c.L.name; $("plateWhat").textContent=c.L.role||"";
-  if(c.L.fact){ $("factBox").textContent="Why it matters: "+c.L.fact; $("factBox").hidden=false; }
+  if(c.L.fact){ $("factBox").textContent=(CSET?"":"Why it matters: ")+c.L.fact; $("factBox").hidden=false; }
   $("statusLine").textContent = teamIdx>=0 ? (G.teams[teamIdx].name+" earns "+pts+(pts===1?" point!":" points!")) : "No points this round.";
   $("nextBtn").hidden=false; $("revealBtn").hidden=true; $("hintBtn").hidden=true; $("pauseBtn").hidden=true;
   renderHints(-1); renderWorth(); renderBench(teamIdx); renderChoices(); renderTypeBox();
@@ -1076,8 +1112,8 @@ function showFinal(){
   const top=ranked[0].score, winners=ranked.filter(t=>t.score===top);
   $("winnerLine").textContent = top===0 ? "No points scored" : winners.length>1 ? ("Tie: "+winners.map(w=>w.name).join(" & ")) : (winners[0].name+" wins!");
   $("podium").innerHTML = ranked.map(t=>'<div class="row'+(t.score===top&&top>0?' first':'')+'"><span>'+esc(t.name)+'</span><b>'+t.score+'</b></div>').join("");
-  $("recap").innerHTML = '<h2 style="font-size:1.3rem;margin-bottom:8px">Leaders in this game</h2><ol>'+
-    G.log.map(e=>'<li><b>'+esc(e.name)+'</b> — '+(e.team? esc(e.team)+' (+'+e.pts+', after '+e.hints+' hint'+(e.hints===1?'':'s')+')' : '<span class="muted">not named</span>')+'</li>').join("")+'</ol>';
+  $("recap").innerHTML = '<h2 style="font-size:1.3rem;margin-bottom:8px">'+(CSET?'Questions in this game':'Leaders in this game')+'</h2><ol>'+
+    G.log.map(e=>'<li>'+(e.q?esc(e.q)+' ':'')+'<b>'+esc(e.name)+'</b> — '+(e.team? esc(e.team)+' (+'+e.pts+', after '+e.hints+' hint'+(e.hints===1?'':'s')+')' : '<span class="muted">'+(CSET?'no one got it':'not named')+'</span>')+'</li>').join("")+'</ol>';
 }
 
 function endGame(){
@@ -1205,11 +1241,20 @@ $("fsBtn").addEventListener("click",toggleFs); $("fsBtn2").addEventListener("cli
 document.addEventListener("fullscreenchange",fsLabel); document.addEventListener("webkitfullscreenchange",fsLabel);
 document.addEventListener("keydown",e=>{ if(e.key.toLowerCase()==="f" && !(e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName))) toggleFs(); });
 
+if(CSET){
+  document.body.classList.add("custom"); document.title=CSET.title+" · Name That Answer";
+  $("gName").textContent="Name That Answer";
+  $("topTag").textContent=[CSET.subject,CSET.grade?"Grades "+CSET.grade:""].filter(Boolean).join(" · ")||"Classroom game";
+  $("gIntro").textContent="A question appears. A new clue unlocks each time the clock runs out. Answer early for more points.";
+  $("poolH").textContent="Questions"; $("roundLbl").textContent="Questions this game"; $("onlyLbl").textContent="Question only";
+  $("typeLbl").innerHTML="<b>Typed answers:</b> show an answer box"; $("mcLbl").innerHTML="<b>Multiple choice:</b> show the choices on screen";
+  $("typeIn").placeholder="Type the answer"; $("nextBtn").textContent="Next question"; $("toggleRoster").hidden=true;
+}
 renderTeamInputs(); renderCatChecks();
 if(store.typeOn===undefined) store.typeOn=true;
 $("typeOn").checked=store.typeOn!==false; $("typeBtn").textContent="Typing: "+(store.typeOn!==false?"on":"off"); $("typeBtn").setAttribute("aria-pressed",String(store.typeOn!==false));
 $("mcOn").checked=!!store.mc; $("mcBtn").textContent="Choices: "+(store.mc?"on":"off"); $("mcBtn").setAttribute("aria-pressed",String(!!store.mc));
-loadWiki(BUILT_IN.map(wikiTitle));
+if(!CSET) loadWiki(BUILT_IN.map(wikiTitle));
 })();
 </script>
 </body>

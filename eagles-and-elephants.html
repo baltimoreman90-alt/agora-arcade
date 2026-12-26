@@ -40,8 +40,10 @@ svg.i{width:1em;height:1em;fill:currentColor;flex:none;display:block}
 @media(max-width:900px){#home>div{width:min(330px,100%);padding:20px}}@media(max-width:640px){#home>div{width:100%}#home{align-items:flex-end}#home>div{justify-content:flex-start;max-height:68%;padding:20px}#home h1{font-size:38px}}
 #note{font-size:15px;line-height:1.35;background:var(--stone);padding:10px 12px;border-radius:4px}#note small{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
 </style>
+<script>window.AGORA_NO_BAR=1</script><script src="agora-questions.js"></script>
 <section class="screen" id="home"><div>
   <h1>Eagles and Elephants</h1>
+  <div id="cset" hidden style="font-size:16px;line-height:1.35;background:var(--stone);padding:10px 12px;border-radius:4px"></div>
   <p>Command whole formations in the age of Rome. Pick from ten civilizations, raise an army and outfight the enemy general.</p>
   <button class="mode main" id="mCamp"><b>Campaign</b>Conquer the ancient world and train your army to level 5</button>
   <button class="mode" id="mSolo"><b>Single battle</b>Choose both sides, the ground and the difficulty</button>
@@ -1870,9 +1872,12 @@ const QM=[
 ()=>{const d=pk([6,8,10,12,14]);return[`A round shield is ${d} hands across. Archimedes says to multiply that by about 3.14. Roughly how far is it around the edge?`,Math.round(d*3.14),[d*2,d*4+3,Math.round(d*3.14)+7],`The distance around a circle is pi times its width: 3.14 × ${d} is about ${Math.round(d*3.14)} hands.`]},
 ];
 const TOPIC={h:'History',s:'Science',m:'Math'};
+// a teacher's own set from the Question Builder (questions.html), or null for the built-in questions
+const CSET=(window.AgoraQuestions&&AgoraQuestions.current())||null,CDECK=CSET?AgoraQuestions.deck(CSET):null;
+if(CSET){TOPIC.c=CSET.subject||CSET.title;const e=document.getElementById('cset');e.hidden=false;e.innerHTML='<b>Custom questions: '+esc(CSET.title)+'</b><br>'+CSET.questions.length+' questions. <a href="'+esc(location.pathname)+'" style="color:inherit">Use regular questions</a>';e.querySelector('a').onclick=v=>{v.preventDefault();location.replace(location.pathname)}}
 function mathQ(){for(let t=0;t<30;t++){const[q,a,w,x]=pk(QM)(),f=v=>typeof v==='number'?nf(v):v,s=new Set([f(a),...w.map(f)]);if(s.size===4&&w.every(v=>typeof v!=='number'||v>0))return{t:'m',q,a:f(a),o:w.map(f),x}}return{t:'m',q:'Your men stand in 6 rows with 9 men in each row. How many men is that?',a:'54',o:['45','63','15'],x:'6 × 9 = 54.'}}
 // hand out questions in a shuffled order so none repeats until its list is used up
-function nextQ(t){if(t==='m'&&R()<.35)return mathQ();const L=t==='h'?QH:t==='s'?QS:QMS;K.qs=K.qs||{};let d=K.qs[t];if(!Array.isArray(d)||!d.length||K.qs['n'+t]!==L.length)d=K.qs['n'+t]=L.length,d=K.qs[t]=L.map((_,i)=>i).sort(()=>R()-.5);let i=d.pop();if(!L[i])i=0;const q=L[i];if(t==='m')return{t,q:q.q,a:nf(q.a),o:q.o.map(nf),x:q.x};return{t,q:q[0],a:q[1],o:q.slice(2,5),x:q[5]}}
+function nextQ(t){if(CDECK){const n=CDECK.next();return{t:'c',q:n.q,a:n.a,o:n.wrong,x:n.ex||''}}if(t==='m'&&R()<.35)return mathQ();const L=t==='h'?QH:t==='s'?QS:QMS;K.qs=K.qs||{};let d=K.qs[t];if(!Array.isArray(d)||!d.length||K.qs['n'+t]!==L.length)d=K.qs['n'+t]=L.length,d=K.qs[t]=L.map((_,i)=>i).sort(()=>R()-.5);let i=d.pop();if(!L[i])i=0;const q=L[i];if(t==='m')return{t,q:q.q,a:nf(q.a),o:q.o.map(nf),x:q.x};return{t,q:q[0],a:q[1],o:q.slice(2,5),x:q[5]}}
 async function askQ(t,title,intro){const q=nextQ(t),o=[q.a,...q.o].map(v=>[v,R()]).sort((a,b)=>a[1]-b[1]).map(v=>v[0]);saveC();
   const k=await dialog(`<h2>${esc(title)}</h2>${intro?`<p>${esc(intro)}</p>`:''}<div class="qq"><small>${TOPIC[q.t]}</small><p>${esc(q.q)}</p></div><div class="row ans">${o.map((v,i)=>`<button data-k="a${i}">${esc(v)}</button>`).join('')}</div>`,[]);return{ok:o[+k.slice(1)]===q.a,q}}
 const tellQ=(r,good,bad)=>`<h2>${r.ok?'Correct!':'Not this time'}</h2><p>${r.ok?'':`The answer is <b>${esc(r.q.a)}</b>. `}${esc(r.q.x)}</p><p>${r.ok?good:bad}</p>`;

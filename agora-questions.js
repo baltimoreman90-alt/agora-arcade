@@ -19,8 +19,16 @@
   var GAMES = [
     { id: "critters", name: "Scholar Critters", href: "scholar-critters.html", min: 4,
       blurb: "Every attack and every catch asks one of your questions." },
-    { id: "ccq", name: "Capitol Clues Quick Pick", href: "capitol-clues-quick-pick.html", min: 3, max: 20,
-      blurb: "A timed round of up to 20 of your questions. Your hint becomes clue 1." }
+    { id: "ccq", name: "Quick Pick", href: "capitol-clues-quick-pick.html", min: 3, max: 20,
+      blurb: "A timed round of up to 20 of your questions. Your hint becomes clue 1." },
+    { id: "ntl", name: "Name That Answer", href: "name-that-leader.html", min: 3,
+      blurb: "2 to 6 teams race to answer on a big screen. Fewer clues used means more points." },
+    { id: "cts", name: "Claim the States", href: "claim-the-states.html", min: 4,
+      blurb: "Groups answer your questions to attack, trade for discounts and more. For longer games, save this link and use it each day." },
+    { id: "eagles", name: "Eagles and Elephants", href: "eagles-and-elephants.html", min: 4,
+      blurb: "Your questions earn money, troops and backup in a strategy game. For longer games, save this link and use it each day." },
+    { id: "mythkeep", name: "Mythkeep", href: "mythkeep.html", min: 4,
+      blurb: "Your questions earn gold to build a stronghold and lead a hero." }
   ];
 
   function str(v, max) {
@@ -123,7 +131,7 @@
 
   /* A slim bar at the top of a game saying custom questions are on. */
   function banner() {
-    var set = current(); if (!set || document.getElementById("aq-bar")) return;
+    var set = current(); if (!set || window.AGORA_NO_BAR || document.getElementById("aq-bar")) return;
     var bar = document.createElement("div");
     bar.id = "aq-bar";
     bar.setAttribute("role", "status");

@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><title>Mythkeep</title>
 <meta name="claude:search" content="A base-building strategy game for classrooms. Players create a hero from 10 races and 12 classes, build a stronghold that makes gold and troops, and answer history, government, math or science questions to grow stronger. Two bright 3D-style maps, a green river valley and a large Egyptian desert with pyramids and a sphinx, with three roads, capturable forts and wandering tribes. It has three modes: destroy the stronghold, hold victory locations by typing answers, and solve quests and mazes for a mythical power. Play alone, together or against each other, like a simple real-time strategy or arena battle game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Build a stronghold, lead a hero from legend, and win with what you know. A free classroom strategy game.">
+<meta name="description" content="Build a stronghold, lead a hero from legend, and win with what you know. A classroom strategy game.">
 <link rel="icon" href="favicon.png">
 <!-- Online rooms: put your two Supabase values in mythkeep-online.js, not here. -->
 <script>window.MYTHKEEP_ONLINE={url: "",key: ""};</script>
@@ -2257,7 +2257,7 @@ const opts=(r,...w)=>mixUp([{t:r,ok:true},...w.filter(Boolean).map(t=>({t,ok:fal
 const esTerms=t=>{const K=keysIn(t);return ES&&K.length?`<p class="es">${K.map(k=>`${esc(WORDS[k][1])}: <b lang="es">${esc(WORDS[k][3])}</b>`).join('. ')}.</p>`:''};
 /* ---- the same three questions before and after, so the teacher can see growth ---- */
 let CHK=LS.get('growth',{});if(!CHK||typeof CHK!=='object'||Array.isArray(CHK))CHK={};let PRE=null;
-const unitId=()=>{const L=unitsFor(QS);return L.length===1?L[0].id:''};
+const unitId=()=>{if(QS.only)return'';const L=unitsFor(QS);return L.length===1?L[0].id:''};
 const ckOn=o=>o&&o.ck!==0&&o.xt!==0&&!!UN(o.u);
 let CKS=null;try{CKS=JSON.parse(sessionStorage.getItem('mk_ck')||'null')}catch(e){}
 /* a check is good for one class period, so the next student on this device gets a new one */

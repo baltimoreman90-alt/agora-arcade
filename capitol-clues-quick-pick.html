@@ -157,8 +157,8 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
 <section id="home" class="wrap">
   <header class="masthead">
     <div>
-      <div class="eyebrow">U.S. Government · Daily Challenge</div>
-      <h1>Capitol Clues Quick Pick</h1>
+      <div class="eyebrow" id="topTag">U.S. Government · Daily Challenge</div>
+      <h1 class="gname">Capitol Clues Quick Pick</h1>
     </div>
     <div class="date" id="dateLabel"></div>
   </header>
@@ -253,7 +253,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
 
 <section id="results" class="wrap" hidden>
   <header class="masthead">
-    <div><div class="eyebrow">Today's result</div><h1>Capitol Clues Quick Pick</h1></div>
+    <div><div class="eyebrow" id="resTag">Today's result</div><h1 class="gname">Capitol Clues Quick Pick</h1></div>
     <div class="date" id="dateLabel2"></div>
   </header>
   <div class="grid2 solo">
@@ -772,6 +772,14 @@ function linkFor(s){
 const S = readSettings(), MODE = modeOf(S), BASE_PER_DAY = DEFAULTS.count;
 /* Custom question set from the Question Builder link (questions.html). Null for the regular daily game. */
 const CSET = (window.AgoraQuestions && AgoraQuestions.current()) || null;
+/* A teacher's own set can be about any subject, so the game drops the government name */
+const GNAME = CSET ? "Quick Pick" : "Capitol Clues Quick Pick";
+if(CSET){
+  document.title=CSET.title+" · Quick Pick";
+  document.querySelectorAll(".gname").forEach(e=>{ e.textContent=GNAME; });
+  document.getElementById("topTag").textContent=[CSET.subject,CSET.grade?"Grades "+CSET.grade:""].filter(Boolean).join(" · ")||"Class questions";
+  document.getElementById("resTag").textContent="Your result";
+}
 const HINT_SECS = S.secs, PER_DAY = CSET ? Math.min(CSET.questions.length, new URLSearchParams(location.search).has("q") ? S.count : 20) : S.count, BONUS_MAX = S.bonus?Math.round(S.points[0]/10):0;
 
 /* ---------- helpers ---------- */
@@ -959,7 +967,7 @@ function endQuestion(k,why){
 
 function shareLines(res){
   const sq={0:"🟩",1:"🟨",2:"🟧"};
-  return "Capitol Clues Quick Pick"+(CSET?" · "+CSET.title:(MODE?" (class game)":""))+" · "+prettyDate(TODAY).replace(/^\w+, /,"")+"\n"+fmt(res.score)+" pts · "+res.correct+"/"+PER_DAY+"\n"+res.marks.map(m=>m<0?"⬛":sq[m]).join("");
+  return GNAME+(CSET?" · "+CSET.title:(MODE?" (class game)":""))+" · "+prettyDate(TODAY).replace(/^\w+, /,"")+"\n"+fmt(res.score)+" pts · "+res.correct+"/"+PER_DAY+"\n"+res.marks.map(m=>m<0?"⬛":sq[m]).join("");
 }
 function finish(){
   stop();

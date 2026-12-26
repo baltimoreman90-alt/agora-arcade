@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <script src="agora-questions.js"></script>
+<script src="agora-sets.js"></script>
 <style>
   :root{--bg:#f7f2e8;--bg2:#efe6d4;--card:#fffdf8;--line:#e2d7bf;--line2:#cbbb98;--ink:#16213b;--muted:#4b5470;--navy:#14233f;--gold:#e3b04b;--goldtext:#9a6a0e;--red:#b3363f;--redbg:#fbeaea;--green:#1d6e49;--greenbg:#e6f4ec}
   *{box-sizing:border-box}
@@ -85,6 +86,14 @@
   .sets .open.on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
   .sets .open b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .sets .open small{color:var(--muted)}
   .saved{font-size:14px;color:var(--muted);min-height:1.2em;margin:6px 0 0}
+  /* ready-made sets */
+  .ready{margin-bottom:22px} .ready h2{margin-bottom:4px}
+  .readybar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:end;margin:12px 0 14px}
+  .readybar .fmt{margin:0} .readybar label{margin:0 0 4px}
+  .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+  .rset{border:1.5px solid var(--line2);border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:8px}
+  .rset .sub{font-size:14px;color:var(--muted);font-weight:700} .rset b{font-size:18px;line-height:1.2} .rset p{margin:0;font-size:15px;color:var(--muted)}
+  .rset .btnrow{margin-top:auto}
   .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fbf6ea;padding:10px 16px;border-radius:12px;font-weight:700;z-index:20}
 </style>
 </head>
@@ -97,6 +106,16 @@
 <main>
   <h1>Question Builder</h1>
   <p class="lead">Write your own questions for any subject: math facts, science vocab, Spanish, reading, test review. Then play them in an Agora Arcade game. Your sets are saved in this browser, and you share them with a link. No account needed.</p>
+
+  <section class="card ready" id="ready-sets" aria-labelledby="readyH">
+    <h2 id="readyH">Ready-made sets</h2>
+    <p style="margin:0;color:var(--muted)">Pick a game and press Play. Each set has 20 questions with hints and explanations. Or edit a copy to fit your class.</p>
+    <div class="readybar">
+      <div><label for="readyGame">Play in</label><select id="readyGame"></select></div>
+      <div class="fmt" role="group" aria-label="Grade" id="readyGrades"></div>
+    </div>
+    <div class="rgrid" id="readyList"></div>
+  </section>
 
   <div class="layout">
     <div class="main">
@@ -456,6 +475,37 @@ $("copyLink").onclick = function(){
   try{ navigator.clipboard.writeText(link).then(function(){ toast("Link copied. Share it with your class."); }, fallback); }catch(e){ fallback(); }
 };
 $("linkBox").addEventListener("focus", function(){ this.select(); });
+
+/* ---------- ready-made sets (agora-sets.js) ---------- */
+var READY = (window.AGORA_SETS || []).map(function(s){
+  return { id: s.id, title: s.title, subject: s.subject, grade: s.grade, questions: s.questions.map(function(r){ return { q: r[0], a: r[1], wrong: r[2], hint: r[3], ex: r[4] }; }) };
+});
+var rGrade = "";
+function readyLink(s){ return A.linkFor($("readyGame").value, s); }
+function renderReady(){
+  $("ready-sets").hidden = !READY.length;
+  $("readyGrades").innerHTML = ["", "3–5", "6–8", "9–12"].map(function(g){ return '<button type="button" data-g="' + g + '" aria-pressed="' + (g === rGrade) + '">' + (g ? "Grades " + g : "All grades") + '</button>'; }).join("");
+  $("readyList").innerHTML = READY.filter(function(s){ return !rGrade || s.grade === rGrade; }).map(function(s){
+    return '<div class="rset"><span class="sub">' + esc(s.subject) + ' · Grades ' + esc(s.grade) + '</span><b>' + esc(s.title) + '</b><p>' + s.questions.length + ' questions, like “' + esc(s.questions.filter(function(q){ return q.q.charAt(0) !== "“"; })[2].q) + '”</p>' +
+      '<div class="btnrow"><a class="btn small" target="_blank" rel="noopener" href="' + esc(readyLink(s)) + '" aria-label="Play ' + esc(s.title) + ', grades ' + esc(s.grade) + '">Play</a>' +
+      '<button class="btn navy small" type="button" data-rcopy="' + s.id + '">Copy link</button><button class="btn ghost small" type="button" data-redit="' + s.id + '">Edit a copy</button></div></div>';
+  }).join("");
+}
+$("readyGame").innerHTML = A.games.map(function(g){ return '<option value="' + g.id + '">' + esc(g.name) + '</option>'; }).join("");
+$("readyGame").onchange = renderReady;
+$("readyGrades").addEventListener("click", function(e){ var b = e.target.closest("[data-g]"); if (b){ rGrade = b.dataset.g; renderReady(); var n = document.querySelector('#readyGrades [data-g="' + rGrade + '"]'); if (n) n.focus(); } });
+$("readyList").addEventListener("click", function(e){
+  var c = e.target.closest("[data-rcopy]"), d = e.target.closest("[data-redit]"), id = c ? c.dataset.rcopy : d ? d.dataset.redit : "";
+  var s = READY.filter(function(x){ return x.id === id; })[0]; if (!s) return;
+  if (c){
+    var link = readyLink(s), no = function(){ $("linkBox").value = link; $("linkBox").focus(); $("linkBox").select(); toast("Link selected. Press Ctrl+C to copy."); };
+    try{ navigator.clipboard.writeText(link).then(function(){ toast("Link copied. Share it with your class."); }, no); }catch(x){ no(); }
+  } else {
+    if (cur && DB.sets.length === 1 && !cur.title && cur.questions.every(isBlank)) DB.sets = [];
+    newSet(s); saveAll(); openSet(DB.cur); toast("This is your own copy. Change anything you like."); $("setH").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+});
+renderReady();
 
 /* ---------- start ---------- */
 var shared = A.unpack(A.codeFromHash(location.hash));
