@@ -683,7 +683,7 @@ const proj = geo.geoOrthographic().clipAngle(90).precision(.4);
 const path = geo.geoPath(proj, cx), grat = geo.geoGraticule10();
 const G = { w:0, h:0, base:200, k:1, lam:60, phi:-25, pin:null, shown:null, spin:true };
 let moving = 0, raf = 0, restT = 0;
-const KMAX = 10;
+const KMAX = 20;
 const fit = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); if (!r.width) return;
   G.w = r.width; G.h = r.height; cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); cx.setTransform(d, 0, 0, d, 0, 0);
   G.base = Math.min(G.w, G.h) / 2 - 16; draw(); };
