@@ -72,6 +72,31 @@ section{padding-block:64px}
 .tabbar a[aria-current="page"]{background:var(--ink);color:#fff}
 .tabbar a i{width:9px;height:9px;border-radius:3px;background:var(--dot)}
 
+/* Get Better Daily strip (top of the home screen) */
+.daily{padding-block:26px 28px;background:var(--navy);color:#fff}
+.daily .dhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;margin-bottom:16px}
+.daily h2{font-size:clamp(1.5rem,3vw,2.1rem)}
+.daily .dhead p{margin:6px 0 0;color:#d5dcea}
+.daily .dprog{font-weight:700;color:#f3cd7e}
+.dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.dcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;grid-template-rows:auto 1fr auto;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:16px;padding:16px}
+.dcard:hover{border-color:var(--gold)}
+.dcard .glyph{width:46px;height:46px}
+.dcard .dname{font-family:var(--display);font-weight:700;font-size:1.08rem;line-height:1.15;align-self:center}
+.dcard .dtext{grid-column:1/-1;color:var(--muted);font-size:.95rem;line-height:1.4;margin-top:6px}
+.dcard .dfoot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-weight:700;font-size:.92rem}
+.dcard .dgo{color:var(--gold-text)}
+.dcard.done .dgo{color:#1e7a45}
+@media (max-width:1000px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){
+  .dgrid{grid-template-columns:1fr;gap:10px}
+  .dcard{padding:12px 14px;grid-template-rows:auto auto}
+  .dcard .glyph{grid-row:1/3}
+  .dcard .dname{align-self:end}
+  .dcard .dtext{display:none}
+  .dcard .dfoot{grid-column:2;margin-top:0}
+}
+
 /* hero */
 .hero{position:relative;overflow:hidden;padding-block:48px 60px;background:radial-gradient(900px 520px at 80% 40%,rgba(47,99,196,.10),transparent 60%),radial-gradient(700px 420px at 12% 8%,rgba(227,176,75,.20),transparent 60%)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
@@ -294,6 +319,16 @@ footer a:hover{color:var(--ink)}
 <main>
 <!-- ================= HOME ================= -->
 <div class="page" data-page="home">
+  <section class="daily" id="daily" aria-labelledby="dailyH">
+    <div class="wrap">
+      <div class="dhead">
+        <div><h2 id="dailyH">Get Better Daily</h2><p>Learn something new in under 10 minutes. Pick a game; the questions change every day.</p></div>
+        <div class="dprog" id="dailyProg"></div>
+      </div>
+      <div class="dgrid" id="dailyGrid"></div>
+    </div>
+  </section>
+
   <section class="hero">
     <div class="wrap">
       <div>
@@ -760,6 +795,15 @@ const GAMES = [
    blurb:"A country's name appears, modern or historical, with three look-alike flags. Pick the right one within 20 seconds; faster answers earn more points. Over 280 flags, including 51 historical countries like the Soviet Union and the Republic of Texas.",
    how:["Choose 5 to 10 questions and a region: World mix, a single continent, or Historical only.","The daily challenge gives everyone the same flags, so players can compare scores. Practice mode is unlimited.","Use Copy class link to share a link with your question count and region already set."]}
 ];
+/* ===== GET BETTER DAILY =====
+   The quick games at the top of the home screen, in order. Each id must match a game in GAMES above.
+   To add one: copy a line and change the id and text. Keep it to games under 10 minutes. */
+const DAILY = [
+  {id:"ccq",  text:"Ten quick government questions. Pick from four answers."},
+  {id:"flag", text:"See a country's name and find its flag before time runs out."},
+  {id:"pin",  text:"Three moments in history. Drop a pin where each one happened."},
+  {id:"ccd",  text:"Seven government questions. Use the clues and type the answer."}
+];
 const SIDE = [
   {id:"spark", name:"Spark of Revolution", glyph:"SR", cls:"world", clsName:"World History", mode:"team", band:"712",
    href:"spark-of-revolution.html", time:"One session", format:"Rival groups · Projector",
@@ -852,6 +896,42 @@ function renderGrade(){
   const books=WORKBOOKS.filter(b=>[].concat(b.band||[]).indexOf(band)>=0);
   $("gBooks").innerHTML=books.length?bookGroups(books):'<div class="empty">'+STAR+'<span>Workbooks for this grade level are coming soon.</span></div>';
 }
+
+/* ---------- Get Better Daily ---------- */
+/* Reads the results each daily game already saves on this device, to show what has been played. */
+const dayKey=ms=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ms));
+function dailyDone(){
+  const out={ccq:new Set(),ccd:new Set(),flag:new Set(),pin:new Set()};
+  const read=k=>{ try{ return JSON.parse(localStorage.getItem(k))||{}; }catch(e){ return {}; } };
+  try{
+    for(let i=0;i<localStorage.length;i++){ const m=/^(cp|cc)_day_(\d{4}-\d\d-\d\d)/.exec(localStorage.key(i)||""); if(m) out[m[1]==="cp"?"ccq":"ccd"].add(m[2]); }
+  }catch(e){}
+  Object.keys(read("flagfinder_v1").daily||{}).forEach(k=>out.flag.add(k.slice(0,10)));
+  const days=read("pinpast_days");
+  Object.keys(days).forEach(d=>{ const x=days[d]; if(x&&x.ids&&x.answers&&x.answers.length===x.ids.length) out.pin.add(d); });
+  return out;
+}
+function renderDaily(){
+  const done=dailyDone(), today=dayKey(Date.now());
+  const list=DAILY.map(d=>({d,g:GAMES.find(g=>g.id===d.id)})).filter(x=>x.g);
+  const played=x=>!!done[x.g.id]&&done[x.g.id].has(today);
+  $("dailyGrid").innerHTML=list.map(x=>{ const g=x.g, ok=played(x);
+    return '<a class="dcard'+(ok?" done":"")+'" href="'+esc(g.href)+'" target="_blank" rel="noopener" style="--c:'+C[g.cls]+'">'+
+      '<span class="glyph" aria-hidden="true">'+g.glyph+'</span><span class="dname">'+esc(g.name)+'</span>'+
+      '<span class="dtext">'+esc(x.d.text)+'</span>'+
+      '<span class="dfoot"><span>'+esc(g.time)+'</span><span class="dgo">'+(ok?"✓ Done today":"Play now →")+'</span></span></a>'; }).join("");
+  const any=new Set(); Object.keys(done).forEach(k=>done[k].forEach(d=>any.add(d)));
+  /* count back from midday, so daylight saving never skips a day */
+  let t=Date.parse(today+"T17:00:00Z"), streak=0;
+  if(!any.has(today)) t-=864e5;
+  while(any.has(dayKey(t))){ streak++; t-=864e5; }
+  const n=list.filter(played).length;
+  $("dailyProg").textContent=[n?n+" of "+list.length+" done today":"",streak>1?streak+"-day streak":""].filter(Boolean).join(" · ");
+}
+renderDaily();
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) renderDaily(); });
+window.addEventListener("storage",renderDaily);
+window.addEventListener("pageshow",renderDaily);
 
 /* ---------- workbooks ---------- */
 const BOOK_GROUPS=[["workbook","Workbooks"],["wordsearch","Word Searches"]];
