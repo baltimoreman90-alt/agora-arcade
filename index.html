@@ -154,6 +154,18 @@ section{padding-block:64px}
 .subhead h3{font-size:1.25rem}
 .subhead span{color:var(--muted);font-size:.92rem}
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px;margin-bottom:34px}
+.group{margin-bottom:30px}
+.group .subhead{margin-bottom:6px;flex-wrap:wrap}
+.group .subhead h3{font-size:1.4rem}
+.gsub{margin:0 0 10px;color:var(--muted)}
+.gcar{position:relative}
+.gtrack{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:5px 3px 28px;margin-inline:-3px;scroll-padding-inline:3px}
+.gtrack::-webkit-scrollbar{display:none}
+.gtrack .game{flex:0 0 min(88%,340px);scroll-snap-align:start}
+.gcar .arrow{top:170px;width:46px;height:46px}
+.gcar .arrow.prev{left:-22px}.gcar .arrow.next{right:-22px}
+@media (max-width:1290px){.gcar .arrow.prev{left:-16px}.gcar .arrow.next{right:-16px}}
+.gcar .dots{margin-top:-8px}
 .game{background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;min-width:0;overflow:hidden;transition:border-color .15s,transform .15s;box-shadow:0 1px 2px rgba(22,33,59,.05),0 8px 22px rgba(22,33,59,.06)}
 .game:hover{border-color:var(--line-2);transform:translateY(-2px)}
 .game .head{display:flex;align-items:center;gap:12px;padding:18px 18px 0}
@@ -481,17 +493,18 @@ footer a:hover{color:var(--ink)}
             <button class="tab" data-f="solo" aria-pressed="false">Solo &amp; daily <span class="n" id="nSolo"></span></button>
           </div>
         </div>
-        <div class="subhead"><h3>Starred</h3><span id="starCount"></span></div>
-        <div id="starred"></div>
-        <div class="subhead"><h3 id="mainH">All games</h3><span id="mainCount"></span></div>
-        <div class="shelf" id="main"></div>
+        <div class="group">
+          <div class="subhead"><h3>Starred</h3><span id="starCount"></span></div>
+          <div id="starred"></div>
+        </div>
+        <div id="main"></div>
         <details class="folder" id="sideFolder">
           <summary>
             <svg class="folder-icon" viewBox="0 0 40 32" fill="none" aria-hidden="true"><path d="M2 6a3 3 0 0 1 3-3h10l4 4h16a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V6Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
             <div><div class="folder-title">Side Projects</div><div class="folder-sub" id="sideSub"></div></div>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </summary>
-          <div class="folder-inner"><div class="shelf" id="side"></div></div>
+          <div class="folder-inner"><div id="side"></div></div>
         </details>
       </div>
       <div class="soon" id="gSoon" hidden>
@@ -728,69 +741,76 @@ const WORKBOOKS = [
 
 const C = {gov:"#2f63c4", hist:"#c4404a", world:"#178a8f"};
 /* band: "712" for grades 7–12, "k6" for grades K–6. A game can be in both: band:["k6","712"] */
+/* type: which carousel the game sits in. The carousels appear in this order; an empty one is left out. */
+const TYPES = [
+  {id:"epic",  title:"Strategy & adventure", text:"Bigger games to build, explore, and battle through, from one class period to a full unit."},
+  {id:"class", title:"Class challenges", text:"Sort, debate, and buzz in. Good for review days and big screens."},
+  {id:"quick", title:"Quick play", text:"Short games for little learners."},
+  {id:"daily", title:"Daily challenges", text:"New every day, and done in under 10 minutes."}
+];
 const GAMES = [
-  {id:"critters", own:1, name:"Scholar Critters", glyph:"SC", cls:"hist", clsName:"History · Math · Science", mode:"solo", band:["k6","712"], demo:"critters",
+  {id:"critters", own:1, type:"epic", name:"Scholar Critters", glyph:"SC", cls:"hist", clsName:"History · Math · Science", mode:"solo", band:["k6","712"], demo:"critters",
    href:"scholar-critters.html", time:"15–45 min", format:"Solo · Chromebook or any device",
    blurb:"Catch and train 100 original critters, where every attack is a question. Explore 10 regions, earn badges from region leaders, and build a team, answering 750 history, math and science questions along the way.",
    how:["Pick a difficulty at the start: Explorer (grades K–6), Adventurer (6–9) or Champion (9–12).","In Adventure mode, catch wild critters by answering a question in their subject, then beat each region's leader for a badge.","For a 10–15 minute warm-up, use Quick Battle. Students pick 3 critters, fight the computer, and see their score by subject at the end.","Use Save Code to copy a progress code. Pasting it on the title screen picks up the game on any computer."]},
-  {id:"dash", name:"Dino Dash", glyph:"DD", cls:"world", clsName:"Shapes & Math · Pre-K–2", mode:"solo", band:"k6",
+  {id:"dash", type:"quick", name:"Dino Dash", glyph:"DD", cls:"world", clsName:"Shapes & Math · Pre-K–2", mode:"solo", band:"k6",
    href:"dino-dash.html", time:"About 1 min a race", format:"Solo · Computer or tablet",
    blurb:"A dinosaur kart race on 7 tracks. The card shows a shape or a math problem, and every time kids steer into the right answer, their dino goes faster. Win trophies, unlock new dinos and karts, and dress them up with hats, scarves and goggles.",
    how:["Pick a dino, a level (shapes, shapes and colors, adding to 5, or adding and taking away to 10), Normal or Hard, and 1 race or a Best of 3, 5 or 7 circuit.","Steer with the arrow buttons in the bottom corners, the arrow keys, or the left and right mouse buttons. Watch out for rocks and rival racers.","Each right answer adds a speed bolt and points. Wrong answers never take points away.","Trophies, unlocked dinos, karts and gear are saved on that device. No student information is collected."]},
-  {id:"dmatch", name:"Dino Match", glyph:"DM", cls:"world", clsName:"Memory · Pre-K–K", mode:"solo", band:"k6",
+  {id:"dmatch", type:"quick", name:"Dino Match", glyph:"DM", cls:"world", clsName:"Memory · Pre-K–K", mode:"solo", band:"k6",
    href:"dino-match.html", time:"2–5 min", format:"Solo or with a grown-up · Any device",
    blurb:"Flip the cards to find matching pairs of dinosaurs, cars, trucks and shapes. Every card says its name out loud, so kids build vocabulary while they practice memory.",
    how:["Choose a card set: dinos and cars, the race dinos, or shapes.","Choose 6, 12 or 16 cards to fit the child's age.","Matches stay face up with a star. Finish to earn up to three stars."]},
-  {id:"aribt", name:"Ari's Big Trip: Africa", glyph:"AB", cls:"world", clsName:"Geography & Languages · Pre-K–2", mode:"solo", band:"k6",
+  {id:"aribt", type:"epic", name:"Ari's Big Trip: Africa", glyph:"AB", cls:"world", clsName:"Geography & Languages · Pre-K–2", mode:"solo", band:"k6",
    href:"aris-big-trip-africa.html", time:"5 min a country", format:"Solo or with a grown-up · Any device",
    blurb:"Fly with Ari the owl to 12 African countries. At each stop kids watch a short cartoon, hear three facts, say three words in a local language, play a counting, maze, pattern, matching or I-spy activity, and earn a passport stamp. Based on the Africa workbook.",
    how:["Tap Watch Ari's song to play the theme song, then tap Let's go! to open Ari's map.","Tap a stop on the map. Each country has 5 short steps: cartoon, facts, words, activity and stamp.","Every speaker button reads the words out loud, so no reading is needed.","Collect all 12 stamps for a Junior Explorer certificate. Stamps are saved on that device."]},
-  {id:"mythkeep", own:1, name:"Mythkeep", glyph:"MK", cls:"hist", clsName:"History · Government · Math · Science", mode:"team", band:"712",
+  {id:"mythkeep", own:1, type:"epic", name:"Mythkeep", glyph:"MK", cls:"hist", clsName:"History · Government · Math · Science", mode:"team", band:"712",
    href:"mythkeep.html", time:"10–30 min", format:"Solo or online teams · Any device",
    blurb:"Build a stronghold, lead a hero, and win with what you know. Right answers earn gold, students study real sources to strengthen their forts, and a short check before and after shows what they learned.",
    how:["Press Choose a game. Pick a unit, a mode and a map. There are 13 history and government units and 3 ways to win.","To play as a class, make a room and share the 4-letter code. Up to 8 students can join a room, and computer heroes fill the empty places.","Students answer 3 quick questions before the match and the same 3 at the end.","Open Teacher: report to see growth, missed questions and exit tickets. It holds no student names.","Playing alone? Quick Play starts right away and teaches the game step by step."]},
-  {id:"r270", name:"Road to 270", glyph:"270", cls:"gov", clsName:"Government", mode:"team", band:"712", demo:"r270",
+  {id:"r270", type:"epic", name:"Road to 270", glyph:"270", cls:"gov", clsName:"Government", mode:"team", band:"712", demo:"r270",
    href:"road-to-270.html", time:"2–3 days", format:"2–6 groups · Projector",
    blurb:"Groups run for president on the real electoral map. Spend a campaign budget, handle event cards, win debate nights, and find out on election night whether you take the popular vote, the Electoral College, or both.",
    how:["Each group picks a candidate, a real or made-up party, and a home state. A built-in tutorial explains the rest.","Each turn: an event card, then 3 moves (rally, TV ads, field office, fundraiser).","Debates on turns 3, 6, and 9: hold them out loud and pick the winner.","After the last turn, run Election Night."]},
-  {id:"psort", name:"Primary Sort", glyph:"PS", cls:"gov", clsName:"Government", mode:"team", band:"712",
+  {id:"psort", type:"class", name:"Primary Sort", glyph:"PS", cls:"gov", clsName:"Government", mode:"team", band:"712",
    href:"primary-sort.html", time:"10–25 min", format:"Solo or 2–6 teams · Any device",
    blurb:"Closed, open, top-two, and everything in between. Learn the six types of state primary elections, sort all 50 states onto a map, then decide whether voters in real-world scenarios can cast a ballot.",
    how:["Start with Learn the Types. It has the definitions, a closed-to-open spectrum, and a clickable map, and you can print it as a study sheet.","In Sort the States, press 1–6 to put each state in its type. States you miss come back later in the round.","Can They Vote? asks 10 voter scenarios per round. Teams take turns and score a point for each correct answer."]},
-  {id:"ybtj", name:"You Be the Judge", glyph:"YJ", cls:"gov", clsName:"Government", mode:"team", band:"712", demo:"ybtj",
+  {id:"ybtj", type:"class", name:"You Be the Judge", glyph:"YJ", cls:"gov", clsName:"Government", mode:"team", band:"712", demo:"ybtj",
    href:"you-be-the-judge.html", time:"20–45 min", format:"2–8 teams · Projector",
    blurb:"A Bill of Rights mock trial. Teams hear a case, real or made-up, and rule on which amendment is at stake and whether the right was violated.",
    how:["Choose real cases, made-up cases, or both, and which amendments are in play. Turn on multiple choice if you like.","Read the facts aloud and press Space to start the clock. Clues unlock as time runs.","A team buzzes in with its number key. Mark the amendment and verdict, then reveal the real ruling."]},
-  {id:"cts", own:1, name:"Claim the States", glyph:"CS", cls:"hist", clsName:"U.S. History", mode:"team", band:"712", demo:"cts",
+  {id:"cts", own:1, type:"epic", name:"Claim the States", glyph:"CS", cls:"hist", clsName:"U.S. History", mode:"team", band:"712", demo:"cts",
    href:"claim-the-states.html", time:"Multi-day unit", format:"Up to 8 groups · Projector",
    blurb:"Each group runs a colony on a real 50-state map: claim land, trade on a shifting market, answer a history question before every attack, and pass laws through all three branches.",
    how:["Set up your groups. European powers and Native nations are already on the map.","Run five-minute turns with the built-in clock.","Each group of players keeps its own saved game in this browser."]},
-  {id:"ensi", name:"Ensi of Sumer", glyph:"ES", cls:"world", clsName:"World History", mode:"team", band:"712",
+  {id:"ensi", type:"epic", name:"Ensi of Sumer", glyph:"ES", cls:"world", clsName:"World History", mode:"team", band:"712",
    href:"ensi-of-sumer.html", time:"1 session to a full unit", format:"2–6 teams · Projector or Chromebooks",
    blurb:"Grand strategy in ancient Sumer, about 2500 BCE. Each team rules a real city-state: feed the people, raise a ziggurat, and send merchants, envoys, armies, and assassins against rivals until Sargon of Akkad marches south.",
    how:["Pick Rival Councils (teams share one screen and take secret turns) or Parallel Worlds (each team on its own device with the same World Code).","Choose a length: 8 years fits one session, 15 fits 2–3, and 25 fits a full unit. Progress saves after every turn.","Use the Teacher panel to add or cut years, turn off assassination or war, and copy a save code. End with the built-in debrief questions."]},
-  {id:"eagles", own:1, name:"Eagles and Elephants", glyph:"EE", cls:"world", clsName:"World History", mode:"team", band:"712", demo:"eagles",
+  {id:"eagles", own:1, type:"epic", name:"Eagles and Elephants", glyph:"EE", cls:"world", clsName:"World History", mode:"team", band:"712", demo:"eagles",
    href:"eagles-and-elephants.html", time:"15 min to a full unit", format:"Solo or 2–4 teams · Computer or Chromebook",
    blurb:"Command the armies of the ancient world. Lead one of 10 civilizations from the Roman era across a map of 58 regions, build up your lands, make alliances, and fight big formation battles against the computer or another team.",
    how:["For a single class period, pick a quick battle or one of 9 historical battles. Each historical battle ends with what really happened.","For a longer unit, start a campaign with 1 to 4 teams. Each turn opens with a history question that earns money or troops.","In battle, drag a box to select troops, then right-click to send them. Answering a history, science or math question can bring a second army.","Campaigns save in the browser. Use the campaign menu to copy a save code and carry on using another computer."]},
-  {id:"ntl", own:1, name:"Name That Leader", glyph:"NL", cls:"gov", clsName:"Government", mode:"team", band:"712",
+  {id:"ntl", own:1, type:"class", name:"Name That Leader", glyph:"NL", cls:"gov", clsName:"Government", mode:"team", band:"712",
    href:"name-that-leader.html", time:"10–30 min", format:"2–6 teams · Projector",
    blurb:"A portrait appears and a new clue unlocks every 15 seconds. Teams call out the leader: 4 points from the picture alone, down to 1 after the last clue.",
    how:["Name your teams and pick categories: Presidents, Justices, Founders & Lawmakers, Civil Rights & Reformers.","Turn on multiple choice to show four names on screen.","Click a team's Got it button (or press 1–6) when they say the right name."],
    note:"Portraits load from Wikipedia. If your network blocks it, load a saved photo pack from Manage leaders & photos."},
-  {id:"ccq", own:1, name:"Four Score", glyph:"4S", cls:"hist", clsName:"Government", mode:"solo", band:"712", demo:"ccq",
+  {id:"ccq", own:1, type:"daily", name:"Four Score", glyph:"4S", cls:"hist", clsName:"Government", mode:"solo", band:"712", demo:"ccq",
    href:"capitol-clues-quick-pick.html", time:"2–4 min", format:"Solo · Any device",
    blurb:"Ten questions, four choices, one clock. The faster you answer, the more you score, and right answers in a row build a streak bonus. Everyone gets the same ten government questions each day.",
    how:["Press 1–4 or click to pick. One pick per question.","Turn the timer off for students who need more time to read.","Teacher settings change the number of questions and seconds, and make a class link.","It also works as a quick warm-up on a big screen."]},
-  {id:"ccd", name:"The Daily Docket", glyph:"TD", cls:"gov", clsName:"Government", mode:"solo", band:"712",
+  {id:"ccd", type:"daily", name:"The Daily Docket", glyph:"TD", cls:"gov", clsName:"Government", mode:"solo", band:"712",
    href:"capitol-clues-daily.html", time:"3–5 min", format:"Solo · Any device",
    blurb:"One government mystery a day. Start with a vague clue and name the person, place, law, or idea. Each wrong guess opens another clue. How few do you need?",
    how:["Type a guess and pick it from the list. You get five guesses.","Yellow means your guess was wrong but from the right topic. Black means it's from a different topic.","As a class warm-up, read one clue at a time and take a group vote before each guess.","Past cases from the last 30 days are open for extra practice."]},
-  {id:"pin", name:"Pin the Past", glyph:"PP", cls:"world", clsName:"World History · Geography", mode:"solo", band:"712", demo:"pin",
+  {id:"pin", type:"daily", name:"Pin the Past", glyph:"PP", cls:"world", clsName:"World History · Geography", mode:"solo", band:"712", demo:"pin",
    href:"pin-the-past.html", time:"3–5 min", format:"Solo · Any device",
    blurb:"Where on Earth did it happen? Three moments from history a day, the same for everyone. Spin the globe, drop a pin, and score up to 100 points for how close you get. Over 400 events, from Göbekli Tepe to the Moon launch.",
    how:["Drag the globe to spin it, and pinch or scroll to zoom. Tap to drop a pin, then lock it in.","Each day has one easy, one medium, and one hard question, for a top score of 300. New questions arrive at midnight Eastern.","After each guess, the globe shows the real spot, the distance, and a short fact to talk about.","Practice mode has unlimited rounds, and you can choose an era. Scores and streaks are saved on that device."]},
-  {id:"flag", name:"Flag Finder Daily", glyph:"FF", cls:"world", clsName:"Geography", mode:"solo", band:"712",
+  {id:"flag", type:"daily", name:"Flag Finder Daily", glyph:"FF", cls:"world", clsName:"Geography", mode:"solo", band:"712",
    href:"flag-finder.html", time:"3–5 min", format:"Solo · Any device",
    blurb:"A country's name appears, modern or historical, with three look-alike flags. Pick the right one within 20 seconds; faster answers earn more points. Over 280 flags, including 51 historical countries like the Soviet Union and the Republic of Texas.",
    how:["Choose 5 to 10 questions and a region: World mix, a single continent, or Historical only.","The daily challenge gives everyone the same flags, so players can compare scores. Practice mode is unlimited.","Use Copy class link to share a link with your question count and region already set."]}
@@ -866,6 +886,37 @@ function card(g){
       (g.demo?'<a class="btn sm" href="#/demos" data-demo="'+g.demo+'">Watch demo</a>':'')+'</div>'+
     '</div></article>';
 }
+/* ---------- game carousels ---------- */
+function carousel(key,label,list){
+  return '<div class="gcar" data-car="'+key+'"><button class="arrow prev" type="button" aria-label="Previous games in '+esc(label)+'">'+ARROW(-1)+'</button>'+
+    '<div class="gtrack" tabindex="0" role="group" aria-label="'+esc(label)+'">'+list.map(card).join("")+'</div>'+
+    '<button class="arrow next" type="button" aria-label="More games in '+esc(label)+'">'+ARROW(1)+'</button><div class="dots"></div></div>';
+}
+function startCarousel(el){
+  const track=el.querySelector(".gtrack"), prev=el.querySelector(".prev"), next=el.querySelector(".next"), dots=el.querySelector(".dots");
+  const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const step=()=>{ const c=track.children; return c.length>1?c[1].offsetLeft-c[0].offsetLeft:track.clientWidth; };
+  const max=()=>track.scrollWidth-track.clientWidth;
+  const stops=()=>max()>8?Math.ceil((max()-8)/step())+1:1;
+  const at=()=>max()-track.scrollLeft<8?stops()-1:Math.min(stops()-1,Math.round(track.scrollLeft/step()));
+  const go=i=>track.scrollTo({left:Math.max(0,Math.min(max(),i*step())),behavior:calm?"auto":"smooth"});
+  const page=()=>Math.max(1,Math.floor((track.clientWidth+20)/step()));
+  el._upd=()=>{
+    if(!track.clientWidth) return;
+    const n=stops(), i=at();
+    prev.disabled=track.scrollLeft<=8; next.disabled=max()-track.scrollLeft<=8;
+    if(dots.children.length!==(n>1?n:0)) dots.innerHTML=n>1?Array.from({length:n},(_,j)=>'<button type="button" data-i="'+j+'" aria-label="Go to spot '+(j+1)+' of '+n+'"></button>').join(""):"";
+    [...dots.children].forEach((d,j)=>d.setAttribute("aria-current",String(j===i)));
+  };
+  prev.addEventListener("click",()=>go(at()-page()));
+  next.addEventListener("click",()=>go(at()+page()));
+  dots.addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) go(+b.dataset.i); });
+  track.addEventListener("scroll",()=>{ cancelAnimationFrame(el._raf); el._raf=requestAnimationFrame(el._upd); },{passive:true});
+  track.addEventListener("keydown",e=>{ if(e.target!==track) return; if(e.key==="ArrowRight"){e.preventDefault();go(at()+1);} if(e.key==="ArrowLeft"){e.preventDefault();go(at()-1);} });
+  el._upd();
+}
+const updCarousels=()=>document.querySelectorAll("[data-car]").forEach(el=>el._upd&&el._upd());
+window.addEventListener("resize",updCarousels);
 const pass=g=>inBand(g,band)&&(state.filter==="all"||g.mode===state.filter);
 function renderGrade(){
   const B=BANDS[band], inB=ALL.filter(g=>inBand(g,band));
@@ -877,17 +928,17 @@ function renderGrade(){
   $("gLib").hidden=!inB.length; $("gSoon").hidden=!!inB.length;
   if(inB.length){
     const starred=ALL.filter(g=>state.stars.indexOf(g.id)>=0&&pass(g));
-    $("starred").className=starred.length?"shelf":"";
-    $("starred").innerHTML=starred.length?starred.map(card).join(""):'<div class="empty">'+STAR+'<span>'+(state.stars.length?"No starred games in this view.":"Tap the star on any game to pin it here.")+'</span></div>';
-    $("starCount").textContent=starred.length?starred.length+" pinned":"";
+    const spots={}; document.querySelectorAll("[data-car]").forEach(el=>{ spots[el.dataset.car]=el.querySelector(".gtrack").scrollLeft; });
+    $("starred").innerHTML=starred.length?carousel(band+"-starred","Starred games",starred):'<div class="empty">'+STAR+'<span>'+(state.stars.length?"No starred games in this view.":"Tap the star on any game to keep it here.")+'</span></div>';
+    $("starCount").textContent=starred.length?starred.length+(starred.length===1?" game":" games"):"";
     const main=GAMES.filter(pass);
-    $("main").innerHTML=main.map(card).join("");
-    $("mainH").textContent=state.filter==="team"?"Team & class games":state.filter==="solo"?"Solo & daily games":"All games";
-    $("mainCount").textContent=main.length+" game"+(main.length===1?"":"s");
+    $("main").innerHTML=TYPES.map(t=>{ const l=main.filter(g=>(g.type||TYPES[0].id)===t.id);
+      return l.length?'<div class="group"><div class="subhead"><h3>'+esc(t.title)+'</h3><span>'+l.length+(l.length===1?" game":" games")+'</span></div><p class="gsub">'+esc(t.text)+'</p>'+carousel(band+"-"+t.id,t.title,l)+'</div>':""; }).join("");
     const side=SIDE.filter(pass);
-    $("side").innerHTML=side.map(card).join("");
+    $("side").innerHTML=side.length?carousel(band+"-side","Side Projects",side):"";
     $("sideSub").textContent=side.length+" in progress: "+side.map(g=>g.name).join(", ");
     $("sideFolder").hidden=!side.length;
+    document.querySelectorAll("[data-car]").forEach(el=>{ startCarousel(el); if(spots[el.dataset.car]){ el.querySelector(".gtrack").scrollLeft=spots[el.dataset.car]; el._upd(); } });
     $("nAll").textContent=inB.length;
     $("nTeam").textContent=inB.filter(g=>g.mode==="team").length;
     $("nSolo").textContent=inB.filter(g=>g.mode==="solo").length;
@@ -1024,7 +1075,12 @@ window.addEventListener("hashchange",route);
 
 document.addEventListener("click",e=>{
   const s=e.target.closest("[data-star]");
-  if(s){ const id=s.dataset.star, i=state.stars.indexOf(id); if(i>=0) state.stars.splice(i,1); else state.stars.push(id); save(); renderGrade(); return; }
+  if(s){ const id=s.dataset.star, i=state.stars.indexOf(id); if(i>=0) state.stars.splice(i,1); else state.stars.push(id); save();
+    /* keep the page and the keyboard focus where they were, even though the Starred row just changed */
+    const car=s.closest("[data-car]").dataset.car, y=s.getBoundingClientRect().top; renderGrade();
+    const again=document.querySelector('[data-car="'+car+'"] [data-star="'+id+'"]');
+    if(again){ window.scrollBy({top:again.getBoundingClientRect().top-y,behavior:"instant"}); again.focus({preventScroll:true}); }
+    toast(i>=0?"Removed from Starred":"Added to Starred"); return; }
   const t=e.target.closest(".tab");
   if(t){ state.filter=t.dataset.f; save(); renderGrade(); return; }
   const d=e.target.closest("[data-demo]");
@@ -1033,7 +1089,7 @@ document.addEventListener("click",e=>{
   if(sc){ e.preventDefault(); $(sc.dataset.scroll).scrollIntoView({block:"start"}); }
 });
 const folder=$("sideFolder"); folder.open=!!state.side;
-folder.addEventListener("toggle",()=>{ state.side=folder.open; save(); });
+folder.addEventListener("toggle",()=>{ state.side=folder.open; save(); updCarousels(); });
 
 $("gameCount").textContent=ALL.length;
 const k6n=countIn("k6"), hsn=countIn("712");
