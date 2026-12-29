@@ -3,326 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Capitol Clues Daily</title>
+<title>The Daily Docket</title>
+<meta name="description" content="One government mystery a day. Every wrong guess opens another clue. How few do you need?">
+<meta name="theme-color" content="#1f3b33">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Public+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap">
 <style>
-/* Same look as Name That Leader Daily: navy masthead, brass accents, white cards */
 :root{
-  --ink:#e8eef6; --panel:#ffffff; --panel-2:#f1f4f9; --line:#cdd6e4;
-  --text:#14213a; --muted:#56657f; --brass:#e0ae4f; --brass-ink:#2a1d05; --brass-text:#8a5a0b;
-  --navy:#1f3a68; --good:#1f8f5a; --good-bg:#e5f4ec; --alert:#c0402c; --alert-bg:#fbe9e5;
-  --display:"DM Serif Display", Georgia, "Times New Roman", serif;
-  --body:"Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-  color-scheme:light;
+  --desk:#1f3b33; --folder:#dcbf86; --folder-d:#c5a466; --paper:#fffefa; --ink:#26221c; --muted:#645c4f; --line:#d8d0bf; --stamp:#a8231f; --ok:#1d6b45; --near:#8a5a00;
+  --type:"Special Elite","Courier New",monospace; --body:"Courier Prime","Courier New",monospace; color-scheme:light;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.45}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;min-height:100vh}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+:focus-visible{outline:3px solid #1b57c9;outline-offset:2px}
 [hidden]{display:none!important}
-.wrap{max-width:1100px;margin:0 auto;padding-inline:clamp(16px,3vw,32px);padding-block:18px 32px}
-h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
-.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;font-weight:800;color:var(--brass-text)}
+h1,h2{font-family:var(--type);font-weight:400;margin:0;line-height:1.1;text-wrap:balance}
+.wrap{max-width:780px;margin:0 auto;padding:16px clamp(10px,3vw,24px) 40px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-bottom:18px}
+.nav a,.nav button{color:#f1e9d6;background:none;border:0;padding:6px 0;font-weight:700;text-decoration:none}
+.nav a:hover,.nav button:hover{text-decoration:underline}
+.tab{display:inline-block;background:var(--folder);border-radius:12px 12px 0 0;padding:9px 20px 6px;font-family:var(--type);margin-left:18px}
+.folder{background:var(--folder);border-radius:14px;padding:clamp(10px,2.4vw,20px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.paper{position:relative;background:var(--paper);border-radius:4px;padding:clamp(18px,4vw,34px);box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.paper+.paper{margin-top:14px}
+.head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:16px}
+.head h1{font-size:clamp(1.9rem,6.4vw,3rem)}
+.head p{margin:6px 0 0;color:var(--muted)}
+.stamp{font-family:var(--type);color:var(--stamp);border:4px solid var(--stamp);border-radius:8px;padding:.35em .7em .2em;font-size:1.25rem;transform:rotate(-6deg);text-transform:uppercase;white-space:nowrap}
+.stamp.ok{color:var(--ok);border-color:var(--ok)}
+.clues{list-style:none;margin:0;padding:0}
+.clues li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.clues .n{font-family:var(--type);color:var(--stamp);padding-top:2px}
+.clues .sealed{color:var(--muted)}
+.clues .sealed .n{color:var(--muted)}
+.clues .new{animation:drop .35s ease-out}
+@keyframes drop{from{opacity:0;transform:scale(1.04) rotate(-1deg)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.clues .new{animation:none}}
+.red{background:var(--ink);border-radius:2px;color:transparent;user-select:none;padding:0 .1em}
+.letters{font-weight:700;letter-spacing:.16em;overflow-wrap:break-word}
+.ask{margin-top:20px}
+.ask label{display:block;font-weight:700;margin-bottom:6px}
+.inrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;position:relative}
+.inrow input{border:2px solid var(--ink);border-radius:6px;background:#fff;padding:.6em .7em;min-height:50px;width:100%;font-size:18px}
+.btn{border:2px solid var(--ink);background:#fff;border-radius:6px;padding:.55em 1em;font-weight:700;min-height:48px;text-decoration:none;display:inline-flex;align-items:center;color:inherit}
+.btn:hover{background:#f3ecdb}
+.btn.main{background:var(--stamp);border-color:var(--stamp);color:#fff}
+.btn.main:hover{background:#87150f}
+.sugs{position:absolute;left:0;right:0;top:100%;z-index:5;background:#fff;border:2px solid var(--ink);border-radius:6px;margin:4px 0 0;padding:0;list-style:none;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.sugs li{padding:10px 14px;cursor:pointer}
+.sugs li[aria-selected="true"],.sugs li:hover{background:#f3e3bd}
+.msg{min-height:1.5em;font-weight:700;margin:10px 0 0}
+.msg.near{color:var(--near)}.msg.far{color:var(--stamp)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.log{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px}
+.log li{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:6px}
+.log s{text-decoration-thickness:2px}
+.answer{font-family:var(--type);font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.1;margin:4px 0 10px;overflow-wrap:anywhere}
+.end{margin-top:22px;border-top:2px solid var(--ink);padding-top:18px}
+.end p{margin:0 0 12px}
+.share{white-space:pre-wrap;background:#f5efe0;border-radius:6px;padding:12px 14px;margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin-top:14px}
+.stats b{display:block;font-family:var(--type);font-weight:400;font-size:1.7rem;line-height:1.1}
+.stats span{font-size:.88rem;color:var(--muted)}
+@media (max-width:480px){.clues li{grid-template-columns:1fr;gap:2px}.clues li.sealed{grid-template-columns:4.6em 1fr;padding:6px 0}.stats{grid-template-columns:repeat(2,1fr)}}
+.paper h2{font-size:1.4rem;margin-bottom:6px}
+.old{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:14px}
+.old button{border:1.5px solid var(--line);background:#fff;border-radius:6px;padding:9px 12px;text-align:left}
+.old button:hover{border-color:var(--ink)}
+.old b{display:block}
+.old span{font-size:.9rem;color:var(--muted)}
+.old .dt::after{content:' · '}
+.old .y{color:var(--ok)}.old .x{color:var(--stamp)}
 .muted{color:var(--muted)}
-.btn{border:1px solid var(--line);background:var(--panel-2);border-radius:10px;padding:.6em 1.05em;font-weight:600}
-.btn:hover{border-color:var(--muted)}
-.btn.primary{background:var(--brass);border-color:var(--brass);color:var(--brass-ink);font-weight:800}
-.btn.ghost{background:transparent}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0;box-shadow:0 1px 2px rgba(20,33,58,.06)}
-.masthead{border-top:6px solid var(--navy);padding-top:14px;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end}
-.masthead h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1}
-.date{font-weight:800;color:var(--navy)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
-.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
-.field label{font-weight:600;font-size:.9rem}
-.field input{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.6em .75em;width:100%}
-.rules{margin:0;padding-left:1.1rem}
-.rules li{margin-bottom:4px}
-.ladder{display:flex;gap:6px;margin:10px 0}
-.ladder span{flex:1;min-width:34px;text-align:center;border-radius:6px;padding:.2em 0;font-weight:800;font-size:.85rem;background:var(--panel-2);color:var(--muted);font-variant-numeric:tabular-nums}
-.ladder-key{display:flex;gap:6px;margin:-4px 0 12px}
-.ladder-key span{flex:1;text-align:center;font-size:.8rem}
-.ladder span.on{background:var(--brass);color:var(--brass-ink)}
-
-/* leaderboard */
-.top{display:flex;gap:14px;align-items:center;background:#fffaf0;border:1px solid var(--brass);border-radius:12px;padding:12px 14px;margin:12px 0}
-.top .big{font-family:var(--display);font-size:2.2rem;line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
-.board{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.board th{text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line)}
-.board td{padding:8px;border-bottom:1px solid var(--panel-2)}
-.board td.n{text-align:right;font-weight:800}
-.board tr.me td{background:#fffaf0}
-.board .grp{color:var(--muted);font-size:.85rem}
-.board-wrap{overflow-x:auto}
-.note{font-size:.9rem;color:var(--muted)}
-
-/* play */
-.topbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px}
-.prog{font-family:var(--display);font-size:1.4rem}
-.score{font-weight:800;font-size:1.1rem;font-variant-numeric:tabular-nums}
-.dots{display:flex;gap:5px}
-.dots i{width:14px;height:14px;border-radius:4px;background:var(--panel-2);border:1px solid var(--line)}
-.dots i.cur{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset}
-.d0{background:var(--good)!important;border-color:var(--good)!important}
-.d1{background:var(--brass)!important;border-color:var(--brass)!important}
-.d2{background:#e08a4f!important;border-color:#e08a4f!important}
-.dx{background:#7a8599!important;border-color:#7a8599!important}
-.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(14px,2.5vw,28px);align-items:start}
-@media (max-width:760px){.stage{grid-template-columns:1fr}}
-
-/* the mystery-answer card */
-.docket{background:var(--navy);color:#fff;border-radius:14px;padding:clamp(16px,3vw,24px);box-shadow:0 14px 34px rgba(20,33,58,.22)}
-.docket .eyebrow{color:var(--brass)}
-.docket .qtext{font-family:var(--display);font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.25;margin:8px 0 14px;text-wrap:pretty}
-.docket .chap{font-family:var(--display);font-size:clamp(1.3rem,3vw,1.8rem);line-height:1.15;margin:4px 0 14px}
-.shape-label{font-size:.85rem;color:#c9d4e8;margin-bottom:8px}
-.tiles{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
-.word{display:flex;flex-wrap:wrap;gap:4px}
-.tile{width:clamp(22px,4.2vw,30px);height:clamp(28px,5vw,36px);border-radius:5px;background:rgba(255,255,255,.12);border-bottom:3px solid var(--brass);display:grid;place-items:center;font-weight:800;font-size:clamp(.9rem,2.2vw,1.1rem);text-transform:uppercase;font-variant-numeric:tabular-nums}
-.tile.p{background:transparent;border-bottom-color:transparent;width:auto;min-width:10px;color:#c9d4e8}
-.tile.lead{background:var(--brass);color:var(--brass-ink);border-bottom-color:#a87a26}
-.tile.win{background:var(--good);border-bottom-color:#14633e}
-.tile.miss{background:#7a8599;border-bottom-color:#59637a}
-.reveal{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18)}
-.reveal .who{font-family:var(--display);font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.1;color:var(--brass)}
-.reveal .fact{margin-top:6px;color:#e6ecf6}
-
-.side{display:flex;flex-direction:column;gap:12px;min-width:0}
-.clock{display:flex;align-items:center;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
-.ring{position:relative;width:88px;height:88px;flex:none}
-.ring svg{transform:rotate(-90deg)}
-.ring .track{fill:none;stroke:var(--line);stroke-width:9}
-.ring .bar{fill:none;stroke:var(--brass);stroke-width:9;stroke-linecap:round}
-.ring.low .bar{stroke:var(--alert)}
-.ring .secs{position:absolute;inset:0;display:grid;place-items:center;font-size:1.8rem;font-weight:800;font-variant-numeric:tabular-nums}
-.worth .pts{font-family:var(--display);font-size:2.2rem;line-height:1;color:var(--navy)}
-.worth .sub{color:var(--muted);font-size:.9rem}
-.hints{display:flex;flex-direction:column;gap:8px}
-.hint{display:grid;grid-template-columns:auto 1fr;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.hint .num{font-family:var(--display);font-size:1.4rem;line-height:1;color:var(--muted);width:1.2em;text-align:center}
-.hint .txt{font-weight:600;min-width:0}
-.hint .tag{display:block;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brass-text);margin-bottom:2px}
-.hint.locked .txt{color:var(--muted);font-weight:400;font-style:italic}
-.hint.open{border-color:var(--brass);background:#fffaf0}
-.hint.open .num{color:var(--brass-text)}
-.guess{display:flex;gap:8px;flex-wrap:wrap}
-.guess input{flex:1 1 200px;min-width:0;border:2px solid var(--navy);border-radius:10px;padding:.65em .8em;font-size:1.1rem;background:var(--panel)}
-.guess input.shake{animation:shake .35s}
-@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
-@media (prefers-reduced-motion:reduce){.guess input.shake{animation:none}}
-.feedback{min-height:1.5em;font-weight:600}
-.feedback.good{color:var(--good)} .feedback.bad{color:var(--alert)}
-.strikes{font-size:.9rem;color:var(--muted)}
-.topright{display:flex;align-items:center;gap:12px}
-.pause-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;background:var(--navy);color:#fff;border-radius:12px;padding:10px 16px;margin-bottom:14px}
-.pause-banner b{font-family:var(--display);font-weight:400;font-size:1.4rem;margin-right:10px}
-.pause-banner .info{color:#c9d4e8;font-size:.95rem}
-.clock.paused .ring .bar{stroke:var(--muted)}
-
-/* answer style switch + multiple choice */
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);padding:3px;gap:3px;flex-wrap:wrap}
-.seg button{border:0;background:transparent;border-radius:8px;padding:.45em .9em;font-weight:700;color:var(--muted)}
-.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
-.lbl{font-weight:600;font-size:.9rem}
-.choices{display:grid;grid-template-columns:1fr;gap:10px}
-.choice{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:700;font-size:1.05rem;min-height:56px}
-.choice:hover:not(:disabled){border-color:var(--navy);background:#f6f8fc}
-.choice .key{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--panel-2);border:1px solid var(--line);font-size:.9rem;font-weight:800;color:var(--navy)}
-.choice .mark{font-weight:800;font-size:.85rem}
-.choice:disabled{cursor:default}
-.choice.out{opacity:.45;text-decoration:line-through;background:var(--panel-2)}
-.choice.right{border-color:var(--good);background:var(--good-bg)}
-.choice.right .key{background:var(--good);border-color:var(--good);color:#fff}
-.choice.right .mark{color:var(--good)}
-.choice.wrong{border-color:var(--alert);background:var(--alert-bg)}
-.choice.wrong .key{background:var(--alert);border-color:var(--alert);color:#fff}
-.choice.wrong .mark{color:var(--alert)}
-
-/* results */
-.result-head{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
-.result-head .big{font-family:var(--display);font-size:clamp(3rem,8vw,4.4rem);line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
-.recap{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
-.recap li{display:flex;gap:10px;align-items:center}
-.recap li i{width:14px;height:14px;border-radius:4px;flex:none}
-.recap li b{font-variant-numeric:tabular-nums;margin-left:auto}
-.share{font-family:ui-monospace,Menlo,Consolas,monospace;white-space:pre;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto;margin:10px 0}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--panel);border:1px solid var(--brass);border-radius:10px;padding:.6em 1em;font-weight:600;z-index:10;box-shadow:0 6px 20px rgba(20,33,58,.18)}
-/* teacher settings */
-.teacher{margin-top:18px}
-.teacher summary{cursor:pointer;font-family:var(--display);font-size:1.35rem;list-style:none;display:flex;align-items:center;gap:10px}
-.teacher summary::-webkit-details-marker{display:none}
-.teacher summary::before{content:"\25B8";font-size:1rem;color:var(--brass-text);transition:transform .15s}
-.teacher[open] summary::before{transform:rotate(90deg)}
-.teacher .lead{margin:6px 0 14px}
-.set-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
-.set-grid .field input{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
-.set-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
-.check{display:flex;gap:8px;align-items:center;font-weight:600}
-.check input{width:18px;height:18px}
-.linkbox{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere;margin-top:10px}
-.custom-tag{display:inline-block;background:#fffaf0;border:1px solid var(--brass);color:var(--brass-text);border-radius:999px;padding:.15em .7em;font-size:.8rem;font-weight:800;margin-bottom:8px}
-@media (prefers-reduced-motion:reduce){.teacher summary::before{transition:none}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#fff;border:2px solid var(--ink);font-weight:700;border-radius:8px;padding:.6em 1em;z-index:10}
 </style>
 </head>
 <body>
-
-<section id="home" class="wrap">
-  <header class="masthead">
-    <div>
-      <div class="eyebrow">U.S. Government · Daily Challenge</div>
-      <h1>Capitol Clues Daily</h1>
-    </div>
-    <div class="date" id="dateLabel"></div>
-  </header>
-
-  <div class="grid2">
-    <div class="card" id="startCard">
-      <span class="custom-tag" id="customTag" hidden>Custom class game</span>
-      <h2 style="font-size:1.5rem;margin-bottom:6px" id="startTitle"></h2>
-      <p class="muted" style="margin-top:0" id="startSub"></p>
-      <ol class="rules" id="rules"></ol>
-      <div class="ladder" id="ladder" aria-hidden="true"></div>
-      <div class="ladder-key note" aria-hidden="true"><span>Question only</span><span>+ Clue 1</span><span>+ Clue 2</span></div>
-      <div class="field"><span class="lbl" id="styleLbl">How do you want to answer?</span>
-        <div class="seg" role="group" aria-labelledby="styleLbl"><button type="button" data-mc="0" aria-pressed="true">Type it</button><button type="button" data-mc="1" aria-pressed="false">Multiple choice</button></div></div>
-      <div class="field"><label for="pName">Your name (shown on the leaderboard)</label><input id="pName" maxlength="30" autocomplete="nickname" placeholder="e.g. Jaylen R."></div>
-      <div class="field"><label for="pGroup">Group (optional)</label><input id="pGroup" maxlength="30" placeholder="e.g. Period 3"></div>
-      <button class="btn primary" id="playBtn">Play</button>
-      <span class="muted" id="startMsg" style="margin-left:8px"></span>
-    </div>
-
-    <div class="card" id="playedCard" hidden>
-      <h2 style="font-size:1.5rem;margin-bottom:6px">You've played today</h2>
-      <div id="playedSummary"></div>
-      <p class="note" id="playedNote"></p>
-    </div>
-
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-        <h2 style="font-size:1.5rem">Today's leaderboard</h2>
-        <button class="btn ghost" id="refreshBtn">Refresh</button>
+<div class="wrap">
+  <nav class="nav"><a href="index.html">← Agora Arcade</a><button type="button" id="toPast">Past cases</button></nav>
+  <div class="tab" id="tabNo"></div>
+  <div class="folder">
+    <main class="paper">
+      <div class="head">
+        <div><h1>The Daily Docket</h1><p id="sub"></p></div>
+        <div class="stamp" id="stamp"></div>
       </div>
-      <div id="board"></div>
-    </div>
-  </div>
-
-  <details class="card teacher" id="teacherPanel">
-    <summary>Teacher settings</summary>
-    <p class="muted lead">Choose how many questions and how many points each one is worth, then share the class link. Everyone who opens the link plays the same questions with the same rules, and custom games get their own leaderboard.</p>
-    <div class="set-grid">
-      <div class="field"><label for="setCount">Number of questions</label><input id="setCount" type="number" min="3" max="20" step="1" inputmode="numeric"></div>
-      <div class="field"><label for="setP0">Points: question only</label><input id="setP0" type="number" min="1" max="1000" step="1" inputmode="numeric"></div>
-      <div class="field"><label for="setP1">Points: after clue 1</label><input id="setP1" type="number" min="0" max="1000" step="1" inputmode="numeric"></div>
-      <div class="field"><label for="setP2">Points: after clue 2</label><input id="setP2" type="number" min="0" max="1000" step="1" inputmode="numeric"></div>
-      <div class="field"><label for="setSecs">Seconds per clue</label><input id="setSecs" type="number" min="5" max="60" step="1" inputmode="numeric"></div>
-    </div>
-    <label class="check"><input type="checkbox" id="setBonus"> Speed bonus (up to 10% extra for fast answers)</label>
-    <label class="check" style="margin-top:8px"><input type="checkbox" id="setMC"> Start in multiple choice (players can still switch)</label>
-    <div class="set-row" style="margin-top:14px">
-      <button class="btn primary" type="button" id="setApply">Use these settings</button>
-      <button class="btn" type="button" id="setCopy">Copy class link</button>
-      <button class="btn ghost" type="button" id="setReset">Back to standard</button>
-      <span class="muted" id="setMsg"></span>
-    </div>
-    <div class="linkbox" id="setLink"></div>
-  </details>
-</section>
-
-<section id="play" class="wrap" hidden>
-  <div class="topbar">
-    <div class="prog" id="progLabel">Question 1 of 7</div>
-    <div class="dots" id="dots" aria-hidden="true"></div>
-    <div class="topright"><div class="score" id="scoreLabel">0 pts</div><button class="btn ghost" type="button" id="pauseBtn" aria-label="Pause the game">Pause</button></div>
-  </div>
-  <div class="pause-banner" id="pauseCard" hidden role="status">
-    <div><b>Paused</b><span class="info" id="pauseInfo"></span></div>
-    <button class="btn primary" type="button" id="resumeBtn">Resume</button>
-  </div>
-  <div class="stage" id="stage">
-    <div class="docket">
-      <div class="eyebrow" id="chapNum"></div>
-      <div class="qtext" id="qText"></div>
-      <div class="shape-label" id="shapeLabel"></div>
-      <div class="tiles" id="tiles" aria-hidden="true"></div>
-      <div class="reveal" id="reveal" hidden>
-        <div class="eyebrow">The answer</div>
-        <div class="who" id="revealWho"></div>
-        <div class="fact" id="revealFact"></div>
+      <p style="margin:0 0 6px" id="intro">Name the person, place, law, or idea from U.S. government and the wider world. Each wrong guess opens another clue. You get five guesses.</p>
+      <ol class="clues" id="clues"></ol>
+      <div class="ask" id="ask">
+        <form id="form" autocomplete="off">
+          <label for="guess">Your guess</label>
+          <div class="inrow">
+            <input id="guess" type="text" role="combobox" aria-expanded="false" aria-controls="sugs" aria-autocomplete="list" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Start typing, then pick from the list">
+            <button class="btn main" type="submit">Guess</button>
+            <ul class="sugs" id="sugs" role="listbox" hidden></ul>
+          </div>
+        </form>
+        <p class="msg" id="msg" aria-live="polite"></p>
+        <div class="row"><button class="btn" type="button" id="passBtn">Skip a guess for a clue</button></div>
       </div>
-    </div>
-    <div class="side">
-      <div class="clock" id="clockBox">
-        <div class="ring" id="ring">
-          <svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true">
-            <circle class="track" cx="44" cy="44" r="38"></circle>
-            <circle class="bar" id="ringBar" cx="44" cy="44" r="38" stroke-dasharray="238.76" stroke-dashoffset="0"></circle>
-          </svg>
-          <div class="secs" id="secs">15</div>
-        </div>
-        <div class="worth">
-          <div class="pts" id="pts">300</div>
-          <div class="sub" id="worthSub">Next clue in 15 seconds</div>
-        </div>
+      <ul class="log" id="log"></ul>
+      <div class="end" id="end" hidden>
+        <p id="verdict" style="font-weight:700"></p>
+        <div class="answer" id="answer"></div>
+        <p id="about"></p>
+        <p class="muted" id="topic"></p>
+        <div class="share" id="share"></div>
+        <div class="row"><button class="btn main" type="button" id="copyBtn">Copy result</button><button class="btn" type="button" id="todayBtn" hidden>Go to today's case</button><a class="btn" href="capitol-clues-quick-pick.html">Try Four Score</a></div>
+        <div class="stats" id="stats"></div>
       </div>
-      <div class="hints" id="hints"></div>
-      <form class="guess" id="guessForm" autocomplete="off">
-        <input id="guessIn" list="names" placeholder="Type your answer and press Enter" aria-label="Your answer" autocapitalize="off" spellcheck="false">
-        <button class="btn primary" type="submit">Guess</button>
-        <button class="btn ghost" type="button" id="skipBtn">Skip</button>
-      </form>
-      <datalist id="names"></datalist>
-      <div class="choices" id="choices" role="group" aria-label="Answer choices" hidden></div>
-      <button class="btn ghost" type="button" id="skipMC" hidden>Skip</button>
-      <div class="strikes" id="strikes"></div>
-      <div class="feedback" id="feedback" aria-live="polite"></div>
-      <button class="btn primary" id="nextBtn" hidden>Next question</button>
-    </div>
+    </main>
+    <section class="paper" id="past" aria-labelledby="pastH">
+      <h2 id="pastH">Past cases</h2>
+      <p class="muted" style="margin:0">Open any case from the last 30 days for extra practice. These don't change your streak.</p>
+      <div class="old" id="old"></div>
+    </section>
   </div>
-</section>
-
-<section id="results" class="wrap" hidden>
-  <header class="masthead">
-    <div><div class="eyebrow">Today's result</div><h1>Capitol Clues Daily</h1></div>
-    <div class="date" id="dateLabel2"></div>
-  </header>
-  <div class="grid2">
-    <div class="card">
-      <div class="result-head">
-        <div class="big" id="finalScore">0</div>
-        <div><div style="font-weight:800" id="finalCorrect"></div><div class="muted" id="submitMsg"></div></div>
-      </div>
-      <ul class="recap" id="recap"></ul>
-      <div class="share" id="shareText"></div>
-      <button class="btn" id="copyBtn">Copy result to share</button>
-    </div>
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-        <h2 style="font-size:1.5rem">Today's leaderboard</h2>
-        <button class="btn ghost" id="refreshBtn2">Refresh</button>
-      </div>
-      <div id="board2"></div>
-    </div>
-  </div>
-</section>
-
-<div class="toast" id="toast" hidden></div>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
 
 <script>
 (function(){
 "use strict";
-
-/* ===== SETTINGS: paste your Google Apps Script web app URL between the quotes ===== */
-const SCORES_URL = "";
-/* ================================================================================== */
-
-const MAX_WRONG = 3, TZ = "America/New_York";
+const TZ="America/New_York", FIRST="2026-12-01", TRIES=5;   /* FIRST is the date of Case No. 1 */
 
 const CHAPTERS = {1:"Roots of Government",2:"Creating the Constitution",3:"The Constitution",4:"Congress",5:"The Presidency",6:"Executive Departments",7:"The Federal Bureaucracy",8:"The Federal Courts",9:"State Government",10:"Local Government",11:"Parties and Elections",12:"Citizenship and Rights",13:"Economics",14:"Foreign Policy",15:"Governments of the World"};
 
-/* Question bank, built from the AGS United States Government workbook (Chapters 1-15).
-   Each row: [chapter, answer, other accepted answers (| separated), definition, clue 1, clue 2, why it matters, question] */
+/* Term bank, built from the AGS United States Government workbook (Chapters 1-15).
+   Each row: [chapter, answer, other accepted answers (| separated), definition, clue 1, clue 2, why it matters, question, wrong choices] */
 const BANK = [
 [1,"Government","govt|the government","The people and system that have the power to rule a place.","Every group, from a tribe to a nation, forms one to keep order.","It makes laws, enforces them, and settles disputes.","Without one, there is no fair way to make or enforce rules for everyone.","What do we call the people and system that have the power to rule a place?",["Constitution","Citizenship","Economy"]],
 [1,"Democracy","","A government in which the people hold the power.","Its name comes from Greek words meaning 'people' and 'rule.'","It was first practiced in the city-state of Athens.","In the U.S., citizens hold power by voting for leaders.","What is a government in which the people hold the power?",["Monarchy","Dictatorship","Theocracy"]],
@@ -784,437 +594,174 @@ const BANK = [
 [15,"HIPC","heavily indebted poor countries","A program that cancels debt for the world's poorest nations.","Started in 1996.","Its full name is the Heavily Indebted Poor Countries program.","It frees money for schools and health care.","Which program cancels debt for the world's poorest nations?",["NATO","Peace Corps","UNESCO"]]
 ];
 
-const Q = BANK.map((r,i)=>({i,ch:r[0],answer:r[1],alts:r[2]?r[2].split("|"):[],clues:[r[3],r[4],r[5]],fact:r[6],prompt:r[7],wrong:r[8]||[]}));
+/* The terms that make good mysteries, by answer. One is used per day, so this lasts about six months
+   before a term comes back. To add one, it must match an answer in BANK exactly.
+   Changing this list changes which case falls on which day. */
+const CASES = ["Democracy", "Republic", "Veto", "Dictator", "Magna Carta", "Parliament", "Grand jury", "John Locke", "Montesquieu", "Thomas Hobbes", "Machiavelli", "Alexis de Tocqueville", "Mayflower Compact", "Pilgrims", "Puritans", "Connecticut", "Jamestown", "John Peter Zenger", "Stamp Act", "First Continental Congress", "Second Continental Congress", "Declaration of Independence", "George III", "Articles of Confederation", "Constitutional Convention", "Philadelphia", "Federalism", "Virginia Plan", "New Jersey Plan", "Great Compromise", "Three-Fifths Compromise", "Federalists", "Anti-Federalists", "Publius", "Federalist Papers", "Checks and balances", "Separation of powers", "Patrick Henry", "James Madison", "Alexander Hamilton", "New York City", "Impeachment", "Override", "Bill of Rights", "Preamble", "1st Amendment", "2nd Amendment", "3rd Amendment", "4th Amendment", "5th Amendment", "6th Amendment", "8th Amendment", "13th Amendment", "14th Amendment", "15th Amendment", "18th Amendment", "19th Amendment", "22nd Amendment", "24th Amendment", "26th Amendment", "Prohibition", "Poll tax", "January 20", "Elastic clause", "Senate", "House of Representatives", "Speaker of the House", "Filibuster", "Pocket veto", "Power of the purse", "Vice president", "State of the Union", "Electoral College", "Bush v. Gore", "Secret ballot", "Cabinet", "CIA", "President pro tempore", "Treasury Department", "IRS", "Secret Service", "Pentagon", "West Point", "FBI", "U.S. Marshals", "Census", "Homeland Security", "EPA", "NASA", "Peace Corps", "Social Security", "Postal Service", "Supreme Court", "Chief Justice", "Judicial review", "Marbury v. Madison", "Thomas Jefferson", "Texas", "Alaska", "Hawaii", "Puerto Rico", "Guam", "Governor", "National Guard", "Nebraska", "Unicameral", "Sheriff", "Property tax", "Town meeting", "Borough", "Republican Party", "Democratic Party", "Andrew Jackson", "Abraham Lincoln", "Progressive Party", "Incumbent", "Running mate", "Caucus", "Gerrymandering", "Recall", "Delaware", "Naturalization", "Political asylum", "Green card", "Jury duty", "Draft", "Lobbyist", "Miranda v. Arizona", "Brown v. Board of Education", "Civil Rights Act of 1964", "Voting Rights Act", "Feudalism", "Mercantilism", "Scarcity", "Communism", "Cuba", "Hong Kong", "Monopoly", "Sherman Antitrust Act", "Minimum wage", "Labor union", "Tariff", "Embassy", "Embargo", "European Union", "NATO", "United Nations", "Security Council", "UNICEF", "World Health Organization", "Berlin Wall", "Mikhail Gorbachev", "Soviet Union", "Lech Walesa", "Velvet Revolution", "Czechoslovakia", "Richard Nixon", "Korean War", "North Korea", "Japan", "Canada", "Mexico", "Panama Canal", "Haiti", "Fidel Castro", "Cuban Missile Crisis", "Brazil", "Iran", "Egypt", "Apartheid", "Nelson Mandela", "Ethiopia", "Kenya"];
 
-
-/* ---------- teacher settings (read from the page link so a whole class shares them) ---------- */
-const DEFAULTS = {count:7, points:[300,200,100], secs:15, bonus:true};
-function clampInt(v,lo,hi,dflt){ v=parseInt(v,10); return isFinite(v)?Math.min(hi,Math.max(lo,v)):dflt; }
-function readSettings(){
-  let q; try{ q=new URLSearchParams(location.search); }catch(e){ q=new URLSearchParams(""); }
-  const s={count:DEFAULTS.count, points:DEFAULTS.points.slice(), secs:DEFAULTS.secs, bonus:DEFAULTS.bonus};
-  if(q.has("q")) s.count=clampInt(q.get("q"),3,20,s.count);
-  if(q.has("p")){ const p=String(q.get("p")).split(/[-,.]/); if(p.length===3) s.points=[clampInt(p[0],1,1000,300),clampInt(p[1],0,1000,200),clampInt(p[2],0,1000,100)]; }
-  if(q.has("t")) s.secs=clampInt(q.get("t"),5,60,s.secs);
-  if(q.has("b")) s.bonus=q.get("b")!=="0";
-  s.mc=q.get("m")==="1";
-  return s;
-}
-function modeOf(s){
-  const std=s.count===DEFAULTS.count&&s.points.join()===DEFAULTS.points.join()&&s.secs===DEFAULTS.secs&&s.bonus===DEFAULTS.bonus;
-  return std?"":"q"+s.count+"-p"+s.points.join(".")+"-t"+s.secs+"-b"+(s.bonus?1:0);
-}
-function linkFor(s){
-  const u=new URL(location.href); u.search=""; u.hash="";
-  const m=modeOf(s);
-  if(m){ u.searchParams.set("q",s.count); u.searchParams.set("p",s.points.join("-")); u.searchParams.set("t",s.secs); u.searchParams.set("b",s.bonus?1:0); }
-  if(s.mc) u.searchParams.set("m",1);
-  return u.toString();
-}
-const S = readSettings(), MODE = modeOf(S), BASE_PER_DAY = DEFAULTS.count;
-const HINT_SECS = S.secs, PER_DAY = S.count, BONUS_MAX = S.bonus?Math.round(S.points[0]/10):0;
+const Q=BANK.map((r,i)=>({i,ch:r[0],answer:r[1],alts:r[2]?r[2].split("|"):[],def:r[3],c1:r[4],c2:r[5],fact:r[6]}));
+const POOL=CASES.map(a=>Q.find(q=>q.answer===a)).filter(Boolean);
 
 /* ---------- helpers ---------- */
-function $(id){ return document.getElementById(id); }
-function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
-function fmt(n){ return Number(n||0).toLocaleString("en-US"); }
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 let toastT=null;
 function toast(m){ const t=$("toast"); t.textContent=m; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>{t.hidden=true;},2600); }
-function lsGet(k){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; } }
-function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
-
-/* ---------- today's seven (same for everyone) ---------- */
-function todayStr(){ return new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()); }
-function prettyDate(d){ const [y,m,dd]=d.split("-").map(Number); return new Date(Date.UTC(y,m-1,dd,12)).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric",timeZone:"UTC"}); }
-function dayNumber(d){ const [y,m,dd]=d.split("-").map(Number); return Math.floor(Date.UTC(y,m-1,dd)/86400000); }
+const todayStr=()=>new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const dayNo=d=>{ const [y,m,x]=d.split("-").map(Number); return Math.floor(Date.UTC(y,m-1,x)/864e5); };
+const dateOf=n=>new Date((dayNo(FIRST)+n-1)*864e5).toISOString().slice(0,10);
+const caseNo=d=>dayNo(d)-dayNo(FIRST)+1;
+const pretty=(d,o)=>new Date(dayNo(d)*864e5+432e5).toLocaleDateString("en-US",Object.assign({timeZone:"UTC",month:"long",day:"numeric"},o));
 function hashStr(s){ let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
 function rng(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
-function shuffle(a,r){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-const permCache={}, CYCLE_DAYS=Math.max(1,Math.floor(Q.length/BASE_PER_DAY)), CYCLE0=Math.floor(Date.UTC(2026,8,1)/86400000/CYCLE_DAYS);
-function perm(c){
-  if(permCache[c]) return permCache[c];
-  const r=rng(hashStr("capitol-clues-cycle-"+c)), a=Q.map((_,i)=>i);
-  for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
-  /* questions from the last 30 days of the previous cycle go to the back, so recent ones don't come right back */
-  if(c>CYCLE0){
-    const prev=perm(c-1), used=CYCLE_DAYS*BASE_PER_DAY, recent=new Set(prev.slice(Math.max(0,used-30*BASE_PER_DAY),used));
-    return (permCache[c]=a.filter(i=>!recent.has(i)).concat(a.filter(i=>recent.has(i))));
-  }
-  return (permCache[c]=a);
-}
-/* Walks through the whole bank in a shuffled order, 7 a day. Each cycle lasts floor(bank/7) days
-   (65 days with 458 questions) and nothing repeats inside a cycle; the next cycle reshuffles. */
-function dailyList(d){
-  const n=dayNumber(d);
-  const p=perm(Math.floor(n/CYCLE_DAYS)), start=(n%CYCLE_DAYS)*BASE_PER_DAY;
-  return p.slice(start,start+BASE_PER_DAY).map(i=>Q[i]);
-}
+function order(c){ const r=rng(hashStr("daily-docket-"+c)), a=POOL.map((_,i)=>i); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+const caseFor=n=>POOL[order(Math.floor((n-1)/POOL.length))[(n-1)%POOL.length]];
+
+/* ---------- saved progress: {caseNumber: {g:[term numbers, -1 for a skip], done, won, day:true if finished on its own day}} ---------- */
+const STORE="docket_v1";
+function load(){ try{ return JSON.parse(localStorage.getItem(STORE))||{}; }catch(e){ return {}; } }
+let DB=load();
+function save(){ try{ localStorage.setItem(STORE,JSON.stringify(DB)); }catch(e){} }
 
 /* ---------- answer matching ---------- */
-function norm(x){ return String(x).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/\b(the|a|an)\b/g,"").replace(/\bversus\b|\bvs\b/g,"v").replace(/\//g,"x").replace(/[^a-z0-9]/g,""); }
+function norm(x){ return String(x).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\b(the|a|an)\b/g,"").replace(/\bversus\b|\bvs\b/g,"v").replace(/\//g,"x").replace(/[^a-z0-9]/g,""); }
 function lev(a,b){ const m=a.length,n=b.length; if(Math.abs(m-n)>3) return 9; let p=Array(n+1).fill(0).map((_,j)=>j); for(let i=1;i<=m;i++){ const c=[i]; for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return p[n]; }
-function allow(len){ return len>=16?3:len>=10?2:len>=5?1:0; }
-const KEYS=[]; const EXACT={};
-Q.forEach(q=>{ [q.answer].concat(q.alts).forEach(s=>{ const k=norm(s); if(!k) return; KEYS.push({k,q}); if(!EXACT[k]) EXACT[k]=q; }); });
-function keysOf(q){ return [q.answer].concat(q.alts).map(norm).filter(Boolean); }
-function resolveGuess(g,cur){
-  const f=norm(g); if(!f) return {none:true};
-  if(EXACT[f]) return {q:EXACT[f]};
-  /* forgive small spelling mistakes on the right answer first */
-  if(keysOf(cur).some(k=>lev(f,k)<=allow(Math.max(f.length,k.length)))) return {q:cur};
+const allow=len=>len>=16?3:len>=10?2:len>=5?1:0;
+const KEYS=[], EXACT={};
+Q.forEach(q=>[q.answer].concat(q.alts).forEach(s=>{ const k=norm(s); if(k){ KEYS.push({k,q}); if(!EXACT[k]) EXACT[k]=q; } }));
+function resolve(g,cur){
+  const f=norm(g); if(!f) return null;
+  if([cur.answer].concat(cur.alts).some(s=>norm(s)===f)) return cur;
+  if(EXACT[f]) return EXACT[f];
   let best=null,bd=9,tie=false;
-  KEYS.forEach(x=>{ const d=lev(f,x.k); if(d<bd){bd=d;best=x.q;tie=false;} else if(d===bd && x.q!==best) tie=true; });
-  if(best && !tie && bd<=allow(f.length)) return {q:best};
-  return {none:true};
+  KEYS.forEach(x=>{ const d=lev(f,x.k); if(d<bd){bd=d;best=x.q;tie=false;} else if(d===bd&&x.q!==best) tie=true; });
+  return best&&!tie&&bd<=allow(f.length)?best:null;
 }
 
-
-/* today's questions for the chosen count: the standard daily set first, then extra picks
-   (same for everyone on the same day) when a teacher asks for more */
-function todaysList(d){
-  const base=dailyList(d);
-  if(PER_DAY<=base.length) return base.slice(0,PER_DAY);
-  const have=new Set(base.map(q=>q.i));
-  const extra=shuffle(Q.filter(q=>!have.has(q.i)),rng(hashStr("capitol-clues-extra-"+d)));
-  return base.concat(extra.slice(0,PER_DAY-base.length));
+/* ---------- clues, vague to obvious ---------- */
+/* Any word in a clue that would give the answer away is blacked out. */
+const PLAIN=new Set("states united court house party union article right rights first second third national american civil house great board north power canal court plan crisis public election office secretary general security world health organization department police president system power powers service amendment corps".split(" "));
+function redact(text,q){
+  const words=q.answer.toLowerCase().match(/[a-z]{5,}/g)||[];
+  const stems=[...new Set(words.filter(w=>!PLAIN.has(w)).map(w=>w.slice(0,Math.max(5,w.length-3))))];
+  let out=esc(text);
+  const whole=[q.answer].concat(q.alts.filter(a=>/\s/.test(a.trim())||a.length>5)).sort((a,b)=>b.length-a.length).map(a=>esc(a).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+  const re=new RegExp("\\b(?:"+whole.concat(stems.map(s=>s+"[a-z]*")).join("|")+")(?![a-z])","gi");
+  return out.replace(re,m=>'<span class="red" role="img" aria-label="blacked out">'+"x".repeat(Math.min(12,Math.max(5,m.length)))+'</span>');
 }
-
-/* ---------- leaderboard ---------- */
-let lastBoard=null;
-function renderBoard(el, data, meName){
-  if(!SCORES_URL){ el.innerHTML='<p class="note">The leaderboard isn\'t connected yet. Paste the Google Sheet web app address into SCORES_URL at the top of this file.</p>'; return; }
-  if(!data){ el.innerHTML='<p class="note">Loading scores…</p>'; return; }
-  if(data.error){ el.innerHTML='<p class="note">Couldn\'t load the leaderboard. Check your connection and press Refresh.</p>'; return; }
-  const rows=data.rows||[];
-  if(!rows.length){ el.innerHTML='<p class="note">No scores yet today. Be the first on the board.</p>'; return; }
-  const t=rows[0];
-  let h='<div class="top"><div class="big">'+fmt(t.score)+'</div><div><div class="eyebrow">Top score today</div><div style="font-weight:800">'+esc(t.name)+'</div>'+(t.group?'<div class="muted">'+esc(t.group)+'</div>':'')+'</div></div>';
-  h+='<div class="board-wrap"><table class="board"><thead><tr><th>#</th><th>Player</th><th style="text-align:right">Correct</th><th style="text-align:right">Score</th></tr></thead><tbody>';
-  let rank=0,prev=null;
-  rows.slice(0,25).forEach((r,i)=>{
-    if(r.score!==prev){ rank=i+1; prev=r.score; }
-    const me = meName && String(r.name).toLowerCase()===meName.toLowerCase();
-    h+='<tr'+(me?' class="me"':'')+'><td>'+rank+'</td><td>'+esc(r.name)+(r.group?' <span class="grp">· '+esc(r.group)+'</span>':'')+'</td><td class="n">'+esc(r.correct)+'/'+PER_DAY+'</td><td class="n">'+fmt(r.score)+'</td></tr>';
-  });
-  h+='</tbody></table></div>'+(rows.length>25?'<p class="note">Showing the top 25 of '+rows.length+' players.</p>':'');
-  el.innerHTML=h;
+function letters(q){
+  return '<span class="letters">'+esc(q.answer.split(" ").map(w=>w.replace(/[A-Za-z0-9]+/g,x=>x[0]+"_".repeat(x.length-1)).split("").join("\u200b")).join("\u00a0\u00a0 "))+'</span>';
 }
-function loadBoard(){
-  const me=(lsGet("cc_player")||{}).name||"";
-  ["board","board2"].forEach(id=>renderBoard($(id),null,me));
-  if(!SCORES_URL) return Promise.resolve();
-  return Promise.resolve().then(()=>fetch(SCORES_URL+"?date="+encodeURIComponent(TODAY)+"&mode="+encodeURIComponent(MODE)+"&t="+Date.now()))
-    .then(r=>r.json()).then(d=>{ lastBoard=d; })
-    .catch(()=>{ lastBoard={error:true}; })
-    .then(()=>{ ["board","board2"].forEach(id=>renderBoard($(id),lastBoard,me)); });
-}
-function submitScore(res){
-  if(!SCORES_URL){ $("submitMsg").textContent="Leaderboard not connected; score saved on this device."; return; }
-  $("submitMsg").textContent="Sending your score…";
-  const body=JSON.stringify({date:TODAY,mode:MODE,name:res.name,group:res.group,score:res.score,correct:res.correct,secs:res.secs});
-  Promise.resolve().then(()=>fetch(SCORES_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body}))
-    .then(()=>{ $("submitMsg").textContent="Score posted to today's leaderboard."; res.posted=true; lsSet("cc_day_"+TODAY+MODE,res); setTimeout(loadBoard,1500); })
-    .catch(()=>{ $("submitMsg").textContent="Couldn't reach the leaderboard. Your score is saved on this device."; });
-}
-
-/* ---------- multiple choice ---------- */
-/* answer style: the class link can set the starting style; the player's own choice is remembered */
-let MC = (function(){ const v=lsGet("cc_style"); return v==null?S.mc:!!v.mc; })();
-function setMC(on,save){
-  MC=!!on; if(save) lsSet("cc_style",{mc:MC});
-  document.querySelectorAll(".seg [data-mc]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.mc==="1")===MC)));
-  renderRules();
-}
-/* four choices, same order for everyone on the same day; one wrong choice is crossed out with clue 2 */
-function optionsFor(q,d){
-  const r=rng(hashStr("daily-pick-"+d+"-"+q.answer));
-  let wrong=q.wrong.slice(0,3);
-  if(wrong.length<3){ const pool=shuffle(Q.filter(x=>x.ch===q.ch&&x.answer!==q.answer).map(x=>x.answer),r); wrong=wrong.concat(pool).slice(0,3); }
-  const opts=shuffle([q.answer].concat(wrong),r);
-  return {opts,cut:opts.indexOf(wrong[Math.floor(r()*wrong.length)])};
-}
-function renderChoices(){
-  const c=G.cur, keys=["1","2","3","4"];
-  $("choices").innerHTML=c.opts.map((t,k)=>{
-    let cls="choice", mark="";
-    const isRight=t===c.q.answer;
-    if(c.done){
-      if(isRight){ cls+=" right"; mark=c.correct?"Correct":"Answer"; }
-      else if(k===c.picked){ cls+=" wrong"; mark="Your pick"; }
-      else if(c.stage>=2 && k===c.cut) cls+=" out";
-    } else if(c.stage>=2 && k===c.cut){ cls+=" out"; }
-    const dis=c.done||G.paused||(c.stage>=2&&k===c.cut);
-    return '<button type="button" class="'+cls+'" data-k="'+k+'"'+(dis?" disabled":"")+' aria-label="Choice '+keys[k]+': '+esc(t)+'"><span class="key">'+keys[k]+'</span><span>'+esc(t)+'</span><span class="mark">'+mark+'</span></button>';
-  }).join("");
-}
-function pick(k){
-  const c=G&&G.cur; if(!c||c.done||G.paused||!G.mc) return;
-  if(c.stage>=2 && k===c.cut) return;
-  c.picked=k;
-  endQuestion(c.opts[k]===c.q.answer, "Not quite.");
+function cluesFor(q){
+  return [redact(q.fact,q),redact(q.c1,q),redact(q.c2,q),redact(q.def,q),"The first letter of each word: "+letters(q)];
 }
 
 /* ---------- game ---------- */
-const TODAY=todayStr();
-const LIST=todaysList(TODAY);
-const C=2*Math.PI*38;
-let G=null, tick=null;
-
-function showScreen(id){ ["home","play","results"].forEach(s=>{ $(s).hidden=(s!==id); }); window.scrollTo(0,0); }
-
-function start(){
-  const name=$("pName").value.trim(), group=$("pGroup").value.trim();
-  if(!name){ $("startMsg").textContent="Enter your name first."; $("pName").focus(); return; }
-  lsSet("cc_player",{name,group});
-  G={name,group,mc:MC,i:-1,score:0,results:[],t0:performance.now(),pausedMs:0};
-  showScreen("play"); nextQuestion();
+const TODAY=todayStr(), NOW=caseNo(TODAY);
+let n=NOW, cur, rec;
+function open(num){
+  n=num; cur=caseFor(n); rec=DB[n]||{g:[],done:false,won:false};
+  $("guess").value=""; hideSugs(); say(""); draw(false); window.scrollTo(0,0);
 }
-
-/* pause: freezes the clock and locks answering; the question and clues stay on screen */
-function pause(){
-  if(!G||!G.cur||G.cur.done||G.paused||$("play").hidden) return;
-  G.paused=true; G.pauseT0=performance.now();
-  const s=Math.ceil(G.cur.left/1000);
-  $("pauseInfo").textContent="Clock stopped at "+s+" second"+(s===1?"":"s")+" · answering is locked until you resume";
-  $("pauseCard").hidden=false; $("pauseBtn").textContent="Resume"; $("clockBox").classList.add("paused");
-  $("guessIn").disabled=true; $("skipBtn").disabled=true; $("skipMC").disabled=true;
-  if(G.mc) renderChoices();
-  renderWorth();
-  $("resumeBtn").focus();
+const isWin=id=>id===cur.i;
+function draw(fresh){
+  const shown=rec.done?TRIES:rec.g.length+1, d=dateOf(n), C=cluesFor(cur);
+  $("tabNo").textContent="Case No. "+n;
+  $("sub").textContent=n===NOW?pretty(d,{weekday:"long",year:"numeric"}):"From "+pretty(d,{year:"numeric"});
+  $("stamp").textContent=rec.done?(rec.won?"Solved":"Unsolved"):"Open";
+  $("stamp").className="stamp"+(rec.won?" ok":"");
+  $("intro").hidden=rec.done;
+  $("clues").innerHTML=C.map((c,k)=>k<shown?'<li'+(fresh&&k===shown-1&&!rec.done?' class="new"':'')+'><span class="n">Clue '+(k+1)+'</span><span>'+c+'</span></li>'
+    :'<li class="sealed"><span class="n">Clue '+(k+1)+'</span><span>Sealed</span></li>').join("");
+  $("log").innerHTML=rec.g.map(id=>'<li><span aria-hidden="true">'+mark(id)+'</span>'+(id<0?'<span class="muted">Skipped</span>':isWin(id)?'<b>'+esc(Q[id].answer)+'</b>':'<span><s>'+esc(Q[id].answer)+'</s>'+(Q[id].ch===cur.ch?' (right topic)':'')+'</span>')+'</li>').join("");
+  $("ask").hidden=rec.done; $("end").hidden=!rec.done;
+  const left=TRIES-rec.g.length;
+  $("passBtn").textContent=left>1?"Skip a guess for a clue":"Give up and see the answer";
+  if(rec.done) drawEnd();
+  drawPast();
 }
-function resume(){
-  if(!G||!G.paused) return;
-  G.paused=false; G.pausedMs+=performance.now()-G.pauseT0;
-  $("pauseCard").hidden=true; $("pauseBtn").textContent="Pause"; $("clockBox").classList.remove("paused");
-  $("guessIn").disabled=false; $("skipBtn").disabled=false; $("skipMC").disabled=false;
-  renderWorth();
-  if(G.mc){ renderChoices(); const b=document.querySelector(".choice:not(:disabled)"); if(b) b.focus(); } else $("guessIn").focus();
-}
-function nextQuestion(){
-  stop();
-  G.i++;
-  if(G.i>=LIST.length){ finish(); return; }
-  const q=LIST[G.i];
-  G.cur={q,stage:0,left:HINT_SECS*1000,wrong:0,done:false,correct:false,picked:-1};
-  if(G.mc){ const o=optionsFor(q,TODAY); G.cur.opts=o.opts; G.cur.cut=o.cut; }
-  G.paused=false; $("pauseBtn").hidden=false; $("pauseBtn").textContent="Pause"; $("pauseCard").hidden=true; $("clockBox").classList.remove("paused"); $("skipBtn").disabled=false; $("guessIn").disabled=false;
-  $("progLabel").textContent="Question "+(G.i+1)+" of "+LIST.length;
-  $("chapNum").textContent="Chapter "+q.ch+" · "+(CHAPTERS[q.ch]||"");
-  $("qText").textContent=q.prompt;
-  $("reveal").hidden=true; $("nextBtn").hidden=true;
-  $("guessForm").hidden=G.mc; $("choices").hidden=!G.mc; $("skipMC").hidden=!G.mc; $("skipMC").disabled=false; $("guessIn").value=""; $("feedback").textContent=""; $("feedback").className="feedback";
-  renderDots(); renderHints(); renderWorth(); renderStrikes(); renderTiles();
-  if(G.mc){ renderChoices(); const b=document.querySelector(".choice"); if(b) b.focus(); } else $("guessIn").focus();
-  run();
-}
-
-/* letter boxes: one per letter or digit, punctuation shown as-is, first letters revealed at clue 3 */
-function renderTiles(){
-  const c=G.cur, ans=c.q.answer, words=ans.split(/\s+/);
-  $("tiles").hidden=$("shapeLabel").hidden=!!G.mc;
-  const letters=ans.replace(/[^A-Za-z0-9]/g,"").length;
-  $("shapeLabel").textContent = words.length+(words.length===1?" word":" words")+" · "+letters+(letters===1?" letter":" letters")+(c.stage>=2&&!c.done?" · first letters shown":"");
-  $("tiles").innerHTML=words.map(w=>{
-    let first=true;
-    return '<div class="word">'+w.split("").map(ch=>{
-      const isL=/[A-Za-z0-9]/.test(ch);
-      if(!isL) return '<span class="tile p">'+esc(ch)+'</span>';
-      let show="", cls="tile";
-      if(c.done){ show=ch; cls+=c.correct?" win":" miss"; }
-      else if(c.stage>=2 && first){ show=ch; cls+=" lead"; }
-      first=false;
-      return '<span class="'+cls+'">'+esc(show)+'</span>';
-    }).join("")+'</div>';
-  }).join("");
-}
-
-function basePts(){ return S.points[G.cur.stage]; }
-function bonus(){ return BONUS_MAX?Math.ceil(BONUS_MAX*Math.max(0,G.cur.left)/(HINT_SECS*1000)):0; }
-
-function renderDots(){
-  $("dots").innerHTML=LIST.map((_,k)=>{ const r=G.results[k]; const cls = r ? (r.correct?"d"+r.stage:"dx") : (k===G.i?"cur":""); return '<i class="'+cls+'"></i>'; }).join("");
-  $("scoreLabel").textContent=fmt(G.score)+" pts";
-}
-function renderHints(){
-  const c=G.cur;
-  $("hints").innerHTML=[1,2].map(k=>{
-    const open=k<=c.stage||c.done;
-    return '<div class="hint '+(open?"open":"locked")+'"><div class="num">'+k+'</div><div class="txt">'+(open?esc(c.q.clues[k]):(k===c.stage+1?"Unlocks when the timer runs out":"Locked"))+'</div></div>';
-  }).join("");
-}
-function renderStrikes(){ if(G.mc){ $("strikes").textContent=G.cur.done?"":"One pick for this question"; return; } const w=G.cur.wrong; $("strikes").textContent = G.cur.done ? "" : (w ? (MAX_WRONG-w)+" guess"+(MAX_WRONG-w===1?"":"es")+" left for this question" : MAX_WRONG+" guesses per question"); }
-function renderWorth(){
-  const c=G.cur, s=Math.ceil(c.left/1000);
-  $("secs").textContent=c.done?"0":s;
-  $("pts").textContent=c.done?"—":fmt(basePts()+bonus());
-  $("worthSub").textContent=c.done?"":G.paused?"Paused":(c.stage<2?"Clue "+(c.stage+1)+" in "+s+" second"+(s===1?"":"s"):"Last chance: "+s+"s");
-  $("ringBar").setAttribute("stroke-dashoffset",String(C*(1-(c.done?0:Math.max(0,c.left/(HINT_SECS*1000))))));
-  $("ring").classList.toggle("low",!c.done&&s<=5);
-}
-function run(){
-  stop(); let last=performance.now();
-  tick=setInterval(()=>{
-    const now=performance.now(), dt=now-last; last=now;
-    const c=G&&G.cur; if(!c||c.done||G.paused) return;
-    c.left-=dt;
-    if(c.left<=0){
-      if(c.stage<2){ c.stage++; c.left=HINT_SECS*1000; renderHints(); renderTiles(); if(G.mc) renderChoices(); }
-      else { c.left=0; endQuestion(false,"Time's up."); return; }
-    }
-    renderWorth();
-  },100);
-}
-function stop(){ if(tick){ clearInterval(tick); tick=null; } }
-
-function guess(e){
-  e.preventDefault();
-  const c=G.cur; if(!c||c.done||G.paused) return;
-  const raw=$("guessIn").value.trim(); if(!raw) return;
-  const r=resolveGuess(raw,c.q), fb=$("feedback");
-  if(r.q && r.q===c.q){ endQuestion(true); return; }
-  const inp=$("guessIn"); inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake");
-  if(!r.q){ fb.className="feedback"; fb.textContent="\""+raw+"\" isn't one of the game's answers. Check the spelling (this doesn't count as a guess)."; return; }
-  c.wrong++; inp.value="";
-  if(c.wrong>=MAX_WRONG){ endQuestion(false,"Out of guesses."); return; }
-  fb.className="feedback bad"; fb.textContent="Not "+r.q.answer+".";
-  renderStrikes();
-}
-
-function endQuestion(correct,why){
-  const c=G.cur; if(c.done) return;
-  const pts=correct?basePts()+bonus():0;
-  c.done=true; c.correct=correct; stop(); $("pauseBtn").hidden=true;
-  G.score+=pts;
-  G.results[G.i]={answer:c.q.answer,correct,stage:c.stage,pts};
-  $("reveal").hidden=false; $("revealWho").textContent=c.q.answer;
-  $("revealFact").textContent="Why it matters: "+c.q.fact;
-  const fb=$("feedback");
-  fb.className="feedback "+(correct?"good":"bad");
-  fb.textContent=correct?("Correct! +"+fmt(pts)+" points"):((why||"")+" The answer was "+c.q.answer+".");
-  $("guessForm").hidden=true; $("skipMC").hidden=true; $("strikes").textContent="";
-  if(G.mc) renderChoices();
-  $("nextBtn").textContent = G.i+1<LIST.length ? "Next question" : "See my result";
-  $("nextBtn").hidden=false; $("nextBtn").focus();
-  renderHints(); renderWorth(); renderDots(); renderTiles();
-}
-
-function shareLines(res){
-  const sq={0:"🟩",1:"🟨",2:"🟧"};
-  return "Capitol Clues Daily"+(MODE?" (class game)":"")+(res.mc?" (multiple choice)":"")+" · "+prettyDate(TODAY).replace(/^\w+, /,"")+"\n"+fmt(res.score)+" pts · "+res.correct+"/"+PER_DAY+"\n"+res.marks.map(m=>m<0?"⬛":sq[m]).join("");
-}
-function finish(){
-  stop();
-  const correct=G.results.filter(r=>r.correct).length;
-  const res={date:TODAY,name:G.name,group:G.group,mc:G.mc,score:G.score,correct,secs:Math.round((performance.now()-G.t0-G.pausedMs)/1000),
-    marks:G.results.map(r=>r.correct?r.stage:-1),list:G.results.map(r=>({answer:r.answer,pts:r.pts,correct:r.correct,stage:r.stage}))};
-  lsSet("cc_day_"+TODAY+MODE,res);
-  showResults(res);
-  submitScore(res);
-}
-function showResults(res){
-  showScreen("results");
-  $("dateLabel2").textContent=prettyDate(TODAY);
-  $("finalScore").textContent=fmt(res.score);
-  $("finalCorrect").textContent=res.correct+" of "+PER_DAY+" correct";
-  const col={0:"var(--good)",1:"var(--brass)",2:"#e08a4f"};
-  $("recap").innerHTML=(res.list||[]).map(r=>'<li><i style="background:'+(r.correct?col[r.stage]:"#7a8599")+'"></i><span>'+esc(r.answer)+'</span><b>'+(r.correct?"+"+fmt(r.pts):"—")+'</b></li>').join("");
-  $("shareText").textContent=shareLines(res);
-  if(res.posted) $("submitMsg").textContent="Score posted to today's leaderboard.";
-  loadBoard();
-}
-
-
-/* ---------- rules text and teacher panel ---------- */
-function renderRules(){
-  const p=S.points, n=PER_DAY;
-  $("startTitle").textContent="Today's "+n+" questions";
-  $("startSub").textContent="Everyone "+(MODE?"using this link ":"")+"gets the same "+n+" today. New questions at midnight Eastern.";
-  $("customTag").hidden=!MODE;
-  $("rules").innerHTML=(MC?
-    '<li>Read the question and pick the right answer from four choices. You get one pick per question.</li>'+
-    '<li>Stuck? Every '+S.secs+' seconds a clue unlocks to help you. With clue 2, one wrong answer is crossed out.</li>'+
-    '<li>Answer from the question alone for '+fmt(p[0])+' pts, after clue 1 for '+fmt(p[1])+', or after clue 2 for '+fmt(p[2])+'.'+(BONUS_MAX?' Answer fast for up to '+BONUS_MAX+' bonus points.':'')+'</li>'+
-    '<li>Tip: press 1, 2, 3, or 4 on the keyboard to pick an answer.</li>'
-    :
-    '<li>Read the question and type the answer. The boxes show how many letters it has.</li>'+
-    '<li>Stuck? Every '+S.secs+' seconds a clue unlocks to help you, up to two clues.</li>'+
-    '<li>Answer from the question alone for '+fmt(p[0])+' pts, after clue 1 for '+fmt(p[1])+', or after clue 2 for '+fmt(p[2])+' (and you see the first letters).'+(BONUS_MAX?' Answer fast for up to '+BONUS_MAX+' bonus points.':'')+'</li>'+
-    '<li>Three wrong guesses or running out of time ends that question.</li>');
-  $("ladder").innerHTML=p.map((v,k)=>'<span'+(k===0?' class="on"':'')+'>'+fmt(v)+'</span>').join("");
-  $("playBtn").textContent="Play today's "+n;
-  $("playedNote").textContent="Come back after midnight Eastern for "+n+" new questions.";
-}
-function panelSettings(){
-  return {count:clampInt($("setCount").value,3,20,S.count),
-    points:[clampInt($("setP0").value,1,1000,S.points[0]),clampInt($("setP1").value,0,1000,S.points[1]),clampInt($("setP2").value,0,1000,S.points[2])],
-    secs:clampInt($("setSecs").value,5,60,S.secs), bonus:$("setBonus").checked, mc:$("setMC").checked};
-}
-function fillPanel(s){
-  $("setCount").value=s.count; $("setP0").value=s.points[0]; $("setP1").value=s.points[1]; $("setP2").value=s.points[2];
-  $("setSecs").value=s.secs; $("setBonus").checked=s.bonus; $("setMC").checked=!!s.mc;
-  $("setLink").textContent=linkFor(s);
-}
-function initPanel(){
-  fillPanel(S);
-  if(MODE) $("teacherPanel").open=true;
-  ["setCount","setP0","setP1","setP2","setSecs","setBonus","setMC"].forEach(id=>$(id).addEventListener("input",()=>{ $("setLink").textContent=linkFor(panelSettings()); $("setMsg").textContent=""; }));
-  $("setApply").addEventListener("click",()=>{ location.href=linkFor(panelSettings()); });
-  $("setReset").addEventListener("click",()=>{ location.href=linkFor(DEFAULTS); });
-  $("setCopy").addEventListener("click",()=>{
-    const s=panelSettings(), url=linkFor(s); fillPanel(s);
-    const done=()=>{ $("setMsg").textContent="Link copied. Share it with your class."; };
-    const fallback=()=>{ const r=document.createRange(); r.selectNodeContents($("setLink")); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); $("setMsg").textContent="Link selected. Press Ctrl+C to copy."; };
-    try{ navigator.clipboard.writeText(url).then(done,fallback); }catch(e){ fallback(); }
-  });
-}
-
-/* ---------- home ---------- */
-function home(){
-  $("dateLabel").textContent=prettyDate(TODAY);
-  initPanel(); setMC(MC);
-  const p=lsGet("cc_player"); if(p){ $("pName").value=p.name||""; $("pGroup").value=p.group||""; }
-  const done=lsGet("cc_day_"+TODAY+MODE);
-  if(done){
-    $("startCard").hidden=true; $("playedCard").hidden=false;
-    $("playedSummary").innerHTML='<p style="font-size:1.2rem;margin:.2rem 0"><b>'+fmt(done.score)+' pts</b> · '+done.correct+'/'+PER_DAY+' correct</p><button class="btn" id="viewRes">See my result</button>';
-    $("viewRes").addEventListener("click",()=>showResults(done));
+const mark=id=>id<0?"⬜":isWin(id)?"🟩":Q[id].ch===cur.ch?"🟨":"⬛";
+function say(t,c){ $("msg").textContent=t; $("msg").className="msg "+(c||""); }
+function play(id){
+  rec.g.push(id); rec.won=id>=0&&isWin(id); rec.done=rec.won||rec.g.length>=TRIES;
+  if(rec.done){
+    rec.day=n===NOW;
+    /* the homepage reads this to show "Done today" and the streak */
+    if(n===NOW){ try{ localStorage.setItem("cc_day_"+TODAY,JSON.stringify({v:2,won:rec.won,clues:rec.g.length})); }catch(e){} }
   }
-  const names=Array.from(new Set(Q.map(q=>q.answer))).sort((a,b)=>a.localeCompare(b));
-  $("names").innerHTML=names.map(n=>'<option value="'+esc(n)+'"></option>').join("");
-  loadBoard();
+  DB[n]=rec; save(); $("guess").value=""; hideSugs();
+  const left=TRIES-rec.g.length, tail=" "+left+(left===1?" guess":" guesses")+" left.";
+  if(!rec.done){
+    if(id<0) say("Here's another clue."+tail);
+    else if(Q[id].ch===cur.ch) say("Not "+Q[id].answer+", but that's the right topic."+tail,"near");
+    else say("Not "+Q[id].answer+"."+tail,"far");
+  }
+  draw(true);
+  if(rec.done) $("end").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}); else $("guess").focus({preventScroll:true});
+}
+function submit(){
+  const v=$("guess").value.trim(); if(!v){ say("Type a guess first."); return; }
+  const q=resolve(v,cur);
+  if(!q){ say("“"+v+"” isn't on the answer list, so it didn't count. Try picking from the list as you type."); return; }
+  if(rec.g.includes(q.i)){ say("You already tried "+q.answer+". It didn't count twice."); $("guess").value=""; return; }
+  play(q.i);
+}
+function shareText(){ return "The Daily Docket · Case No. "+n+"\n"+(rec.won?"Solved with "+rec.g.length+(rec.g.length===1?" clue":" clues"):"Unsolved")+"\n"+rec.g.map(mark).join(""); }
+function drawEnd(){
+  const k=rec.g.length;
+  $("verdict").textContent=rec.won?["Case closed on the first clue. Brilliant!","Case closed with two clues. Sharp work!","Case closed with three clues. Nicely done!","Case closed with four clues.","Case closed on the very last clue!"][k-1]:"This one got away. The answer was:";
+  $("answer").textContent=cur.answer;
+  $("about").textContent=cur.def+" "+cur.fact;
+  $("topic").textContent="Topic: "+CHAPTERS[cur.ch];
+  $("share").textContent=shareText(); $("todayBtn").hidden=n===NOW;
+  const own=Object.keys(DB).map(Number).filter(x=>DB[x].done&&DB[x].day), won=own.filter(x=>DB[x].won);
+  let s=0, t=own.includes(NOW)?NOW:NOW-1; while(own.includes(t)){ s++; t--; }
+  const avg=won.length?(won.reduce((a,x)=>a+DB[x].g.length,0)/won.length).toFixed(1):"–";
+  $("stats").innerHTML=[[own.length,"Daily cases"],[won.length,"Solved"],[avg,"Average clues"],[s,"Day streak"]].map(x=>"<div><b>"+x[0]+"</b><span>"+x[1]+"</span></div>").join("");
+}
+function drawPast(){
+  let h=""; for(let k=NOW-1;k>=Math.max(1,NOW-30);k--){ const r=DB[k];
+    h+='<button type="button" data-n="'+k+'"'+(k===n?' aria-current="true"':'')+'><b>No. '+k+'</b><span class="dt">'+pretty(dateOf(k),{month:"short"})+'</span> <span'+(r&&r.done?r.won?' class="y">Solved, '+r.g.length+(r.g.length===1?' clue':' clues'):' class="x">Unsolved':r&&r.g.length?'>In progress':'>Not played')+'</span></button>'; }
+  $("old").innerHTML=h; $("past").hidden=!h; $("toPast").hidden=!h;
 }
 
-$("playBtn").addEventListener("click",start);
-$("pName").addEventListener("keydown",e=>{ if(e.key==="Enter") start(); });
-$("guessForm").addEventListener("submit",guess);
-document.querySelectorAll(".seg [data-mc]").forEach(b=>b.addEventListener("click",()=>setMC(b.dataset.mc==="1",true)));
-$("choices").addEventListener("click",e=>{ const b=e.target.closest(".choice"); if(b && !b.disabled) pick(Number(b.dataset.k)); });
-$("skipMC").addEventListener("click",()=>endQuestion(false,"Skipped."));
-document.addEventListener("keydown",e=>{
-  if($("play").hidden||!G||!G.mc||G.paused||!G.cur||G.cur.done) return;
-  const k={"1":0,"2":1,"3":2,"4":3}[e.key];
-  if(k!==undefined){ e.preventDefault(); pick(k); }
+/* ---------- suggestions while typing ---------- */
+let sel=-1, sugs=[];
+function hideSugs(){ $("sugs").hidden=true; $("guess").setAttribute("aria-expanded","false"); $("guess").removeAttribute("aria-activedescendant"); sel=-1; sugs=[]; }
+function suggest(){
+  const v=$("guess").value.trim().toLowerCase(), f=norm(v); if(f.length<2){ hideSugs(); return; }
+  const score=q=>{ let b=9; [q.answer].concat(q.alts).forEach(s=>{ const l=s.toLowerCase(); if(l.startsWith(v)||norm(s).startsWith(f)) b=Math.min(b,0); else if(l.split(/[\s-]+/).some(w=>w.startsWith(v))) b=Math.min(b,1); else if(norm(s).includes(f)&&f.length>3) b=Math.min(b,2); }); return b; };
+  sugs=Q.filter(q=>!rec.g.includes(q.i)).map(q=>({q,s:score(q)})).filter(x=>x.s<9).sort((a,b)=>a.s-b.s||a.q.answer.localeCompare(b.q.answer)).slice(0,6).map(x=>x.q);
+  sel=-1; if(!sugs.length){ hideSugs(); return; } drawSugs();
+}
+function drawSugs(){
+  $("sugs").innerHTML=sugs.map((q,k)=>'<li role="option" id="s'+k+'" data-k="'+k+'" aria-selected="'+(k===sel)+'">'+esc(q.answer)+'</li>').join("");
+  $("sugs").hidden=false; $("guess").setAttribute("aria-expanded","true");
+  if(sel>=0) $("guess").setAttribute("aria-activedescendant","s"+sel); else $("guess").removeAttribute("aria-activedescendant");
+}
+function choose(k){ $("guess").value=sugs[k].answer; hideSugs(); $("guess").focus(); }
+$("guess").addEventListener("input",()=>{ say(""); suggest(); });
+$("guess").addEventListener("keydown",e=>{
+  if($("sugs").hidden) return;
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); sel=(sel+(e.key==="ArrowDown"?1:-1)+sugs.length+(sel<0&&e.key==="ArrowUp"?1:0))%sugs.length; drawSugs(); }
+  else if(e.key==="Enter"&&sel>=0){ e.preventDefault(); choose(sel); }
+  else if(e.key==="Escape") hideSugs();
 });
-$("skipBtn").addEventListener("click",()=>endQuestion(false,"Skipped."));
-$("pauseBtn").addEventListener("click",()=>{ if(G&&G.paused) resume(); else pause(); });
-$("resumeBtn").addEventListener("click",resume);
-document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !$("play").hidden){ if(G&&G.paused) resume(); else pause(); } });
-/* switching tabs or minimizing pauses automatically */
-document.addEventListener("visibilitychange",()=>{ if(document.hidden) pause(); });
-$("nextBtn").addEventListener("click",nextQuestion);
-$("refreshBtn").addEventListener("click",loadBoard);
-$("refreshBtn2").addEventListener("click",loadBoard);
-$("copyBtn").addEventListener("click",()=>{
-  const txt=$("shareText").textContent;
-  const fallback=()=>{ const r=document.createRange(); r.selectNodeContents($("shareText")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast("Selected. Press Ctrl+C to copy."); };
-  try{ navigator.clipboard.writeText(txt).then(()=>toast("Copied. Paste it in your group chat."),fallback); }catch(e){ fallback(); }
-});
-document.addEventListener("keydown",e=>{ if(e.key==="Enter" && !$("nextBtn").hidden && !$("play").hidden && document.activeElement!==$("nextBtn")){ e.preventDefault(); nextQuestion(); } });
+$("guess").addEventListener("blur",()=>setTimeout(hideSugs,150));
+$("sugs").addEventListener("mousedown",e=>{ const l=e.target.closest("li"); if(l){ e.preventDefault(); choose(+l.dataset.k); } });
 
-/* test hook for the answer checker (no effect on play) */
-window.__cc={Q,resolveGuess,dailyList,norm,optionsFor};
-
-home();
+$("form").addEventListener("submit",e=>{ e.preventDefault(); submit(); });
+$("passBtn").onclick=()=>play(-1);
+$("todayBtn").onclick=()=>open(NOW);
+$("toPast").onclick=()=>$("past").scrollIntoView({block:"start"});
+$("old").onclick=e=>{ const b=e.target.closest("button"); if(b) open(+b.dataset.n); };
+$("copyBtn").onclick=()=>{
+  const t=$("share").textContent, fb=()=>{ const r=document.createRange(); r.selectNodeContents($("share")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast("Selected. Press Ctrl+C to copy."); };
+  try{ navigator.clipboard.writeText(t).then(()=>toast("Copied. Paste it anywhere."),fb); }catch(e){ fb(); }
+};
+/* test hook (no effect on play) */
+window.__docket={POOL,CASES,caseFor,cluesFor,resolve,Q};
+open(NOW);
 })();
 </script>
 </body>

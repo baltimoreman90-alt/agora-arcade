@@ -603,8 +603,35 @@ const rng = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed
 const shuffle = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const DECK = [1,2,3].map(l => shuffle(Q.filter(q => q.level === l), rng(1776 + l * 97)));
 const mod = (a, n) => ((a % n) + n) % n;
-/* each full pass through a deck shifts the medium and hard decks, so the same trio doesn't come back */
-const dailySet = d => { const n = dayNo(d); return DECK.map((k, i) => k[mod(n + Math.floor(n / k.length) * i * 7, k.length)].id); };
+/* Builds the daily schedule one day at a time, the same way on every device. Each day's three are picked to be far
+   apart on the globe, from different eras, and not near anything from the last 10 days. An event waits at least
+   MIN_GAP days before it can come back. Days before LOCKED keep the questions they were first published with. */
+const LOCKED = 7, MIN_GAP = 110;
+const eraOf = y => y < 500 ? 0 : y < 1750 ? 1 : y < 1914 ? 2 : 3;
+for (const q of Q) { const p = q.pts[q.pts.length >> 1], a = p[0] * Math.PI / 180, b = p[1] * Math.PI / 180; q.v = [Math.cos(b) * Math.cos(a), Math.cos(b) * Math.sin(a), Math.sin(b)]; q.era = eraOf(q.year); }
+const apart = (a, b) => Math.acos(Math.max(-1, Math.min(1, a.v[0]*b.v[0] + a.v[1]*b.v[1] + a.v[2]*b.v[2]))) * 6371;
+const PLAN = [], lastDay = {}, planRng = rng(1492);
+const nextDay = () => {
+  const n = PLAN.length; let trio = [];
+  if (n < LOCKED) trio = DECK.map(k => k[n % k.length]);
+  else {
+    const near = PLAN.slice(-10).flat();
+    for (const i of [n % 3, (n + 1) % 3, (n + 2) % 3]) {
+      const deck = DECK[i], ok = deck.filter(q => lastDay[q.id] === undefined || n - lastDay[q.id] >= Math.min(MIN_GAP, deck.length - 15));
+      let best = null, low = 1e9;
+      for (const q of ok) {
+        let c = planRng() + (lastDay[q.id] === undefined ? 0 : 2.5);
+        for (const t of trio.filter(Boolean)) { const d = apart(q, t); if (d < 4000) c += 1 + (4000 - d) / 800; if (q.era === t.era) c += 1.5; }
+        for (const t of near) { const d = apart(q, t); if (d < 1000) c += 1 + (1000 - d) / 700; }
+        if (c < low) { low = c; best = q; }
+      }
+      trio[i] = best;
+    }
+  }
+  trio.forEach(q => lastDay[q.id] = n); PLAN.push(trio);
+};
+const trioFor = n => { n = Math.max(0, n); while (PLAN.length <= n) nextDay(); return PLAN[n]; };
+const dailySet = d => trioFor(dayNo(d)).map(q => q.id);
 
 /* ---------- globe ---------- */
 let mode = "home";
@@ -802,23 +829,52 @@ function home() {
   const day = todayStr(), rec = loadDays()[day], going = rec && rec.answers.length && !finished(rec);
   $("today").textContent = pretty(day);
   view.innerHTML = `<h1>Where on Earth did it happen?</h1>
-    <p>Three moments from history every day. Find each one on the globe. The closer you get, the more you score.</p>
+    <p>Three moments from history every day, the same three on every computer until midnight Eastern. Find each one on the globe. The closer you get, the more you score.</p>
     <ol class="how"><li>Drag the globe to spin it. Pinch or scroll to zoom.</li><li>Tap the spot where you think it happened.</li><li>Lock in your pin for 0 to ${MAX_PTS} points.</li></ol><p class="legend">Colors show elevation: green is low land, tan and brown are higher, and gray is the highest.</p>`;
   act.innerHTML = "";
   btn("play", finished(rec) ? "See today's score" : going ? "Keep playing today's three" : "Play today's three", () => {
     const d = todayStr(), r = loadDays()[d]; R = { daily:true, day:d, ids:r ? r.ids.filter(i => BY[i]) : dailySet(d), answers:r ? r.answers : [] };
     if (R.ids.length !== 3) { R.ids = dailySet(d); R.answers = []; }
     finished(R) ? results() : ask(); });
-  act.insertAdjacentHTML("beforeend", `<div class="practice"><label for="era">Practice with other questions</label><div class="row"><select id="era">${ERAS.map(e => `<option value="${e[0]}">${e[1]}</option>`).join("")}</select><button type="button" class="btn alt" id="prac">Practice</button></div></div>`);
+  act.insertAdjacentHTML("beforeend", `<div class="practice"><label for="era">Practice with different questions</label><div class="row"><select id="era">${ERAS.map(e => `<option value="${e[0]}">${e[1]}</option>`).join("")}</select><button type="button" class="btn alt" id="prac">Practice</button></div></div>`);
   $("era").value = get("era", "all"); if (!$("era").value) $("era").value = "all";
   $("prac").onclick = () => practice($("era").value);
 }
-let recent = [];
+/* Practice has to feel fresh on every computer, and one computer can't see what was played on another. So the date and
+   time do the mixing: each day opens a different part of the question list, and the time of day sets where in it a
+   round starts. This device also remembers its last 200 practice events. Events from the daily three, two weeks either
+   way, are left out. */
+const SEEN_MAX = 200;
 function practice(era) {
-  set("era", era); const e = ERAS.find(x => x[0] === era) || ERAS[0], no = dailySet(todayStr());
-  let pool = Q.filter(q => e[2](q.year) && !no.includes(q.id)), fresh = pool.filter(q => !recent.includes(q.id));
-  if (fresh.length < 3) { recent = []; fresh = pool; }
-  const ids = shuffle(fresh, Math.random).slice(0, 3).sort((a, b) => a.level - b.level).map(q => q.id); recent.push(...ids);
+  set("era", era); const e = ERAS.find(x => x[0] === era) || ERAS[0], n = dayNo(todayStr()), daily = new Set();
+  for (let k = Math.max(0, n - 14); k <= n + 14; k++) trioFor(k).forEach(q => daily.add(q.id));
+  let seen = get("seen", []); if (!Array.isArray(seen)) seen = [];
+  const era0 = ERAS.indexOf(e), all = Q.filter(q => e[2](q.year)), parts = Math.max(2, Math.min(6, Math.floor(all.length / 15)));
+  const part = shuffle(all, rng(3000 + era0)).filter((q, i) => i % parts === mod(n, parts));
+  const list = shuffle(part, rng(5000 + era0 * 100 + Math.floor(n / parts) * 7919)).filter(q => !daily.has(q.id));
+  /* group today's part into rounds of three, choosing places and eras that differ */
+  const group = line => {
+    line = line.slice(); const out = [];
+    while (line.length >= 3) {
+      const pick = [line.shift()];
+      while (pick.length < 3) {
+        const cost = q => pick.reduce((c, t) => { const d = apart(q, t); return c + (d < 4000 ? 1 + (4000 - d) / 800 : 0) + (q.era === t.era ? 1 : 0) + (q.level === t.level ? .7 : 0); }, 0);
+        const near = line.slice(0, 14), b = near.reduce((x, q) => cost(q) < cost(x) ? q : x, near[0]);
+        line.splice(line.indexOf(b), 1); pick.push(b);
+      }
+      out.push(pick);
+    }
+    return out;
+  };
+  /* the clock, from 6 a.m. to 11 p.m., decides which round comes first, so a second computer later in the day starts further along */
+  const hm = new Intl.DateTimeFormat("en-GB", { timeZone:TZ, hour:"2-digit", minute:"2-digit", hourCycle:"h23" }).format(new Date()).split(":").map(Number);
+  const rounds = group(list), at = Math.floor(rounds.length * Math.max(0, Math.min(.999, (hm[0] * 60 + hm[1] - 360) / 1020)));
+  let pick = rounds.slice(at).concat(rounds.slice(0, at)).find(t => t.every(q => !seen.includes(q.id)));
+  if (!pick) pick = group(shuffle(all.filter(q => !daily.has(q.id) && !seen.includes(q.id)), Math.random))[0];
+  if (!pick) pick = group(seen.map(id => BY[id]).filter(q => q && all.includes(q) && !daily.has(q.id)).slice(0, 15))[0];   /* seen everything: oldest first */
+  if (!pick) pick = shuffle(all, Math.random).slice(0, 3);
+  const ids = pick.sort((a, b) => a.level - b.level).map(q => q.id);
+  set("seen", seen.filter(id => !ids.includes(id)).concat(ids).slice(-SEEN_MAX));
   R = { daily:false, era, ids, answers:[] }; ask();
 }
 const stepBar = n => `<div class="steps" aria-hidden="true">${R.ids.map((_, i) => `<i class="${i < R.answers.length ? "done" : i === n ? "now" : ""}"></i>`).join("")}</div>`;

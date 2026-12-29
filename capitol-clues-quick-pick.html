@@ -3,286 +3,183 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Capitol Clues Quick Pick</title>
+<title>Four Score</title>
+<meta name="description" content="Ten questions a day, four choices each, one clock. A fast daily government quiz from Agora Arcade.">
+<meta name="theme-color" content="#1a3fc4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Public+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap">
 <style>
-/* Same look as Capitol Clues Daily: navy masthead, brass accents, white cards */
 :root{
-  --ink:#e8eef6; --panel:#ffffff; --panel-2:#f1f4f9; --line:#cdd6e4;
-  --text:#14213a; --muted:#56657f; --brass:#e0ae4f; --brass-ink:#2a1d05; --brass-text:#8a5a0b;
-  --navy:#1f3a68; --good:#1f8f5a; --good-bg:#e5f4ec; --alert:#c0402c; --alert-bg:#fbe9e5;
-  --display:"DM Serif Display", Georgia, "Times New Roman", serif;
-  --body:"Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-  color-scheme:light;
+  --blue:#1a3fc4; --blue-d:#112a87; --red:#d3202f; --ink:#0e1a3d; --muted:#4c5878; --line:#cbd5f0; --bg:#f3f6ff; --card:#fff; --good:#14794a;
+  --big:"Archivo Black","Arial Black",Impact,sans-serif; --body:"Archivo","Segoe UI",system-ui,-apple-system,sans-serif; color-scheme:light;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.45}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+:focus-visible{outline:4px solid #ffb703;outline-offset:2px}
 [hidden]{display:none!important}
-.wrap{max-width:1100px;margin:0 auto;padding-inline:clamp(16px,3vw,32px);padding-block:18px 32px}
-h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
-.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;font-weight:800;color:var(--brass-text)}
+h1,h2{font-family:var(--big);font-weight:400;margin:0;line-height:1.05;text-wrap:balance}
+.wrap{max-width:900px;margin:0 auto;padding:18px clamp(16px,3vw,28px) 40px}
+.home-link{color:#fff;font-weight:700;text-decoration:none;font-size:.95rem}
+.home-link:hover{text-decoration:underline}
+.banner{background:var(--blue);color:#fff;border-bottom:10px solid var(--red)}
+.banner .wrap{padding-block:16px 26px}
+.banner h1{font-size:clamp(3rem,11vw,6rem);margin:14px 0 8px;letter-spacing:-.02em}
+.banner p{margin:0;font-size:1.15rem;font-weight:600}
+.banner .date{color:#dbe4ff;margin-top:4px;font-weight:600;font-size:1rem}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px;margin-top:20px}
+.card h2{font-size:1.5rem;margin-bottom:10px}
 .muted{color:var(--muted)}
-.btn{border:1px solid var(--line);background:var(--panel-2);border-radius:10px;padding:.6em 1.05em;font-weight:600}
-.btn:hover{border-color:var(--muted)}
-.btn.primary{background:var(--brass);border-color:var(--brass);color:var(--brass-ink);font-weight:800}
-.btn.ghost{background:transparent}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0;box-shadow:0 1px 2px rgba(20,33,58,.06)}
-.masthead{border-top:6px solid var(--navy);padding-top:14px;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end}
-.masthead h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1}
-.date{font-weight:800;color:var(--navy)}
-.grid2.solo{max-width:680px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
-.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
-.field label{font-weight:600;font-size:.9rem}
-.field input{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.6em .75em;width:100%}
-.rules{margin:0;padding-left:1.1rem}
-.rules li{margin-bottom:4px}
-.ladder{display:flex;gap:6px;margin:10px 0}
-.ladder span{flex:1;min-width:34px;text-align:center;border-radius:6px;padding:.2em 0;font-weight:800;font-size:.85rem;background:var(--panel-2);color:var(--muted);font-variant-numeric:tabular-nums}
-.ladder-key{display:flex;gap:6px;margin:-4px 0 12px}
-.ladder-key span{flex:1;text-align:center;font-size:.8rem}
-.ladder span.on{background:var(--brass);color:var(--brass-ink)}
-.note{font-size:.9rem;color:var(--muted)}
-
-/* leaderboard */
-.top{display:flex;gap:14px;align-items:center;background:#fffaf0;border:1px solid var(--brass);border-radius:12px;padding:12px 14px;margin:12px 0}
-.top .big{font-family:var(--display);font-size:2.2rem;line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
-.board{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.board th{text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line)}
-.board td{padding:8px;border-bottom:1px solid var(--panel-2)}
-.board td.n{text-align:right;font-weight:800}
-.board tr.me td{background:#fffaf0}
-.board .grp{color:var(--muted);font-size:.85rem}
-.board-wrap{overflow-x:auto}
+.rules{margin:0 0 16px;padding-left:1.2rem;display:grid;gap:5px}
+.btn{border:2px solid var(--line);background:#fff;border-radius:12px;padding:.65em 1.1em;font-weight:700;min-height:46px}
+.btn:hover{border-color:var(--blue)}
+.btn.go{background:var(--red);border-color:var(--red);color:#fff;font-family:var(--big);font-weight:400;font-size:1.15rem;padding:.75em 1.5em}
+.btn.go:hover{background:#b01522;border-color:#b01522}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:18px}
+.seg button{border:0;background:#fff;padding:.6em 1em;font-weight:700;min-height:44px}
+.seg button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.tag{display:inline-block;background:#e4ebff;color:var(--blue-d);font-weight:700;border-radius:999px;padding:.2em .8em;font-size:.88rem;margin-bottom:10px}
 
 /* play */
-.topbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px}
-.prog{font-family:var(--display);font-size:1.4rem}
-.score{font-weight:800;font-size:1.1rem;font-variant-numeric:tabular-nums}
-.topright{display:flex;align-items:center;gap:12px}
-.dots{display:flex;gap:5px;flex-wrap:wrap}
-.dots i{width:14px;height:14px;border-radius:4px;background:var(--panel-2);border:1px solid var(--line)}
-.dots i.cur{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset}
-.d0{background:var(--good)!important;border-color:var(--good)!important}
-.d1{background:var(--brass)!important;border-color:var(--brass)!important}
-.d2{background:#e08a4f!important;border-color:#e08a4f!important}
-.dx{background:#7a8599!important;border-color:#7a8599!important}
-.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(14px,2.5vw,28px);align-items:start}
-@media (max-width:760px){.stage{grid-template-columns:1fr}}
-.leftcol,.side{display:flex;flex-direction:column;gap:12px;min-width:0}
-
-.docket{background:var(--navy);color:#fff;border-radius:14px;padding:clamp(16px,3vw,22px);box-shadow:0 14px 34px rgba(20,33,58,.18)}
-.docket .eyebrow{color:var(--brass)}
-.docket .qtext{font-family:var(--display);font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.25;margin:8px 0 14px;text-wrap:pretty}
-.docket .chap{font-family:var(--display);font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.15;margin-top:4px}
-.reveal{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.18)}
-.reveal .who{font-family:var(--display);font-size:clamp(1.4rem,3.2vw,2rem);line-height:1.1;color:var(--brass)}
-.reveal .fact{margin-top:6px;color:#e6ecf6}
-
-.clock{display:flex;align-items:center;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
-.ring{position:relative;width:80px;height:80px;flex:none}
-.ring svg{transform:rotate(-90deg)}
-.ring .track{fill:none;stroke:var(--line);stroke-width:8}
-.ring .bar{fill:none;stroke:var(--brass);stroke-width:8;stroke-linecap:round}
-.ring.low .bar{stroke:var(--alert)}
-.ring .secs{position:absolute;inset:0;display:grid;place-items:center;font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums}
-.worth .pts{font-family:var(--display);font-size:2.1rem;line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
-.worth .sub{color:var(--muted);font-size:.9rem}
-
-.hints{display:flex;flex-direction:column;gap:8px}
-.hint{display:grid;grid-template-columns:auto 1fr;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.hint .num{font-family:var(--display);font-size:1.4rem;line-height:1;color:var(--muted);width:1.2em;text-align:center}
-.hint .txt{font-weight:600;min-width:0}
-.hint .tag{display:block;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brass-text);margin-bottom:2px}
-.hint.locked .txt{color:var(--muted);font-weight:400;font-style:italic}
-.hint.open{border-color:var(--brass);background:#fffaf0}
-.hint.open .num{color:var(--brass-text)}
-
-.choices{display:grid;grid-template-columns:1fr;gap:10px}
-.choice{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:700;font-size:1.05rem;min-height:56px;transition:border-color .12s,background .12s}
-.choice:hover:not(:disabled){border-color:var(--navy);background:#f6f8fc}
-.choice .key{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--panel-2);border:1px solid var(--line);font-size:.9rem;font-weight:800;color:var(--navy)}
-.choice .mark{font-weight:800;font-size:.85rem}
+.bar{height:16px;background:#dbe3fa;position:sticky;top:0;z-index:5}
+.bar i{display:block;height:100%;width:100%;background:var(--blue);transform-origin:left}
+.bar.low i{background:var(--red)}
+.hud{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.hud .left{font-weight:700}
+.hud .right{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.time{font-family:var(--big);font-size:clamp(3.6rem,12vw,6rem);line-height:.95;color:var(--blue);font-variant-numeric:tabular-nums;min-width:1.4em;text-align:center}
+.time.low{color:var(--red)}
+.time.none{font-size:1.3rem;color:var(--muted);line-height:1.2}
+.streak{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:.15em .75em;font-size:.95rem;margin-top:4px}
+.q{font-family:var(--big);font-size:clamp(1.45rem,4vw,2.2rem);line-height:1.2;text-align:center;margin:14px auto 22px;max-width:24em;text-wrap:balance}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:600px){.choices{grid-template-columns:1fr;gap:9px}.time{font-size:3.4rem}}
+.choice{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;text-align:left;min-height:84px;background:var(--blue);border:4px solid var(--blue);border-radius:16px;color:#fff;font-weight:700;font-size:1.15rem;line-height:1.25;padding:12px 16px;overflow-wrap:anywhere}
+@media (max-width:600px){.choice{min-height:60px;padding:8px 14px}}
+.choice:hover:not(:disabled){background:var(--blue-d);border-color:var(--blue-d)}
+.choice .k{font-family:var(--big);font-weight:400;font-size:1.5rem;width:1.1em;text-align:center;opacity:.85}
 .choice:disabled{cursor:default}
-.choice.out{opacity:.45;text-decoration:line-through;background:var(--panel-2)}
-.choice.right{border-color:var(--good);background:var(--good-bg)}
-.choice.right .key{background:var(--good);border-color:var(--good);color:#fff}
-.choice.right .mark{color:var(--good)}
-.choice.wrong{border-color:var(--alert);background:var(--alert-bg)}
-.choice.wrong .key{background:var(--alert);border-color:var(--alert);color:#fff}
-.choice.wrong .mark{color:var(--alert)}
-.feedback{min-height:1.5em;font-weight:700}
-.feedback.good{color:var(--good)} .feedback.bad{color:var(--alert)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-
-.pause-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;background:var(--navy);color:#fff;border-radius:12px;padding:10px 16px;margin-bottom:14px}
-.pause-banner b{font-family:var(--display);font-weight:400;font-size:1.4rem;margin-right:10px}
-.pause-banner .info{color:#c9d4e8;font-size:.95rem}
-.clock.paused .ring .bar{stroke:var(--muted)}
+.choice.right{background:var(--good);border-color:var(--good)}
+.choice.wrong{background:#fff;border-color:var(--red);color:var(--red)}
+.choice.dim{background:#e6ebfa;border-color:#e6ebfa;color:var(--muted)}
+.choice .k.m{opacity:1}
+.after{margin-top:16px;display:grid;gap:10px}
+.fb{font-family:var(--big);font-size:1.3rem}
+.fb.good{color:var(--good)} .fb.bad{color:var(--red)}
+.after p{margin:0}
+.under{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.hint{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:14px}
+.paused{background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.paused .btn{color:var(--ink)}
 
 /* results */
-.result-head{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
-.result-head .big{font-family:var(--display);font-size:clamp(3rem,8vw,4.4rem);line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
-.recap{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
-.recap li{display:flex;gap:10px;align-items:center}
-.recap li i{width:14px;height:14px;border-radius:4px;flex:none}
-.recap li b{font-variant-numeric:tabular-nums;margin-left:auto}
-.share{font-family:ui-monospace,Menlo,Consolas,monospace;white-space:pre;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto;margin:10px 0}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--panel);border:1px solid var(--brass);border-radius:10px;padding:.6em 1em;font-weight:600;z-index:10;box-shadow:0 6px 20px rgba(20,33,58,.18)}
-@media (prefers-reduced-motion:reduce){.choice{transition:none}}
-/* teacher settings */
-.teacher{margin-top:18px}
-.teacher summary{cursor:pointer;font-family:var(--display);font-size:1.35rem;list-style:none;display:flex;align-items:center;gap:10px}
-.teacher summary::-webkit-details-marker{display:none}
-.teacher summary::before{content:"\25B8";font-size:1rem;color:var(--brass-text);transition:transform .15s}
-.teacher[open] summary::before{transform:rotate(90deg)}
-.teacher .lead{margin:6px 0 14px}
-.set-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
-.set-grid .field input{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
-.set-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
-.check{display:flex;gap:8px;align-items:center;font-weight:600}
-.check input{width:18px;height:18px}
-.linkbox{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere;margin-top:10px}
-.custom-tag{display:inline-block;background:#fffaf0;border:1px solid var(--brass);color:var(--brass-text);border-radius:999px;padding:.15em .7em;font-size:.8rem;font-weight:800;margin-bottom:8px}
-@media (prefers-reduced-motion:reduce){.teacher summary::before{transition:none}}
+.final{font-family:var(--big);font-size:clamp(3.6rem,14vw,6.5rem);line-height:1;color:var(--blue);font-variant-numeric:tabular-nums}
+.stats{display:flex;flex-wrap:wrap;gap:8px 26px;font-weight:700;margin:6px 0 16px}
+.recap{list-style:none;margin:0 0 16px;padding:0}
+.recap li{display:grid;grid-template-columns:1.4em minmax(0,1fr) auto;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.recap b{font-variant-numeric:tabular-nums}
+.recap .y{color:var(--good);font-weight:700}.recap .n{color:var(--red);font-weight:700}
+.share{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+details summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+.fields{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0}
+.fields label{display:grid;gap:4px;font-weight:700;font-size:.95rem}
+.fields input[type=number]{width:9em;border:2px solid var(--line);border-radius:10px;padding:.5em .7em;background:#fff}
+.check{display:flex!important;gap:8px;align-items:center;font-weight:700}
+.check input{width:20px;height:20px}
+.link{background:var(--bg);border-radius:10px;padding:9px 12px;overflow-wrap:anywhere;font-size:.92rem;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:700;border-radius:10px;padding:.6em 1em;z-index:10}
 </style>
 <script src="agora-questions.js"></script>
 </head>
 <body>
 
-<section id="home" class="wrap">
-  <header class="masthead">
-    <div>
-      <div class="eyebrow" id="topTag">U.S. Government · Daily Challenge</div>
-      <h1 class="gname">Capitol Clues Quick Pick</h1>
-    </div>
+<section id="home">
+  <div class="banner"><div class="wrap">
+    <a class="home-link" href="index.html">← Agora Arcade</a>
+    <h1>Four Score</h1>
+    <p id="tagline"></p>
     <div class="date" id="dateLabel"></div>
-  </header>
-
-  <div class="grid2 solo">
+  </div></div>
+  <div class="wrap" style="padding-top:0">
     <div class="card" id="startCard">
-      <span class="custom-tag" id="customTag" hidden>Custom class game</span>
-      <h2 style="font-size:1.5rem;margin-bottom:6px" id="startTitle"></h2>
-      <p class="muted" style="margin-top:0" id="startSub"></p>
-      <ol class="rules" id="rules"></ol>
-      <div class="ladder" id="ladder" aria-hidden="true"></div>
-      <div class="ladder-key note" aria-hidden="true"><span>Question only</span><span>+ Clue 1</span><span>+ Clue 2</span></div>
-      <button class="btn primary" id="playBtn">Play</button>
-      <span class="muted" id="startMsg" style="margin-left:8px"></span>
+      <span class="tag" id="customTag" hidden></span>
+      <h2 id="startTitle"></h2>
+      <ul class="rules" id="rules"></ul>
+      <div class="seg" role="group" aria-label="Timer" id="timerSeg">
+        <button type="button" data-timer="1">Beat the clock</button>
+        <button type="button" data-timer="0">No timer</button>
+      </div>
+      <div><button class="btn go" id="playBtn" type="button">Start</button></div>
     </div>
-
     <div class="card" id="playedCard" hidden>
-      <h2 style="font-size:1.5rem;margin-bottom:6px">You've played today</h2>
-      <div id="playedSummary"></div>
-      <p class="note" id="playedNote"></p>
+      <h2>You've played today</h2>
+      <p id="playedSummary"></p>
+      <div class="row"><button class="btn" id="viewRes" type="button">See my result</button></div>
+      <p class="muted" style="margin-bottom:0">New questions arrive at midnight Eastern. Want another one now? Try <a href="capitol-clues-daily.html">The Daily Docket</a>.</p>
     </div>
-
-  </div>
-
-  <details class="card teacher" id="teacherPanel">
-    <summary>Teacher settings</summary>
-    <p class="muted lead">Choose how many questions and how many points each one is worth, then share the class link. Everyone who opens the link plays the same questions with the same rules.</p>
-    <div class="set-grid">
-      <div class="field"><label for="setCount">Number of questions</label><input id="setCount" type="number" min="3" max="20" step="1" inputmode="numeric"></div>
-      <div class="field"><label for="setP0">Points: question only</label><input id="setP0" type="number" min="1" max="1000" step="1" inputmode="numeric"></div>
-      <div class="field"><label for="setP1">Points: after clue 1</label><input id="setP1" type="number" min="0" max="1000" step="1" inputmode="numeric"></div>
-      <div class="field"><label for="setP2">Points: after clue 2</label><input id="setP2" type="number" min="0" max="1000" step="1" inputmode="numeric"></div>
-      <div class="field"><label for="setSecs">Seconds per clue</label><input id="setSecs" type="number" min="5" max="60" step="1" inputmode="numeric"></div>
-    </div>
-    <label class="check"><input type="checkbox" id="setBonus"> Speed bonus (up to 10% extra for fast answers)</label>
-    <div class="set-row" style="margin-top:14px">
-      <button class="btn primary" type="button" id="setApply">Use these settings</button>
-      <button class="btn" type="button" id="setCopy">Copy class link</button>
-      <button class="btn ghost" type="button" id="setReset">Back to standard</button>
-      <span class="muted" id="setMsg"></span>
-    </div>
-    <div class="linkbox" id="setLink"></div>
-  </details>
-</section>
-
-<section id="play" class="wrap" hidden>
-  <div class="topbar">
-    <div class="prog" id="progLabel">Question 1 of 10</div>
-    <div class="dots" id="dots" aria-hidden="true"></div>
-    <div class="topright"><div class="score" id="scoreLabel">0 pts</div><button class="btn ghost" type="button" id="pauseBtn" aria-label="Pause the game">Pause</button></div>
-  </div>
-  <div class="pause-banner" id="pauseCard" hidden role="status">
-    <div><b>Paused</b><span class="info" id="pauseInfo"></span></div>
-    <button class="btn primary" type="button" id="resumeBtn">Resume</button>
-  </div>
-  <div class="stage" id="stage">
-    <div class="leftcol">
-      <div class="docket">
-        <div class="eyebrow" id="chapNum"></div>
-        <div class="qtext" id="qText"></div>
-        <div class="reveal" id="reveal" hidden>
-          <div class="eyebrow">The answer</div>
-          <div class="who" id="revealWho"></div>
-          <div class="fact" id="revealFact"></div>
-        </div>
+    <details class="card" id="teacherPanel">
+      <summary>Teacher settings</summary>
+      <p class="muted">Set the rules, then share the link. Everyone who opens it gets the same questions with the same rules.</p>
+      <div class="fields">
+        <label>Number of questions<input id="setCount" type="number" min="3" max="20" inputmode="numeric"></label>
+        <label>Seconds per question<input id="setSecs" type="number" min="5" max="60" inputmode="numeric"></label>
       </div>
-      <div class="clock" id="clockBox">
-        <div class="ring" id="ring">
-          <svg width="80" height="80" viewBox="0 0 80 80" aria-hidden="true">
-            <circle class="track" cx="40" cy="40" r="34"></circle>
-            <circle class="bar" id="ringBar" cx="40" cy="40" r="34" stroke-dasharray="213.63" stroke-dashoffset="0"></circle>
-          </svg>
-          <div class="secs" id="secs">15</div>
-        </div>
-        <div class="worth">
-          <div class="pts" id="pts">300</div>
-          <div class="sub" id="worthSub">Next clue in 15 seconds</div>
-        </div>
+      <label class="check"><input type="checkbox" id="setNo">No timer for anyone</label>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" type="button" id="setApply">Use these settings</button>
+        <button class="btn" type="button" id="setCopy">Copy class link</button>
+        <button class="btn" type="button" id="setReset">Back to standard</button>
       </div>
-      <div class="hints" id="hints"></div>
-    </div>
-    <div class="side">
-      <div class="choices" id="choices" role="group" aria-label="Answer choices"></div>
-      <div class="feedback" id="feedback" aria-live="polite"></div>
-      <div class="actions">
-        <button class="btn primary" id="nextBtn" hidden>Next question</button>
-        <button class="btn ghost" type="button" id="skipBtn">Skip</button>
-      </div>
-    </div>
+      <div class="link" id="setLink"></div>
+    </details>
   </div>
 </section>
 
-<section id="results" class="wrap" hidden>
-  <header class="masthead">
-    <div><div class="eyebrow" id="resTag">Today's result</div><h1 class="gname">Capitol Clues Quick Pick</h1></div>
-    <div class="date" id="dateLabel2"></div>
-  </header>
-  <div class="grid2 solo">
+<section id="play" hidden>
+  <div class="bar" id="bar" aria-hidden="true"><i id="barFill"></i></div>
+  <div class="wrap">
+    <div class="hud">
+      <div class="left" id="prog"></div>
+      <div class="time" id="time"></div>
+      <div class="right"><div id="score"></div><span class="streak" id="streak" hidden></span></div>
+    </div>
+    <div class="q" id="qText"></div>
+    <div class="choices" id="choices" role="group" aria-label="Answer choices"></div>
+    <div class="hint" id="hint" hidden></div>
+    <div class="paused" id="paused" hidden role="status"><b>Paused. Answers are locked.</b><button class="btn" id="resumeBtn" type="button">Resume</button></div>
+    <div class="after" id="after" hidden>
+      <div class="fb" id="fb" aria-live="polite"></div>
+      <p id="fact"></p>
+      <div><button class="btn go" id="nextBtn" type="button"></button></div>
+    </div>
+    <div class="under" id="under"><button class="btn" id="pauseBtn" type="button">Pause</button><button class="btn" id="hintBtn" type="button" hidden>Show hint (no speed points)</button></div>
+  </div>
+</section>
+
+<section id="results" hidden>
+  <div class="banner"><div class="wrap" style="padding-block:14px 18px"><a class="home-link" href="index.html">← Agora Arcade</a><h1 style="font-size:clamp(2rem,6vw,3.2rem);margin:8px 0 0">Four Score</h1></div></div>
+  <div class="wrap" style="padding-top:0">
     <div class="card">
-      <div class="result-head">
-        <div class="big" id="finalScore">0</div>
-        <div><div style="font-weight:800" id="finalCorrect"></div><div class="muted" id="submitMsg"></div></div>
-      </div>
+      <div class="final" id="finalScore"></div>
+      <div class="stats" id="finalStats"></div>
       <ul class="recap" id="recap"></ul>
       <div class="share" id="shareText"></div>
-      <button class="btn" id="copyBtn">Copy result to share</button>
-      <button class="btn" id="againBtn" hidden style="margin-left:8px">Play again</button>
+      <div class="row"><button class="btn go" id="copyBtn" type="button">Copy result</button><button class="btn" id="againBtn" type="button" hidden>Play again</button><a class="btn" id="otherGame" style="text-decoration:none;color:inherit" href="capitol-clues-daily.html">Try The Daily Docket</a></div>
     </div>
   </div>
 </section>
-
-<div class="toast" id="toast" hidden></div>
+<div class="toast" id="toast" hidden role="status"></div>
 
 <script>
 (function(){
 "use strict";
-
-
 const TZ = "America/New_York";
 
-const CHAPTERS = {1:"Roots of Government",2:"Creating the Constitution",3:"The Constitution",4:"Congress",5:"The Presidency",6:"Executive Departments",7:"The Federal Bureaucracy",8:"The Federal Courts",9:"State Government",10:"Local Government",11:"Parties and Elections",12:"Citizenship and Rights",13:"Economics",14:"Foreign Policy",15:"Governments of the World"};
-
 /* Question bank, built from the AGS United States Government workbook (Chapters 1-15).
-   Each row: [chapter, answer, other accepted answers (unused here), definition, clue 1, clue 2, why it matters, [3 wrong choices], question] */
+   Each row: [chapter, answer, other accepted answers, definition, clue 1, clue 2, why it matters, [3 wrong choices], question].
+   Four Score uses the question, the answer, the wrong choices and "why it matters". */
 const BANK = [
 [1,"Government","govt|the government","The people and system that have the power to rule a place.","Every group, from a tribe to a nation, forms one to keep order.","It makes laws, enforces them, and settles disputes.","Without one, there is no fair way to make or enforce rules for everyone.",["Constitution","Citizenship","Economy"],"What do we call the people and system that have the power to rule a place?"],
 [1,"Democracy","","A government in which the people hold the power.","Its name comes from Greek words meaning 'people' and 'rule.'","It was first practiced in the city-state of Athens.","In the U.S., citizens hold power by voting for leaders.",["Monarchy","Dictatorship","Theocracy"],"What is a government in which the people hold the power?"],
@@ -744,335 +641,185 @@ const BANK = [
 [15,"HIPC","heavily indebted poor countries","A program that cancels debt for the world's poorest nations.","Started in 1996.","Its full name is the Heavily Indebted Poor Countries program.","It frees money for schools and health care.",["NATO","Peace Corps","UNESCO"],"Which program cancels debt for the world's poorest nations?"]
 ];
 
-const Q = BANK.map((r,i)=>({i,ch:r[0],answer:r[1],clues:[r[3],r[4],r[5]],fact:r[6],wrong:r[7],prompt:r[8]}));
+const Q = BANK.map((r,i)=>({i,ch:r[0],answer:r[1],fact:r[6],wrong:r[7],prompt:r[8]}));
 
+/* ---------- scoring ---------- */
+const BASE=100, SPEED=100, STREAK_STEP=25, STREAK_MAX=100;
 
-/* ---------- teacher settings (read from the page link so a whole class shares them) ---------- */
-const DEFAULTS = {count:10, points:[300,200,100], secs:15, bonus:true};
-function clampInt(v,lo,hi,dflt){ v=parseInt(v,10); return isFinite(v)?Math.min(hi,Math.max(lo,v)):dflt; }
-function readSettings(){
-  let q; try{ q=new URLSearchParams(location.search); }catch(e){ q=new URLSearchParams(""); }
-  const s={count:DEFAULTS.count, points:DEFAULTS.points.slice(), secs:DEFAULTS.secs, bonus:DEFAULTS.bonus};
-  if(q.has("q")) s.count=clampInt(q.get("q"),3,20,s.count);
-  if(q.has("p")){ const p=String(q.get("p")).split(/[-,.]/); if(p.length===3) s.points=[clampInt(p[0],1,1000,300),clampInt(p[1],0,1000,200),clampInt(p[2],0,1000,100)]; }
-  if(q.has("t")) s.secs=clampInt(q.get("t"),5,60,s.secs);
-  if(q.has("b")) s.bonus=q.get("b")!=="0";
-  return s;
-}
-function modeOf(s){
-  const std=s.count===DEFAULTS.count&&s.points.join()===DEFAULTS.points.join()&&s.secs===DEFAULTS.secs&&s.bonus===DEFAULTS.bonus;
-  return std?"":"q"+s.count+"-p"+s.points.join(".")+"-t"+s.secs+"-b"+(s.bonus?1:0);
-}
+/* ---------- settings, read from the link so a whole class shares them (?q=questions&t=seconds, t=0 for no timer) ---------- */
+const DEFAULTS={count:10,secs:15};
+const clampInt=(v,lo,hi,d)=>{ v=parseInt(v,10); return isFinite(v)?Math.min(hi,Math.max(lo,v)):d; };
+const params=new URLSearchParams(location.search);
+const S={count:params.has("q")?clampInt(params.get("q"),3,20,DEFAULTS.count):DEFAULTS.count,
+         secs:params.get("t")==="0"?0:params.has("t")?clampInt(params.get("t"),5,60,DEFAULTS.secs):DEFAULTS.secs};
+const MODE=(S.count===DEFAULTS.count&&S.secs===DEFAULTS.secs)?"":"q"+S.count+"-t"+S.secs;
+/* Custom question set from the Question Builder link (questions.html). Null for the regular daily game. */
+const CSET=(window.AgoraQuestions&&AgoraQuestions.current())||null;
+const N=CSET?Math.min(CSET.questions.length,params.has("q")?S.count:20):S.count;
 function linkFor(s){
   const u=new URL(location.href); u.search=""; u.hash=CSET?location.hash:"";
-  const m=modeOf(s);
-  if(m){ u.searchParams.set("q",s.count); u.searchParams.set("p",s.points.join("-")); u.searchParams.set("t",s.secs); u.searchParams.set("b",s.bonus?1:0); }
+  if(s.count!==DEFAULTS.count||s.secs!==DEFAULTS.secs||(CSET&&params.has("q"))){ u.searchParams.set("q",s.count); u.searchParams.set("t",s.secs); }
   return u.toString();
 }
-const S = readSettings(), MODE = modeOf(S), BASE_PER_DAY = DEFAULTS.count;
-/* Custom question set from the Question Builder link (questions.html). Null for the regular daily game. */
-const CSET = (window.AgoraQuestions && AgoraQuestions.current()) || null;
-/* A teacher's own set can be about any subject, so the game drops the government name */
-const GNAME = CSET ? "Quick Pick" : "Capitol Clues Quick Pick";
-if(CSET){
-  document.title=CSET.title+" · Quick Pick";
-  document.querySelectorAll(".gname").forEach(e=>{ e.textContent=GNAME; });
-  document.getElementById("topTag").textContent=[CSET.subject,CSET.grade?"Grades "+CSET.grade:""].filter(Boolean).join(" · ")||"Class questions";
-  document.getElementById("resTag").textContent="Your result";
-}
-const HINT_SECS = S.secs, PER_DAY = CSET ? Math.min(CSET.questions.length, new URLSearchParams(location.search).has("q") ? S.count : 20) : S.count, BONUS_MAX = S.bonus?Math.round(S.points[0]/10):0;
 
 /* ---------- helpers ---------- */
-function $(id){ return document.getElementById(id); }
-function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
-function fmt(n){ return Number(n||0).toLocaleString("en-US"); }
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Number(n||0).toLocaleString("en-US");
 let toastT=null;
 function toast(m){ const t=$("toast"); t.textContent=m; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>{t.hidden=true;},2600); }
 function lsGet(k){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+function copy(txt,el,ok){
+  const fb=()=>{ const r=document.createRange(); r.selectNodeContents(el); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast("Selected. Press Ctrl+C to copy."); };
+  try{ navigator.clipboard.writeText(txt).then(()=>toast(ok),fb); }catch(e){ fb(); }
+}
 
-/* ---------- today's ten (same for everyone, and a different set from Capitol Clues Daily) ---------- */
-function todayStr(){ return new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()); }
-function prettyDate(d){ const [y,m,dd]=d.split("-").map(Number); return new Date(Date.UTC(y,m-1,dd,12)).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric",timeZone:"UTC"}); }
+/* ---------- today's questions (same for everyone; nothing repeats for about 45 days) ---------- */
+const todayStr=()=>new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+function prettyDate(d,o){ const [y,m,dd]=d.split("-").map(Number); return new Date(Date.UTC(y,m-1,dd,12)).toLocaleDateString("en-US",Object.assign({month:"long",day:"numeric",timeZone:"UTC"},o)); }
 function dayNumber(d){ const [y,m,dd]=d.split("-").map(Number); return Math.floor(Date.UTC(y,m-1,dd)/86400000); }
 function hashStr(s){ let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
 function rng(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 function shuffle(a,r){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-const permCache={}, CYCLE_DAYS=Math.max(1,Math.floor(Q.length/BASE_PER_DAY)), CYCLE0=Math.floor(Date.UTC(2026,9,1)/86400000/CYCLE_DAYS);
+const PER=DEFAULTS.count, permCache={}, CYCLE_DAYS=Math.max(1,Math.floor(Q.length/PER)), CYCLE0=Math.floor(Date.UTC(2026,9,1)/86400000/CYCLE_DAYS);
 function perm(c){
   if(permCache[c]) return permCache[c];
   const a=shuffle(Q.map((_,i)=>i),rng(hashStr("capitol-pick-cycle-"+c)));
   /* questions from the last 20 days of the previous cycle go to the back, so recent ones don't come right back */
   if(c>CYCLE0){
-    const prev=perm(c-1), used=CYCLE_DAYS*BASE_PER_DAY, recent=new Set(prev.slice(Math.max(0,used-20*BASE_PER_DAY),used));
+    const prev=perm(c-1), used=CYCLE_DAYS*PER, recent=new Set(prev.slice(Math.max(0,used-20*PER),used));
     return (permCache[c]=a.filter(i=>!recent.has(i)).concat(a.filter(i=>recent.has(i))));
   }
   return (permCache[c]=a);
 }
-/* Walks through the whole bank in a shuffled order, 10 a day; nothing repeats inside a cycle (45 days). */
 function dailyList(d){
-  const n=dayNumber(d), p=perm(Math.floor(n/CYCLE_DAYS)), start=(n%CYCLE_DAYS)*BASE_PER_DAY;
-  return p.slice(start,start+BASE_PER_DAY).map(i=>Q[i]);
-}
-/* answer order and the crossed-out choice are fixed per day, so everyone sees the same thing */
-function optionsFor(q,d){
-  const r=rng(hashStr("pick-"+d+"-"+q.answer));
-  const opts=shuffle([q.answer].concat(q.wrong),r);
-  const cut=q.wrong.length>1?q.wrong[Math.floor(r()*q.wrong.length)]:null;
-  return {opts,cut:cut==null?-1:opts.indexOf(cut)};
-}
-
-
-/* today's questions for the chosen count: the standard daily set first, then extra picks
-   (same for everyone on the same day) when a teacher asks for more */
-function todaysList(d){
-  const base=dailyList(d);
-  if(PER_DAY<=base.length) return base.slice(0,PER_DAY);
+  const n=dayNumber(d), start=(n%CYCLE_DAYS)*PER, base=perm(Math.floor(n/CYCLE_DAYS)).slice(start,start+PER).map(i=>Q[i]);
+  if(N<=base.length) return base.slice(0,N);
   const have=new Set(base.map(q=>q.i));
-  const extra=shuffle(Q.filter(q=>!have.has(q.i)),rng(hashStr("capitol-pick-extra-"+d)));
-  return base.concat(extra.slice(0,PER_DAY-base.length));
+  return base.concat(shuffle(Q.filter(q=>!have.has(q.i)),rng(hashStr("capitol-pick-extra-"+d))).slice(0,N-base.length));
 }
+const customList=()=>shuffle(CSET.questions,Math.random).slice(0,N).map((x,k)=>({i:-1-k,answer:x.a,wrong:x.wrong,prompt:x.q,fact:x.ex,hint:x.hint}));
+const TODAY=todayStr(), LIST=CSET?customList():dailyList(TODAY), KEY="cp_day_"+TODAY+MODE;
+const optionsFor=q=>shuffle([q.answer].concat(q.wrong),rng(hashStr("pick-"+TODAY+"-"+q.answer)));
 
 /* ---------- game ---------- */
-const TODAY=todayStr();
-function customList(){
-  const all=CSET.questions.slice();
-  for(let i=all.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [all[i],all[j]]=[all[j],all[i]]; }
-  return all.slice(0,PER_DAY).map((x,k)=>({i:-1-k,ch:0,answer:x.a,wrong:x.wrong,prompt:x.q,fact:x.ex,
-    clues:["",x.hint||"No hint for this one. Keep thinking!",x.wrong.length>1?"One wrong answer is crossed out below.":"Last chance: make your pick."]}));
-}
-const LIST=CSET?customList():todaysList(TODAY);
-const C=2*Math.PI*34;
-let G=null, tick=null;
-
-function showScreen(id){ ["home","play","results"].forEach(s=>{ $(s).hidden=(s!==id); }); window.scrollTo(0,0); }
-
-function start(){
-  G={i:-1,score:0,results:[],t0:performance.now(),pausedMs:0};
-  showScreen("play"); nextQuestion();
-}
-
-/* pause: freezes the clock and locks answering; the question and clues stay on screen */
-function pause(){
-  if(!G||!G.cur||G.cur.done||G.paused||$("play").hidden) return;
-  G.paused=true; G.pauseT0=performance.now();
-  const s=Math.ceil(G.cur.left/1000);
-  $("pauseInfo").textContent="Clock stopped at "+s+" second"+(s===1?"":"s")+" · answering is locked until you resume";
-  $("pauseCard").hidden=false; $("pauseBtn").textContent="Resume"; $("clockBox").classList.add("paused");
-  renderChoices(); $("skipBtn").disabled=true;
-  renderWorth();
-  $("resumeBtn").focus();
-}
-function resume(){
-  if(!G||!G.paused) return;
-  G.paused=false; G.pausedMs+=performance.now()-G.pauseT0;
-  $("pauseCard").hidden=true; $("pauseBtn").textContent="Pause"; $("clockBox").classList.remove("paused");
-  renderChoices(); $("skipBtn").disabled=false;
-  renderWorth();
-  const b=document.querySelector(".choice:not(:disabled)"); if(b) b.focus();
-}
-
-function nextQuestion(){
-  stop();
-  G.i++;
+let G=null, tick=null, timerOn=S.secs>0&&lsGet("fs_timer")!==0;
+function show(id){ ["home","play","results"].forEach(s=>{ $(s).hidden=s!==id; }); window.scrollTo(0,0); }
+function start(){ G={i:-1,score:0,run:0,best:0,res:[],timed:timerOn}; show("play"); next(); }
+function next(){
+  stop(); G.i++;
   if(G.i>=LIST.length){ finish(); return; }
-  const q=LIST[G.i], o=optionsFor(q,TODAY);
-  G.cur={q,opts:o.opts,cut:o.cut,stage:0,left:HINT_SECS*1000,done:false,correct:false,picked:-1};
-  G.paused=false; $("pauseBtn").hidden=false; $("pauseBtn").textContent="Pause"; $("pauseCard").hidden=true; $("clockBox").classList.remove("paused"); $("skipBtn").disabled=false;
-  $("progLabel").textContent="Question "+(G.i+1)+" of "+LIST.length;
-  $("chapNum").textContent=CSET?CSET.title:"Chapter "+q.ch+" · "+(CHAPTERS[q.ch]||"");
+  const q=LIST[G.i];
+  G.cur={q,opts:optionsFor(q),left:S.secs*1000,done:false,picked:-1,hint:false,paused:false};
+  $("prog").textContent="Question "+(G.i+1)+" of "+LIST.length;
   $("qText").textContent=q.prompt;
-  $("reveal").hidden=true; $("nextBtn").hidden=true; $("skipBtn").hidden=false;
-  $("feedback").textContent=""; $("feedback").className="feedback";
-  renderDots(); renderHints(); renderWorth(); renderChoices();
-  const b=document.querySelector(".choice"); if(b) b.focus();
-  run();
-}
-
-function renderChoices(){
-  const c=G.cur, keys=["1","2","3","4"];
-  $("choices").innerHTML=c.opts.map((t,k)=>{
-    let cls="choice", mark="";
-    const isRight=t===c.q.answer;
-    if(c.done){
-      if(isRight){ cls+=" right"; mark=c.correct?"Correct":"Answer"; }
-      else if(k===c.picked){ cls+=" wrong"; mark="Your pick"; }
-      else if(c.stage>=2 && k===c.cut) cls+=" out";
-    } else if(c.stage>=2 && k===c.cut){ cls+=" out"; }
-    const dis=c.done||G.paused||(c.stage>=2&&k===c.cut);
-    return '<button type="button" class="'+cls+'" data-k="'+k+'"'+(dis?" disabled":"")+' aria-label="Choice '+keys[k]+': '+esc(t)+'"><span class="key">'+keys[k]+'</span><span>'+esc(t)+'</span><span class="mark">'+mark+'</span></button>';
-  }).join("");
-}
-
-function basePts(){ return S.points[G.cur.stage]; }
-function bonus(){ return BONUS_MAX?Math.ceil(BONUS_MAX*Math.max(0,G.cur.left)/(HINT_SECS*1000)):0; }
-
-function renderDots(){
-  $("dots").innerHTML=LIST.map((_,k)=>{ const r=G.results[k]; const cls = r ? (r.correct?"d"+r.stage:"dx") : (k===G.i?"cur":""); return '<i class="'+cls+'"></i>'; }).join("");
-  $("scoreLabel").textContent=fmt(G.score)+" pts";
-}
-function renderHints(){
-  const c=G.cur;
-  $("hints").innerHTML=[1,2].map(k=>{
-    const open=k<=c.stage||c.done;
-    return '<div class="hint '+(open?"open":"locked")+'"><div class="num">'+k+'</div><div class="txt">'+(open?esc(c.q.clues[k]):(k===c.stage+1?"Unlocks when the timer runs out":"Locked"))+'</div></div>';
-  }).join("");
-}
-function renderWorth(){
-  const c=G.cur, s=Math.ceil(c.left/1000);
-  $("secs").textContent=c.done?"0":s;
-  $("pts").textContent=c.done?"—":fmt(basePts()+bonus());
-  $("worthSub").textContent=c.done?"":G.paused?"Paused":(c.stage<2?"Clue "+(c.stage+1)+" in "+s+" second"+(s===1?"":"s"):"Last chance: "+s+"s");
-  $("ringBar").setAttribute("stroke-dashoffset",String(C*(1-(c.done?0:Math.max(0,c.left/(HINT_SECS*1000))))));
-  $("ring").classList.toggle("low",!c.done&&s<=5);
-}
-function run(){
-  stop(); let last=performance.now();
-  tick=setInterval(()=>{
-    const now=performance.now(), dt=now-last; last=now;
-    const c=G&&G.cur; if(!c||c.done||G.paused) return;
-    c.left-=dt;
-    if(c.left<=0){
-      if(c.stage<2){ c.stage++; c.left=HINT_SECS*1000; renderHints(); if(c.stage===2) renderChoices(); }
-      else { c.left=0; endQuestion(-1,"Time's up."); return; }
-    }
-    renderWorth();
-  },100);
-}
-function stop(){ if(tick){ clearInterval(tick); tick=null; } }
-
-function pick(k){
-  const c=G&&G.cur; if(!c||c.done||G.paused) return;
-  if(c.stage>=2 && k===c.cut) return;
-  endQuestion(k);
-}
-
-function endQuestion(k,why){
-  const c=G.cur; if(c.done) return;
-  const correct = k>=0 && c.opts[k]===c.q.answer;
-  const pts=correct?basePts()+bonus():0;
-  c.done=true; c.correct=correct; c.picked=k; stop(); $("pauseBtn").hidden=true;
-  G.score+=pts;
-  G.results[G.i]={answer:c.q.answer,correct,stage:c.stage,pts};
-  $("reveal").hidden=false; $("revealWho").textContent=c.q.answer;
-  $("revealFact").textContent=c.q.fact?(CSET?c.q.fact:"Why it matters: "+c.q.fact):""; $("revealFact").hidden=!c.q.fact;
-  const fb=$("feedback");
-  fb.className="feedback "+(correct?"good":"bad");
-  fb.textContent=correct?("Correct! +"+fmt(pts)+" points"):(why? why+" The answer was "+c.q.answer+"." : "Not quite. The answer was "+c.q.answer+".");
-  $("skipBtn").hidden=true;
-  $("nextBtn").textContent = G.i+1<LIST.length ? "Next question" : "See my result";
-  $("nextBtn").hidden=false; $("nextBtn").focus();
-  renderHints(); renderWorth(); renderDots(); renderChoices();
-}
-
-function shareLines(res){
-  const sq={0:"🟩",1:"🟨",2:"🟧"};
-  return GNAME+(CSET?" · "+CSET.title:(MODE?" (class game)":""))+" · "+prettyDate(TODAY).replace(/^\w+, /,"")+"\n"+fmt(res.score)+" pts · "+res.correct+"/"+PER_DAY+"\n"+res.marks.map(m=>m<0?"⬛":sq[m]).join("");
-}
-function finish(){
-  stop();
-  const correct=G.results.filter(r=>r.correct).length;
-  const res={date:TODAY,score:G.score,correct,secs:Math.round((performance.now()-G.t0-G.pausedMs)/1000),
-    marks:G.results.map(r=>r.correct?r.stage:-1),list:G.results.map(r=>({answer:r.answer,pts:r.pts,correct:r.correct,stage:r.stage}))};
-  if(!CSET) lsSet("cp_day_"+TODAY+MODE,res);
-  showResults(res);
-}
-function showResults(res){
-  showScreen("results");
-  $("dateLabel2").textContent=prettyDate(TODAY);
-  $("finalScore").textContent=fmt(res.score);
-  $("finalCorrect").textContent=res.correct+" of "+PER_DAY+" correct";
-  const col={0:"var(--good)",1:"var(--brass)",2:"#e08a4f"};
-  $("recap").innerHTML=(res.list||[]).map(r=>'<li><i style="background:'+(r.correct?col[r.stage]:"#7a8599")+'"></i><span>'+esc(r.answer)+'</span><b>'+(r.correct?"+"+fmt(r.pts):"—")+'</b></li>').join("");
-  $("shareText").textContent=shareLines(res);
-  $("submitMsg").textContent=CSET?"":"Saved on this device.";
-  $("againBtn").hidden=!CSET;
-}
-
-
-/* ---------- rules text and teacher panel ---------- */
-function renderRules(){
-  const p=S.points, n=PER_DAY;
-  $("startTitle").textContent="Today's "+n+" questions";
-  $("startSub").textContent="Everyone "+(MODE?"using this link ":"")+"gets the same "+n+" today. New questions at midnight Eastern.";
-  $("customTag").hidden=!MODE;
-  $("rules").innerHTML='<li>Read the question and pick the right answer. You get one pick per question.</li>'+
-    '<li>Stuck? Every '+S.secs+' seconds a clue unlocks to help you. With clue 2, one wrong answer is crossed out.</li>'+
-    '<li>Answer from the question alone for '+fmt(p[0])+' pts, after clue 1 for '+fmt(p[1])+', or after clue 2 for '+fmt(p[2])+'.'+(BONUS_MAX?' Answer fast for up to '+BONUS_MAX+' bonus points.':'')+'</li>'+
-    '<li>Tip: press 1, 2, 3, or 4 on the keyboard to pick an answer.</li>';
-  $("ladder").innerHTML=p.map((v,k)=>'<span'+(k===0?' class="on"':'')+'>'+fmt(v)+'</span>').join("");
-  $("playBtn").textContent="Play today's "+n;
-  $("playedNote").textContent="Come back after midnight Eastern for "+n+" new questions.";
-  if(CSET){
-    $("startTitle").textContent=CSET.title;
-    $("startSub").textContent=n+" questions from your teacher's set"+(CSET.questions.length>n?" (a new mix of "+CSET.questions.length+" each time)":"")+". Play as many times as you like.";
-    $("customTag").textContent="Custom questions"; $("customTag").hidden=false;
-    $("playBtn").textContent="Play "+n+" questions";
+  $("after").hidden=true; $("paused").hidden=true; $("hint").hidden=true; $("under").hidden=false;
+  $("pauseBtn").hidden=!G.timed; $("hintBtn").hidden=!q.hint;
+  $("hintBtn").textContent=G.timed?"Show hint (no speed points)":"Show hint";
+  $("bar").style.visibility=G.timed?"visible":"hidden";
+  draw(); drawTime();
+  const b=document.querySelector(".choice"); if(b) b.focus({preventScroll:true});
+  if(G.timed){
+    let last=performance.now();
+    tick=setInterval(()=>{ const now=performance.now(), c=G.cur; if(!c.done&&!c.paused){ c.left-=now-last; if(c.left<=0){ c.left=0; answer(-1); } else drawTime(); } last=now; },50);
   }
 }
-function panelSettings(){
-  return {count:clampInt($("setCount").value,3,20,S.count),
-    points:[clampInt($("setP0").value,1,1000,S.points[0]),clampInt($("setP1").value,0,1000,S.points[1]),clampInt($("setP2").value,0,1000,S.points[2])],
-    secs:clampInt($("setSecs").value,5,60,S.secs), bonus:$("setBonus").checked};
+function stop(){ clearInterval(tick); tick=null; }
+function drawTime(){
+  const c=G.cur, s=Math.ceil(c.left/1000), low=G.timed&&s<=5;
+  $("time").className="time"+(G.timed?(low?" low":""):" none");
+  $("time").textContent=G.timed?s:"No timer";
+  $("bar").classList.toggle("low",low);
+  $("barFill").style.transform="scaleX("+(G.timed?c.left/(S.secs*1000):0)+")";
 }
-function fillPanel(s){
-  $("setCount").value=s.count; $("setP0").value=s.points[0]; $("setP1").value=s.points[1]; $("setP2").value=s.points[2];
-  $("setSecs").value=s.secs; $("setBonus").checked=s.bonus;
-  $("setLink").textContent=linkFor(s);
+function draw(){
+  const c=G.cur;
+  $("score").textContent=fmt(G.score)+" pts";
+  $("streak").hidden=G.run<2; $("streak").textContent=G.run+" in a row";
+  $("choices").innerHTML=c.opts.map((t,k)=>{
+    const right=t===c.q.answer; let cls="", key=String(k+1), lab="Choice "+key+": ";
+    if(c.done){ if(right){ cls=" right"; key="✓"; lab="Correct answer: "; } else if(k===c.picked){ cls=" wrong"; key="✗"; lab="Your pick, incorrect: "; } else cls=" dim"; }
+    return '<button type="button" class="choice'+cls+'" data-k="'+k+'"'+(c.done||c.paused?" disabled":"")+' aria-label="'+lab+esc(t)+'"><span class="k'+(c.done?" m":"")+'">'+key+'</span><span>'+esc(t)+'</span></button>';
+  }).join("");
 }
-function initPanel(){
-  fillPanel(S);
-  if(MODE) $("teacherPanel").open=true;
-  ["setCount","setP0","setP1","setP2","setSecs","setBonus"].forEach(id=>$(id).addEventListener("input",()=>{ $("setLink").textContent=linkFor(panelSettings()); $("setMsg").textContent=""; }));
-  $("setApply").addEventListener("click",()=>{ location.href=linkFor(panelSettings()); });
-  $("setReset").addEventListener("click",()=>{ location.href=linkFor(DEFAULTS); });
-  $("setCopy").addEventListener("click",()=>{
-    const s=panelSettings(), url=linkFor(s); fillPanel(s);
-    const done=()=>{ $("setMsg").textContent="Link copied. Share it with your class."; };
-    const fallback=()=>{ const r=document.createRange(); r.selectNodeContents($("setLink")); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); $("setMsg").textContent="Link selected. Press Ctrl+C to copy."; };
-    try{ navigator.clipboard.writeText(url).then(done,fallback); }catch(e){ fallback(); }
-  });
+function answer(k){
+  const c=G.cur; if(c.done||c.paused) return;
+  c.done=true; c.picked=k; stop();
+  const ok=k>=0&&c.opts[k]===c.q.answer; let pts=0, parts=[];
+  if(ok){
+    G.run++; G.best=Math.max(G.best,G.run);
+    const speed=G.timed&&!c.hint?Math.round(SPEED*c.left/(S.secs*1000)):0, bonus=Math.min(STREAK_MAX,STREAK_STEP*(G.run-1));
+    pts=BASE+speed+bonus;
+    if(speed) parts.push(speed+" for speed"); if(bonus) parts.push(bonus+" for your streak");
+  } else G.run=0;
+  G.score+=pts; G.res.push({a:c.q.answer,ok,pts});
+  draw(); drawTime();
+  $("under").hidden=true; $("after").hidden=false;
+  $("fb").className="fb "+(ok?"good":"bad");
+  $("fb").textContent=ok?"Correct! +"+pts:(k<0?"Time's up. ":"Not quite. ")+"It's "+c.q.answer+".";
+  $("fact").textContent=(parts.length?"Includes "+parts.join(" and ")+". ":"")+(c.q.fact||"");
+  $("nextBtn").textContent=G.i+1<LIST.length?"Next question":"See my score";
+  $("nextBtn").focus({preventScroll:true}); $("after").scrollIntoView({block:"nearest"});
+}
+function pause(on){
+  const c=G&&G.cur; if(!c||c.done||!G.timed||$("play").hidden||c.paused===on) return;
+  c.paused=on; $("paused").hidden=!on; $("under").hidden=on; draw();
+  if(on) $("resumeBtn").focus(); else { const b=document.querySelector(".choice"); if(b) b.focus(); }
+}
+function finish(){
+  const r={v:2,date:TODAY,score:G.score,correct:G.res.filter(x=>x.ok).length,best:G.best,timed:G.timed,list:G.res};
+  if(!CSET) lsSet(KEY,r);
+  results(r);
+}
+function results(r){
+  show("results");
+  $("finalScore").textContent=fmt(r.score);
+  $("finalStats").innerHTML="<span>"+r.correct+" of "+r.list.length+" right</span><span>Best streak: "+r.best+"</span>"+(r.timed?"":"<span>No timer</span>");
+  $("recap").innerHTML=r.list.map(x=>'<li><span class="'+(x.ok?'y">✓':'n">✗')+'</span><span>'+esc(x.a)+'</span><b>'+(x.ok?"+"+x.pts:"0")+'</b></li>').join("");
+  $("shareText").textContent="Four Score · "+(CSET?CSET.title:prettyDate(TODAY,{month:"short"})+(MODE?" (class game)":""))+"\n"+fmt(r.score)+" pts · "+r.correct+"/"+r.list.length+(r.timed?"":" · no timer")+"\n"+r.list.map(x=>x.ok?"🟦":"🟥").join("");
+  $("againBtn").hidden=!CSET; $("otherGame").hidden=!!CSET;
 }
 
 /* ---------- home ---------- */
-function home(){
-  $("dateLabel").textContent=prettyDate(TODAY);
-  renderRules(); initPanel();
-  const done=CSET?null:lsGet("cp_day_"+TODAY+MODE);
-  if(done){
-    $("startCard").hidden=true; $("playedCard").hidden=false;
-    $("playedSummary").innerHTML='<p style="font-size:1.2rem;margin:.2rem 0"><b>'+fmt(done.score)+' pts</b> · '+done.correct+'/'+PER_DAY+' correct</p><button class="btn" id="viewRes">See my result</button>';
-    $("viewRes").addEventListener("click",()=>showResults(done));
-  }
+function drawHome(){
+  $("dateLabel").textContent=CSET?"":prettyDate(TODAY,{weekday:"long",year:"numeric"});
+  $("tagline").textContent=N+" questions. 4 choices. "+(timerOn?"Beat the clock.":"Take your time.");
+  if(CSET&&CSET.questions.some(q=>q.wrong.length!==3)) $("tagline").textContent=N+" questions. "+(timerOn?"Beat the clock.":"Take your time.");
+  $("startTitle").textContent=CSET?CSET.title:"Today's "+N+" government questions";
+  $("customTag").hidden=!(CSET||MODE); $("customTag").textContent=CSET?"Custom questions"+(CSET.subject?" · "+CSET.subject:""):"Custom class game";
+  $("rules").innerHTML=[
+    timerOn?"You get "+S.secs+" seconds and one pick for each question.":"There's no clock. You get one pick for each question.",
+    "Each right answer is worth "+BASE+" points"+(timerOn?", plus up to "+SPEED+" more for speed.":"."),
+    "Right answers in a row add a streak bonus, up to "+STREAK_MAX+" points each.",
+    "On a keyboard, press 1, 2, 3 or 4."].map(x=>"<li>"+x+"</li>").join("");
+  $("timerSeg").hidden=S.secs===0;
+  document.querySelectorAll("#timerSeg button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.timer==="1")===timerOn)));
+  const done=CSET?null:lsGet(KEY), ok=done&&done.v===2;
+  $("startCard").hidden=!!ok; $("playedCard").hidden=!ok;
+  if(ok){ $("playedSummary").innerHTML="<b>"+fmt(done.score)+" points</b>, with "+done.correct+" of "+done.list.length+" right."; $("viewRes").onclick=()=>results(done); }
 }
-
-$("playBtn").addEventListener("click",start);
-$("againBtn").addEventListener("click",()=>location.reload());
-$("choices").addEventListener("click",e=>{ const b=e.target.closest(".choice"); if(b && !b.disabled) pick(Number(b.dataset.k)); });
-$("skipBtn").addEventListener("click",()=>endQuestion(-1,"Skipped."));
-$("pauseBtn").addEventListener("click",()=>{ if(G&&G.paused) resume(); else pause(); });
-$("resumeBtn").addEventListener("click",resume);
-$("nextBtn").addEventListener("click",nextQuestion);
+const panel=()=>({count:clampInt($("setCount").value,3,20,S.count),secs:$("setNo").checked?0:clampInt($("setSecs").value,5,60,S.secs||DEFAULTS.secs)});
+const drawLink=()=>{ $("setSecs").disabled=$("setNo").checked; $("setLink").textContent=linkFor(panel()); };
+$("setCount").value=S.count; $("setSecs").value=S.secs||DEFAULTS.secs; $("setNo").checked=S.secs===0; drawLink();
+["setCount","setSecs","setNo"].forEach(id=>$(id).addEventListener("input",drawLink));
+$("setApply").onclick=()=>{ location.href=linkFor(panel()); };
+$("setReset").onclick=()=>{ location.href=linkFor(DEFAULTS); };
+$("setCopy").onclick=()=>copy(linkFor(panel()),$("setLink"),"Class link copied.");
+$("timerSeg").onclick=e=>{ const b=e.target.closest("button"); if(b){ timerOn=b.dataset.timer==="1"; lsSet("fs_timer",timerOn?1:0); drawHome(); } };
+$("playBtn").onclick=start; $("nextBtn").onclick=next; $("againBtn").onclick=()=>location.reload();
+$("choices").onclick=e=>{ const b=e.target.closest(".choice"); if(b&&!b.disabled) answer(+b.dataset.k); };
+$("pauseBtn").onclick=()=>pause(true); $("resumeBtn").onclick=()=>pause(false);
+$("hintBtn").onclick=()=>{ const c=G.cur; c.hint=true; $("hint").textContent="Hint: "+c.q.hint; $("hint").hidden=false; $("hintBtn").hidden=true; };
+$("copyBtn").onclick=()=>copy($("shareText").textContent,$("shareText"),"Copied. Paste it anywhere.");
 document.addEventListener("keydown",e=>{
-  if($("play").hidden) return;
-  if(e.key==="Escape"){ if(G&&G.paused) resume(); else pause(); return; }
-  if(G&&G.paused) return;
-  const k={"1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3}[String(e.key).toLowerCase()];
-  if(k!==undefined && G&&G.cur&&!G.cur.done){ e.preventDefault(); pick(k); return; }
-  if(e.key==="Enter" && !$("nextBtn").hidden && document.activeElement!==$("nextBtn")){ e.preventDefault(); nextQuestion(); }
+  if($("play").hidden||e.ctrlKey||e.metaKey||e.altKey) return;
+  if(e.key==="Escape"){ pause(!G.cur.paused); return; }
+  const k="1234".indexOf(e.key); if(k>=0&&e.key.length===1&&k<G.cur.opts.length){ e.preventDefault(); answer(k); }
 });
-/* switching tabs or minimizing pauses automatically */
-document.addEventListener("visibilitychange",()=>{ if(document.hidden) pause(); });
-$("copyBtn").addEventListener("click",()=>{
-  const txt=$("shareText").textContent;
-  const fallback=()=>{ const r=document.createRange(); r.selectNodeContents($("shareText")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast("Selected. Press Ctrl+C to copy."); };
-  try{ navigator.clipboard.writeText(txt).then(()=>toast("Copied. Paste it in your group chat."),fallback); }catch(e){ fallback(); }
-});
-
-/* test hook (no effect on play) */
-window.__cp={Q,dailyList,optionsFor};
-
-home();
+document.addEventListener("visibilitychange",()=>{ if(document.hidden) pause(true); });
+if(CSET) document.title=CSET.title+" · Four Score";
+drawHome(); show("home");
 })();
 </script>
 </body>

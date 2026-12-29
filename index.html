@@ -778,14 +778,14 @@ const GAMES = [
    blurb:"A portrait appears and a new clue unlocks every 15 seconds. Teams call out the leader: 4 points from the picture alone, down to 1 after the last clue.",
    how:["Name your teams and pick categories: Presidents, Justices, Founders & Lawmakers, Civil Rights & Reformers.","Turn on multiple choice to show four names on screen.","Click a team's Got it button (or press 1–6) when they say the right name."],
    note:"Portraits load from Wikipedia. If your network blocks it, load a saved photo pack from Manage leaders & photos."},
-  {id:"ccq", own:1, name:"Capitol Clues Quick Pick", glyph:"QP", cls:"gov", clsName:"Government", mode:"solo", band:"712", demo:"ccq",
-   href:"capitol-clues-quick-pick.html", time:"5 min", format:"Solo · Any device",
-   blurb:"Ten multiple-choice government questions a day, the same set for everyone. A clue unlocks every few seconds, and one wrong answer gets crossed out.",
-   how:["Press 1–4 or click to pick. One pick per question.","Use it as a warm-up on a big screen, or play solo on any device.","Settings change the number of questions, points, and timing, and make a shareable link."]},
-  {id:"ccd", name:"Capitol Clues Daily", glyph:"CC", cls:"gov", clsName:"Government", mode:"solo", band:"712",
-   href:"capitol-clues-daily.html", time:"5 min", format:"Solo · Any device",
-   blurb:"Seven government questions a day from 15 chapters of U.S. Government. Type the answer or switch to multiple choice, with clues that unlock over time.",
-   how:["Play it together as a warm-up, or solo on any device.","Pause freezes the clock with the question still showing, for discussion.","Settings change the questions, points, timing, and starting answer style."]},
+  {id:"ccq", own:1, name:"Four Score", glyph:"4S", cls:"hist", clsName:"Government", mode:"solo", band:"712", demo:"ccq",
+   href:"capitol-clues-quick-pick.html", time:"2–4 min", format:"Solo · Any device",
+   blurb:"Ten questions, four choices, one clock. The faster you answer, the more you score, and right answers in a row build a streak bonus. Everyone gets the same ten government questions each day.",
+   how:["Press 1–4 or click to pick. One pick per question.","Turn the timer off for students who need more time to read.","Teacher settings change the number of questions and seconds, and make a class link.","It also works as a quick warm-up on a big screen."]},
+  {id:"ccd", name:"The Daily Docket", glyph:"TD", cls:"gov", clsName:"Government", mode:"solo", band:"712",
+   href:"capitol-clues-daily.html", time:"3–5 min", format:"Solo · Any device",
+   blurb:"One government mystery a day. Start with a vague clue and name the person, place, law, or idea. Each wrong guess opens another clue. How few do you need?",
+   how:["Type a guess and pick it from the list. You get five guesses.","Yellow means your guess was wrong but from the right topic. Black means it's from a different topic.","As a class warm-up, read one clue at a time and take a group vote before each guess.","Past cases from the last 30 days are open for extra practice."]},
   {id:"pin", name:"Pin the Past", glyph:"PP", cls:"world", clsName:"World History · Geography", mode:"solo", band:"712", demo:"pin",
    href:"pin-the-past.html", time:"3–5 min", format:"Solo · Any device",
    blurb:"Where on Earth did it happen? Three moments from history a day, the same for everyone. Spin the globe, drop a pin, and score up to 100 points for how close you get. Over 400 events, from Göbekli Tepe to the Moon launch.",
@@ -799,10 +799,10 @@ const GAMES = [
    The quick games at the top of the home screen, in order. Each id must match a game in GAMES above.
    To add one: copy a line and change the id and text. Keep it to games under 10 minutes. */
 const DAILY = [
-  {id:"ccq",  text:"Ten quick government questions. Pick from four answers."},
+  {id:"ccq",  text:"10 questions. 4 choices. Beat the clock."},
   {id:"flag", text:"See a country's name and find its flag before time runs out."},
   {id:"pin",  text:"Three moments in history. Drop a pin where each one happened."},
-  {id:"ccd",  text:"Seven government questions. Use the clues and type the answer."}
+  {id:"ccd",  text:"One mystery a day. How few clues do you need?"}
 ];
 const SIDE = [
   {id:"spark", name:"Spark of Revolution", glyph:"SR", cls:"world", clsName:"World History", mode:"team", band:"712",
@@ -819,7 +819,7 @@ const VIDEOS = [
   {id:"r270", file:"demo-road-to-270", title:"Road to 270", len:"1:32", text:"Set up candidates, follow the tutorial, campaign in swing states, and count the votes on election night."},
   {id:"cts", file:"demo-claim-the-states", title:"Claim the States", len:"1:00", text:"Claim states, check the economy and market, answer a history question before battle, and pass laws."},
   {id:"ybtj", file:"demo-you-be-the-judge", title:"You Be the Judge", len:"0:38", text:"Read a case, unlock clues, let a team buzz in, and reveal the Supreme Court's real ruling."},
-  {id:"ccq", file:"demo-capitol-clues-quick-pick", title:"Capitol Clues Quick Pick", len:"0:42", text:"Answer daily government questions, use clues when stuck, and share a result card."}
+  {id:"ccq", file:"demo-four-score", title:"Four Score", len:"0:38", text:"Race the clock, build a streak of right answers, and see your score."}
 ];
 const BANDS = {
   k6:{label:"Grades K–6", badge:"K–6", color:"var(--purple)", eyebrow:"Elementary learners",

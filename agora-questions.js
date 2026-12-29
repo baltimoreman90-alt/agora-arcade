@@ -19,8 +19,8 @@
   var GAMES = [
     { id: "critters", name: "Scholar Critters", href: "scholar-critters.html", min: 4,
       blurb: "Every attack and every catch asks one of your questions." },
-    { id: "ccq", name: "Quick Pick", href: "capitol-clues-quick-pick.html", min: 3, max: 20,
-      blurb: "A timed round of up to 20 of your questions. Your hint becomes clue 1." },
+    { id: "ccq", name: "Four Score", href: "capitol-clues-quick-pick.html", min: 3, max: 20,
+      blurb: "A fast, timed round of up to 20 of your questions, with an optional hint button and a no-timer choice." },
     { id: "ntl", name: "Name That Answer", href: "name-that-leader.html", min: 3,
       blurb: "2 to 6 teams race to answer on a big screen. Fewer clues used means more points." },
     { id: "cts", name: "Claim the States", href: "claim-the-states.html", min: 4,
