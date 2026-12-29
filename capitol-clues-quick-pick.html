@@ -1706,7 +1706,7 @@ const allCats=s=>s.cats.length===CATS.length;
 const MODE=(S.count===DEFAULTS.count&&S.secs===DEFAULTS.secs&&allCats(S))?"":"q"+S.count+"-t"+S.secs+(allCats(S)?"":"-"+S.cats.join("."));
 /* Custom question set from the Question Builder link (questions.html). Null for the regular daily game. */
 const CSET=(window.AgoraQuestions&&AgoraQuestions.current())||null;
-const N=CSET?Math.min(CSET.questions.length,params.has("q")?S.count:20):S.count;
+const N=CSET?Math.min(CSET.mix?20:CSET.questions.length,params.has("q")?S.count:20):S.count;
 function linkFor(s){
   const u=new URL(location.href); u.search=""; u.hash=CSET?location.hash:"";
   if(s.count!==DEFAULTS.count||s.secs!==DEFAULTS.secs||(CSET&&params.has("q"))){ u.searchParams.set("q",s.count); u.searchParams.set("t",s.secs); }
@@ -1762,7 +1762,10 @@ function dailyList(d){
   for(let x=n*N;x<n*N+N;x++) out.push(draw1(cats[x%cats.length],"-class",Math.floor(x/cats.length)));
   return shuffle(out,rng(hashStr("class-"+d)));
 }
-const customList=()=>shuffle(CSET.questions,Math.random).slice(0,N).map((x,k)=>({i:-1-k,answer:x.a,wrong:x.wrong,prompt:x.q,fact:x.ex,hint:x.hint}));
+const customList=()=>{
+  const own=shuffle(CSET.questions,Math.random).slice(0,CSET.mix?Math.ceil(N/2):N).map((x,k)=>({i:-1-k,answer:x.a,wrong:x.wrong,prompt:x.q,fact:x.ex,hint:x.hint}));
+  return CSET.mix?shuffle(own.concat(shuffle([].concat(...CATS.map(c=>c.q)),Math.random).slice(0,N-own.length)),Math.random):own;
+};
 const TODAY=todayStr(), LIST=CSET?customList():dailyList(TODAY), KEY="cp_day_"+TODAY+MODE;
 const optionsFor=q=>shuffle([q.answer].concat(q.wrong),rng(hashStr("pick-"+TODAY+"-"+q.answer)));
 

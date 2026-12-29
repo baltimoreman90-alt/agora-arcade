@@ -5,6 +5,11 @@
  * A game that supports custom questions loads this file, then asks
  * AgoraQuestions.current() for the set (null when the link has none).
  *
+ * Links can hold any mix of:
+ *   lib=id,id   sets from the question library (agora-sets.js, loaded only when needed)
+ *   qset=...    the teacher's own questions, packed into the link
+ *   mix=1       also use the game's built-in questions, about half the time
+ *
  * Set format (after unpacking):
  *   { title, subject, grade, questions: [ { q, a, wrong: [1-3 strings], hint, ex } ] }
  *
@@ -21,7 +26,7 @@
       blurb: "Every attack and every catch asks one of your questions." },
     { id: "ccq", name: "Four Score", href: "capitol-clues-quick-pick.html", min: 3, max: 20,
       blurb: "A fast, timed round of up to 20 of your questions, with an optional hint button and a no-timer choice." },
-    { id: "ntl", name: "Name That Answer", href: "name-that-leader.html", min: 3,
+    { id: "ntl", name: "Name That Leader", href: "name-that-leader.html", min: 3,
       blurb: "2 to 6 teams race to answer on a big screen. Fewer clues used means more points." },
     { id: "cts", name: "Claim the States", href: "claim-the-states.html", min: 4,
       blurb: "Groups answer your questions to attack, trade for discounts and more. For longer games, save this link and use it each day." },
@@ -91,6 +96,15 @@
     return "";
   }
 
+  function hashPart(name, hash) {
+    var h = String(hash == null ? location.hash : hash).replace(/^#/, "").split("&");
+    for (var i = 0; i < h.length; i++) if (h[i].indexOf(name + "=") === 0) return h[i].slice(name.length + 1);
+    return "";
+  }
+  function libIds(hash) { return hashPart("lib", hash).split(",").filter(function (x) { return /^[\w-]+$/.test(x); }); }
+  /* The library file is large, so games only load it when the link asks for a library set. */
+  if (libIds().length && !window.AGORA_SETS && document.readyState === "loading") document.write('<script src="agora-sets.js"><\/script>');
+
   function game(id) { return GAMES.filter(function (g) { return g.id === id; })[0] || null; }
 
   /* Link that opens a game with this set. base = page the link is relative to. */
@@ -98,6 +112,27 @@
     var g = game(gameId); if (!g) return "";
     var u = new URL(g.href, base || location.href);
     u.search = ""; u.hash = "qset=" + pack(set);
+    return u.href;
+  }
+  /* Link for a choice made on questions.html: { lib: [ids], own: set or null, mix: true/false } */
+  function pickHash(pick) {
+    var p = [];
+    if (pick.lib && pick.lib.length) p.push("lib=" + pick.lib.join(","));
+    if (pick.mix) p.push("mix=1");
+    if (pick.own && pick.own.questions.length) p.push("qset=" + pack(pick.own));
+    return p.join("&");
+  }
+  function pickLink(gameId, pick, base) {
+    var g = game(gameId); if (!g) return "";
+    var u = new URL(g.href, base || location.href);
+    u.search = ""; u.hash = pickHash(pick);
+    return u.href;
+  }
+  /* Opens questions.html with this game and its current choices already filled in. */
+  function changeLink() {
+    var here = location.pathname.split("/").pop(), g = GAMES.filter(function (x) { return x.href === here || x.href === here + ".html"; })[0];
+    var u = new URL("questions.html", location.href);
+    u.search = ""; u.hash = (g ? "game=" + g.id + "&" : "") + location.hash.replace(/^#/, "");
     return u.href;
   }
   function editLink(set, base) {
@@ -109,11 +144,23 @@
   var cached;
   function current() {
     if (cached !== undefined) return cached;
-    cached = unpack(codeFromHash(location.hash));
+    var own = unpack(codeFromHash(location.hash)), ids = libIds(), parts = [];
+    ids.forEach(function (id) {
+      var s = (window.AGORA_SETS || []).filter(function (x) { return x.id === id; })[0];
+      if (s) parts.push({ title: s.title, subject: s.subject, grade: s.grade, questions: s.questions.map(function (r) { return { q: r[0], a: r[1], wrong: r[2].slice(0, 3), hint: r[3] || "", ex: r[4] || "" }; }) });
+    });
+    if (own) parts.push(own);
+    if (!parts.length) return (cached = null);
+    var same = function (k) { return parts.every(function (p) { return p[k] === parts[0][k]; }) ? parts[0][k] : ""; };
+    cached = { title: parts.length === 1 ? parts[0].title : parts.length + " question sets", subject: same("subject"), grade: same("grade"),
+      questions: [].concat.apply([], parts.map(function (p) { return p.questions; })), mix: hashPart("mix") === "1" };
     return cached;
   }
 
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  /* Should the next question come from the chosen sets? Always, unless the game's own questions are mixed in. */
+  function useOwn() { var s = current(); return !!s && (!s.mix || Math.random() < 0.5); }
 
   /* Endless shuffled deck: goes through every question before repeating. */
   function deck(set) {
@@ -137,9 +184,9 @@
     bar.setAttribute("role", "status");
     bar.style.cssText = "background:#14233f;color:#fbf6ea;font:600 15px/1.35 'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:center;position:relative;z-index:50";
     var label = document.createElement("span");
-    label.textContent = "Custom questions: " + set.title + " · " + set.questions.length + " question" + (set.questions.length === 1 ? "" : "s");
+    label.textContent = "Custom questions: " + set.title + " · " + set.questions.length + " question" + (set.questions.length === 1 ? "" : "s") + (set.mix ? " + this game's built-in questions" : "");
     var edit = document.createElement("a");
-    edit.href = editLink(set); edit.textContent = "Copy and edit"; edit.target = "_blank"; edit.rel = "noopener";
+    edit.href = changeLink(); edit.textContent = "Change questions"; edit.target = "_blank"; edit.rel = "noopener";
     edit.style.cssText = "color:#e3b04b";
     var off = document.createElement("a");
     off.href = location.pathname + location.search; off.textContent = "Use regular questions";
@@ -149,10 +196,13 @@
     document.body.insertBefore(bar, document.body.firstChild);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", banner); else banner();
+  /* A different question link pasted into the same tab only changes the part after "#", so load it properly. */
+  window.addEventListener("hashchange", function () { if (!window.AGORA_PICKER && (hashPart("lib") || hashPart("qset"))) location.reload(); });
 
   window.AgoraQuestions = {
     LIMITS: LIMITS, games: GAMES, game: game,
     normalize: normalize, pack: pack, unpack: unpack, codeFromHash: codeFromHash,
-    linkFor: linkFor, editLink: editLink, current: current, deck: deck
+    linkFor: linkFor, editLink: editLink, current: current, deck: deck,
+    hashPart: hashPart, libIds: libIds, pickLink: pickLink, pickHash: pickHash, changeLink: changeLink, useOwn: useOwn
   };
 })();

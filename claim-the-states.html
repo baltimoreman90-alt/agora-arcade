@@ -2532,7 +2532,7 @@ const CSET=(window.AgoraQuestions&&AgoraQuestions.current())||null;
 const CDECK=CSET?AgoraQuestions.deck(CSET):null;
 if(CSET){ const l=document.getElementById("quizLbl"); if(l) l.textContent="Answer a question before marching"; }
 function nextQuestion(){
-  if(CDECK){ const n=CDECK.next(); return {q:n.q, a:n.opts, c:n.opts.indexOf(n.a), t:CSET.subject||CSET.title, x:n.ex}; }
+  if(CDECK&&AgoraQuestions.useOwn()){ const n=CDECK.next(); return {q:n.q, a:n.opts, c:n.opts.indexOf(n.a), t:CSET.subject||CSET.title, x:n.ex}; }
   S.asked=S.asked||[];
   if(S.asked.length>=QUESTIONS.length) S.asked=[];      // through the whole bank, start again
   let i; do{ i=Math.floor(Math.random()*QUESTIONS.length); }while(S.asked.includes(i));

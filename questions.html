@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Question Builder · Agora Arcade</title>
+<title>Choose Your Questions · Agora Arcade</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<script>window.AGORA_PICKER=1;window.AGORA_NO_BAR=1</script>
 <script src="agora-questions.js"></script>
 <script src="agora-sets.js"></script>
 <style>
@@ -22,10 +23,8 @@
   h1,h2{font-family:Cinzel,Georgia,serif;color:var(--navy);line-height:1.15;margin:0}
   h1{font-size:clamp(28px,4vw,38px)} h2{font-size:21px}
   .lead{color:var(--muted);margin:8px 0 24px;max-width:70ch}
-  .layout{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
-  .main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:18px}
-  .side{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:18px;position:sticky;top:12px}
-  @media (max-width:900px){.side{position:static}}
+  
+  
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
   label,.lbl{display:block;font-weight:700;font-size:15px;margin:0 0 5px}
   input[type=text],select,textarea{width:100%;font:inherit;font-size:16px;padding:9px 11px;border:1.5px solid var(--line2);border-radius:10px;background:#fff;color:var(--ink)}
@@ -71,30 +70,44 @@
   .tablewrap{overflow-x:auto} .help table{border-collapse:collapse;font-size:13px;margin-top:6px;background:#fff}
   .help td,.help th{border:1px solid var(--line);padding:3px 7px;white-space:nowrap;text-align:left}
   .msg{font-weight:700;margin:8px 0 0;font-size:15px} .msg.ok{color:var(--green)} .msg.bad{color:var(--red)}
-  /* side */
-  .games{display:grid;gap:8px;margin:10px 0 14px}
-  .game{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line2);border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:400;margin:0;background:#fff}
-  .game:has(input:checked){border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:#f6f2e8}
-  .game input{margin-top:5px;accent-color:var(--navy)} .game b{display:block} .game small{color:var(--muted);font-size:14px}
-  .status{font-weight:700;font-size:15px;margin:0 0 10px;padding:8px 12px;border-radius:10px}
-  .status.ok{background:var(--greenbg);color:var(--green)} .status.bad{background:var(--redbg);color:var(--red)}
-  #linkBox{font-size:13px;min-height:70px;color:var(--muted);margin-top:10px}
-  .note{font-size:14px;color:var(--muted);margin:10px 0 0}
-  .sets{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-  .sets li{display:flex;gap:6px;align-items:center}
-  .sets .open{flex:1;min-width:0;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;font:inherit;color:var(--ink)}
-  .sets .open.on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
-  .sets .open b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .sets .open small{color:var(--muted)}
-  .saved{font-size:14px;color:var(--muted);min-height:1.2em;margin:6px 0 0}
-  /* ready-made sets */
-  .ready{margin-bottom:22px} .ready h2{margin-bottom:4px}
-  .readybar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:end;margin:12px 0 14px}
-  .readybar .fmt{margin:0} .readybar label{margin:0 0 4px}
-  .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
-  .rset{border:1.5px solid var(--line2);border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:8px}
-  .rset .sub{font-size:14px;color:var(--muted);font-weight:700} .rset b{font-size:18px;line-height:1.2} .rset p{margin:0;font-size:15px;color:var(--muted)}
-  .rset .btnrow{margin-top:auto}
-  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fbf6ea;padding:10px 16px;border-radius:12px;font-weight:700;z-index:20}
+  
+  main{padding-bottom:150px}
+  .step{margin:0 0 34px}
+  .step>h2{display:flex;align-items:center;gap:10px;font-size:24px;margin-bottom:12px}
+  .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fbf6ea;display:grid;place-items:center;font:700 18px/1 "Atkinson Hyperlegible",sans-serif}
+  .ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+  .gbtn,.set{font:inherit;color:var(--ink);text-align:left;background:#fff;border:2px solid var(--line2);border-radius:14px;cursor:pointer}
+  .gbtn{padding:14px 16px} .gbtn b{display:block;font-size:18px;line-height:1.25} .gbtn small{display:block;color:var(--muted);font-size:15px;line-height:1.35;margin-top:3px}
+  .gbtn:hover,.set:hover{border-color:var(--navy)}
+  .gbtn[aria-checked=true]{border-color:var(--navy);background:var(--navy);color:#fbf6ea} .gbtn[aria-checked=true] small{color:#d9d3c4}
+  .set{display:flex;gap:12px;align-items:flex-start;width:100%;padding:12px 14px}
+  .set .box{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--line2);background:#fff;display:grid;place-items:center;color:transparent;margin-top:1px}
+  .set .box svg{width:18px;height:18px}
+  .set[aria-checked=true]{border-color:var(--green);background:var(--greenbg)}
+  .set[aria-checked=true] .box{background:var(--green);border-color:var(--green);color:#fff}
+  .set b{display:block;font-size:17px;line-height:1.25} .set small{display:block;color:var(--muted);font-size:14.5px;margin-top:2px}
+  .cell{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+  .cell .set{flex:1} .links{display:flex;gap:16px;padding:4px 4px 0 6px}
+  .links button,.linkbtn{background:none;border:0;padding:4px 0;font:inherit;font-size:15px;color:var(--navy);text-decoration:underline;cursor:pointer;min-height:30px}
+  .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px 14px}
+  .tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 12px} .tools input{flex:1 1 260px;width:auto;min-width:0}
+  .tools select{width:auto} .tools .btn{flex:none}
+  .pills{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
+  .pills button{border:1.5px solid var(--line2);background:#fff;border-radius:999px;padding:6px 13px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;color:var(--navy);min-height:36px}
+  .pills button[aria-pressed=true]{background:var(--navy);color:#fbf6ea;border-color:var(--navy)}
+  .found{color:var(--muted);font-size:15px;margin:0 0 10px}
+  .dock{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line2);z-index:10}
+  .dock .in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+  .dock p{margin:0;flex:1 1 280px;min-width:0;line-height:1.35} .dock p small{color:var(--muted);font-size:14.5px;display:block}
+  .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--navy);color:#fbf6ea;padding:10px 16px;border-radius:12px;font-weight:700;z-index:30;width:max-content;max-width:90vw}
+  dialog{border:0;border-radius:18px;padding:0;width:min(720px,94vw);max-height:86vh;background:var(--card);color:var(--ink)} dialog::backdrop{background:rgba(20,35,63,.55)}
+  .dh{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+  dialog ol{margin:0;padding:14px 20px 20px 46px} dialog li{margin:0 0 12px} dialog li span{color:var(--green);font-weight:700;display:block}
+  #editor{display:flex;flex-direction:column;gap:18px}
+  .foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+  .saved{font-size:15px;color:var(--muted);margin:0}
+  .note{font-size:15px;color:var(--muted);margin:0}
+  @media (max-width:560px){.dock .in{padding:10px 14px}.dock .btnrow{width:100%}.dock .btnrow .btn{flex:1}main{padding:20px 14px 190px}.toast{bottom:160px}}
 </style>
 </head>
 <body>
@@ -103,96 +116,82 @@
   <a href="index.html" style="font-weight:700">Back to games</a>
 </div></header>
 
-<main>
-  <h1>Question Builder</h1>
-  <p class="lead">Write your own questions for any subject: math facts, science vocab, Spanish, reading, test review. Then play them in an Agora Arcade game. Your sets are saved in this browser, and you share them with a link. No account needed.</p>
+<main id="picker">
+  <h1>Choose Your Questions</h1>
+  <p class="lead">Pick a game, check the questions you want in it, and play. Send the link to your class and everyone gets the same questions.</p>
 
-  <section class="card ready" id="ready-sets" aria-labelledby="readyH">
-    <h2 id="readyH">Ready-made sets</h2>
-    <p style="margin:0;color:var(--muted)">Pick a game and press Play. Each set has 20 questions with hints and explanations. Or edit a copy to fit your class.</p>
-    <div class="readybar">
-      <div><label for="readyGame">Play in</label><select id="readyGame"></select></div>
-      <div class="fmt" role="group" aria-label="Grade" id="readyGrades"></div>
-    </div>
-    <div class="rgrid" id="readyList"></div>
+  <section class="step" aria-labelledby="h1a">
+    <h2 id="h1a"><span class="num" aria-hidden="true">1</span>Pick a game</h2>
+    <div class="ggrid" id="games" role="radiogroup" aria-labelledby="h1a"></div>
   </section>
 
-  <div class="layout">
-    <div class="main">
-      <section class="card" aria-labelledby="setH">
-        <h2 id="setH" style="margin-bottom:14px">Set details</h2>
-        <div class="row">
-          <div><label for="title">Set name</label><input type="text" id="title" maxlength="80" placeholder="e.g. Unit 4 Fractions Review"></div>
-          <div><label for="subject">Subject</label><input type="text" id="subject" maxlength="40" list="subjects" placeholder="e.g. Math">
-            <datalist id="subjects"><option>Math</option><option>Science</option><option>Reading</option><option>ELA</option><option>Vocabulary</option><option>Spanish</option><option>History</option><option>Government</option><option>Geography</option><option>Test review</option></datalist></div>
-          <div><label for="grade">Grade</label><select id="grade"><option value="">Any grade</option><option>K–2</option><option>3–5</option><option>6–8</option><option>9–12</option></select></div>
-        </div>
-      </section>
-
-      <section class="card" aria-labelledby="qH">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
-          <h2 id="qH">Questions <span id="qCount" style="color:var(--muted);font-family:'Atkinson Hyperlegible',sans-serif;font-size:17px"></span></h2>
-          <button class="btn navy small" type="button" id="addTop">+ Add a question</button>
-        </div>
-        <div class="qlist" id="qlist"></div>
-        <button class="btn ghost wide" type="button" id="addBottom" style="margin-top:14px">+ Add a question</button>
-      </section>
-
-      <section class="card">
-        <details class="import" id="importBox">
-          <summary>Paste questions from a spreadsheet, Kahoot or Quizlet</summary>
-          <div class="fmt" role="group" aria-label="Paste format">
-            <button type="button" data-fmt="auto" aria-pressed="true">Figure it out for me</button>
-            <button type="button" data-fmt="sheet" aria-pressed="false">Spreadsheet</button>
-            <button type="button" data-fmt="kahoot" aria-pressed="false">Kahoot</button>
-            <button type="button" data-fmt="quizlet" aria-pressed="false">Quizlet</button>
-          </div>
-          <div class="help" id="fmtHelp"></div>
-          <label for="paste" class="lbl">Paste here</label>
-          <textarea id="paste" rows="6" placeholder="Copy rows from Google Sheets, Excel, Kahoot or Quizlet and paste them here."></textarea>
-          <div class="btnrow" style="margin-top:10px">
-            <button class="btn" type="button" id="importBtn">Add these questions</button>
-            <button class="btn ghost" type="button" id="clearPaste">Clear</button>
-          </div>
-          <p class="msg" id="importMsg" role="status"></p>
-        </details>
-      </section>
+  <section class="step" id="ready-sets" aria-labelledby="h2a">
+    <h2 id="h2a"><span class="num" aria-hidden="true">2</span>Check the questions you want</h2>
+    <div id="builtin"></div>
+    <div class="tools">
+      <input type="text" id="find" placeholder="Search: fractions, Civil War, Spanish food..." aria-label="Search question sets" autocomplete="off">
+      <select id="fgrade" aria-label="Grade"><option value="">All grades</option><option>K–2</option><option>3–5</option><option>6–8</option><option>9–12</option></select>
+      <button class="btn navy" type="button" id="makeBtn">+ Make my own set</button>
     </div>
+    <div class="pills" id="subs" role="group" aria-label="Subject"></div>
+    <p class="found" id="found" role="status"></p>
+    <div class="sgrid" id="list"></div>
+    <p style="text-align:center;margin:18px 0 0"><button class="btn ghost" type="button" id="more">Show more sets</button></p>
+  </section>
+</main>
 
-    <aside class="side">
-      <section class="card" aria-labelledby="playH">
-        <h2 id="playH">Play your set</h2>
-        <div class="games" id="games" role="radiogroup" aria-label="Game"></div>
-        <p class="status" id="ready" role="status"></p>
-        <div class="btnrow">
-          <a class="btn" id="openGame" href="#" target="_blank" rel="noopener">Open the game</a>
-          <button class="btn navy" type="button" id="copyLink">Copy link</button>
-        </div>
-        <label for="linkBox" class="vh" style="position:absolute;left:-9999px">Game link</label>
-        <textarea id="linkBox" readonly rows="3"></textarea>
-        <p class="note">Anyone with the link can play this set, so leave out student names and private information.</p>
-      </section>
-
-      <section class="card" aria-labelledby="setsH">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-          <h2 id="setsH">My sets</h2>
-          <button class="btn ghost small" type="button" id="newSet">+ New set</button>
-        </div>
-        <ul class="sets" id="sets"></ul>
-        <p class="saved" id="savedMsg" role="status"></p>
-        <div class="btnrow" style="margin-top:10px">
-          <button class="btn ghost small" type="button" id="dupSet">Duplicate</button>
-          <button class="btn ghost small" type="button" id="dlSet">Download file</button>
-          <label class="btn ghost small" style="margin:0" for="fileIn">Open file</label>
-          <input type="file" id="fileIn" accept=".json,application/json" hidden>
-          <button class="btn danger small" type="button" id="delSet">Delete</button>
-        </div>
-        <p class="note">Sets live in this browser. Use Download file to move a set to another computer.</p>
-      </section>
-    </aside>
+<main id="editPage" hidden>
+  <div id="editor">
+    <div>
+      <h1 id="edH" tabindex="-1" style="outline:0">Make Your Own Set</h1>
+      <p class="lead" style="margin-bottom:0">Type your questions, or paste them in from somewhere else. Your work saves in this browser as you go.</p>
+    </div>
+    <section class="card">
+      <div class="row">
+        <div><label for="title">Set name</label><input type="text" id="title" maxlength="80" placeholder="e.g. Unit 4 Review"></div>
+        <div><label for="subject">Subject</label><input type="text" id="subject" maxlength="40" list="subjects" placeholder="e.g. Math"><datalist id="subjects"></datalist></div>
+        <div><label for="grade">Grade</label><select id="grade"><option value="">Any grade</option><option>K–2</option><option>3–5</option><option>6–8</option><option>9–12</option></select></div>
+      </div>
+    </section>
+    <section class="card">
+      <details class="import" id="importBox">
+        <summary>Paste questions from Kahoot, Quizlet or a spreadsheet</summary>
+        <p class="note" style="margin:10px 0">Copy the rows and paste them here. In a spreadsheet, put the question first, then the right answer, then the wrong answers. From Quizlet, use Export.</p>
+        <textarea id="paste" rows="6" aria-label="Paste questions here" placeholder="What is 7 × 8?   56   54   64   48"></textarea>
+        <div class="btnrow" style="margin-top:10px"><button class="btn" type="button" id="importBtn">Add these questions</button></div>
+        <p class="msg" id="importMsg" role="status"></p>
+      </details>
+    </section>
+    <section class="card" aria-labelledby="qH">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+        <h2 id="qH">Questions <span id="qCount" style="color:var(--muted);font-family:'Atkinson Hyperlegible',sans-serif;font-size:17px"></span></h2>
+        <button class="btn ghost small" type="button" id="addTop">+ Add a question</button>
+      </div>
+      <div class="qlist" id="qlist"></div>
+      <button class="btn ghost wide" type="button" id="addBottom" style="margin-top:14px">+ Add a question</button>
+    </section>
+    <div class="foot">
+      <div class="btnrow">
+        <button class="btn ghost small" type="button" id="dlSet">Save as a file</button>
+        <label class="btn ghost small" style="margin:0" for="fileIn">Open a saved file</label>
+        <input type="file" id="fileIn" accept=".json,application/json" hidden>
+        <button class="btn danger small" type="button" id="delSet">Delete this set</button>
+      </div>
+      <p class="saved" id="savedMsg" role="status"></p>
+    </div>
+    <p class="note">Your sets stay in this browser. To use one on another computer, save it as a file and open it there. Leave out student names and private information.</p>
   </div>
 </main>
-<div class="toast" id="toast" hidden></div>
+
+<div class="dock">
+  <div class="in" id="dockPick"><p id="sum" aria-live="polite"></p>
+    <div class="btnrow"><button class="btn navy" type="button" id="copyLink">Copy class link</button><button class="btn" type="button" id="play">Play</button></div></div>
+  <div class="in" id="dockEdit" hidden><p id="edSum" class="note"></p><button class="btn" type="button" id="doneBtn">Done, use this set</button></div>
+</div>
+
+<dialog id="peek" aria-labelledby="peekH"><div class="dh"><div><h2 id="peekH"></h2><p class="note" id="peekSub"></p></div>
+  <div class="btnrow"><button class="btn ghost small" type="button" id="peekCopy">Edit my own copy</button><button class="btn navy small" type="button" id="peekClose">Close</button></div></div><ol id="peekList"></ol></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
 
 <script>
 (function(){
@@ -216,7 +215,6 @@ function newSet(from){
 }
 var DB = loadAll();
 var cur = null;
-var gameId = "critters";
 
 function curSet(){ return DB.sets.filter(function(s){ return s.id === DB.cur; })[0] || null; }
 
@@ -261,7 +259,7 @@ function renderQuestions(focusIdx){
       '</div></details>' +
       '<p class="err" data-err' + (bad ? "" : " hidden") + '>' + (bad ? esc(problems(q).join(" ")) : "") + '</p>' +
     '</div>';
-  }).join("") : '<p class="empty">No questions yet. Add one, or paste a batch below.</p>';
+  }).join("") : '<p class="empty">No questions yet. Add one, or paste a batch.</p>';
   updateCount();
   if (focusIdx != null){ var el = $("q" + focusIdx); if (el){ el.focus(); el.scrollIntoView({ block: "center" }); } }
 }
@@ -301,71 +299,183 @@ $("addTop").onclick = addQuestion; $("addBottom").onclick = addQuestion;
 
 ["title", "subject", "grade"].forEach(function(id){ $(id).addEventListener("input", function(){ cur[id] = this.value; touch(); }); });
 
+
 /* ---------- save (debounced) ---------- */
 var saveT;
 function touch(){
-  cur.updated = Date.now();
-  clearTimeout(saveT);
-  saveT = setTimeout(function(){ $("savedMsg").textContent = saveAll() ? "Saved in this browser." : "Couldn't save in this browser. Use Download file to keep a copy."; renderSets(); }, 400);
-  updateLink();
+  cur.updated = Date.now(); clearTimeout(saveT);
+  saveT = setTimeout(function(){ $("savedMsg").textContent = saveAll() ? "Saved in this browser." : "Couldn't save in this browser. Use “Save as a file” to keep a copy."; }, 400);
+  edSum();
 }
+function good(s){ return s.questions.filter(function(q){ return !isBlank(q) && !problems(q).length; }).length; }
+function edSum(){ var n = good(cur); $("edSum").textContent = n ? n + " question" + (n === 1 ? "" : "s") + " ready" : "Write at least one question with a right and a wrong answer."; }
 
-/* ---------- my sets ---------- */
-function renderSets(){
-  $("sets").innerHTML = DB.sets.map(function(s){
-    var n = s.questions.filter(function(q){ return !isBlank(q) && !problems(q).length; }).length;
-    return '<li><button type="button" class="open' + (s.id === DB.cur ? " on" : "") + '" data-id="' + s.id + '"' + (s.id === DB.cur ? ' aria-current="true"' : "") + '><b>' + esc(s.title || "Untitled set") + '</b><small>' + n + " question" + (n === 1 ? "" : "s") + (s.subject ? " · " + esc(s.subject) : "") + '</small></button></li>';
-  }).join("");
+/* ---------- what each game comes with ---------- */
+var BUILT = {
+  critters: "750 history, math and science questions",
+  ccq: "1,478 trivia questions on 12 topics",
+  ntl: "famous leaders, with portraits and clues",
+  cts: "250 U.S. history and government questions",
+  eagles: "ancient history, science and math questions",
+  mythkeep: "history and government units"
+};
+var LIB = (window.AGORA_SETS || []).map(function(s){ return { id: s.id, title: s.title, subject: s.subject, grade: s.grade, n: s.questions.length, raw: s.questions }; });
+/* take turns between subjects, so the first page shows a bit of everything */
+LIB = (function(){ var by = {}, order = [], out = []; LIB.forEach(function(s){ if (!by[s.subject]){ by[s.subject] = []; order.push(s.subject); } by[s.subject].push(s); });
+  for (var i = 0; out.length < LIB.length; i++) order.forEach(function(k){ if (by[k][i]) out.push(by[k][i]); }); return out; })();
+var SUBJECTS = ["U.S. History", "World History", "Government", "Economics", "Geography", "Math", "Science", "English", "Spanish", "French", "Arts", "Trivia"].filter(function(k){ return LIB.some(function(s){ return s.subject === k; }); });
+$("subjects").innerHTML = SUBJECTS.map(function(k){ return "<option>" + k + "</option>"; }).join("");
+
+var pick = { game: "", mix: false, lib: [], own: [] };
+var view = { sub: "", grade: "", find: "", show: 24 };
+var CHECK = '<span class="box" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5l4.2 4.2 8.8-9.4"/></svg></span>';
+var plural = function(n, w){ return n.toLocaleString("en-US") + " " + w + (n === 1 ? "" : "s"); };
+function mine(){ return DB.sets.filter(function(s){ return good(s) > 0; }); }
+function has(a, x){ return a.indexOf(x) >= 0; }
+function setBtn(kind, id, on, title, sub){ return '<button type="button" class="set" role="checkbox" aria-checked="' + on + '" data-kind="' + kind + '" data-id="' + esc(id) + '">' + CHECK + '<span><b>' + esc(title) + '</b><small>' + esc(sub) + '</small></span></button>'; }
+
+function drawGames(){
+  $("games").innerHTML = A.games.map(function(g, i){ var on = pick.game === g.id;
+    return '<button type="button" class="gbtn" role="radio" aria-checked="' + on + '" tabindex="' + (on || (!pick.game && !i) ? 0 : -1) + '" data-g="' + g.id + '"><b>' + esc(g.name) + '</b><small>Comes with: ' + esc(BUILT[g.id]) + '</small></button>'; }).join("");
 }
-$("sets").addEventListener("click", function(e){ var b = e.target.closest(".open"); if (b) openSet(b.dataset.id); });
-function openSet(id){
+function drawBuilt(){
+  var g = A.game(pick.game);
+  $("builtin").innerHTML = g ? setBtn("mix", "mix", pick.mix, "Also use " + g.name + "’s built-in questions", BUILT[g.id].charAt(0).toUpperCase() + BUILT[g.id].slice(1) + ". Leave this unchecked to use only the sets you choose.") : "";
+}
+function matches(s){
+  if (view.sub === "*on") return has(s.own ? pick.own : pick.lib, s.id);
+  if (view.sub === "*mine") return s.own;
+  if (view.sub && s.subject !== view.sub) return false;
+  if (view.grade && s.grade && s.grade !== view.grade && !(s.grade === "6–12" && (view.grade === "6–8" || view.grade === "9–12"))) return false;
+  return true;
+}
+function searchHit(s, words){ var t = (s.title + " " + s.subject + " " + s.grade).toLowerCase(); return words.every(function(w){ return t.indexOf(w) >= 0; }); }
+function deepHit(s, words){ if (!s.text) s.text = JSON.stringify(s.raw).toLowerCase(); return words.every(function(w){ return s.text.indexOf(w) >= 0; }); }
+function drawList(){
+  var own = mine().map(function(s){ return { own: 1, id: s.id, title: s.title || "Untitled set", subject: s.subject || "", grade: s.grade || "", n: good(s), raw: s.questions }; });
+  var nOn = pick.lib.length + pick.own.length;
+  if (view.sub === "*on" && !nOn) view.sub = ""; if (view.sub === "*mine" && !own.length) view.sub = "";
+  $("subs").innerHTML = [["", "All subjects"]].concat(nOn ? [["*on", "Checked (" + nOn + ")"]] : [], own.length ? [["*mine", "My sets (" + own.length + ")"]] : [], SUBJECTS.map(function(k){ return [k, k]; }))
+    .map(function(x){ return '<button type="button" data-s="' + esc(x[0]) + '" aria-pressed="' + (view.sub === x[0]) + '">' + esc(x[1]) + '</button>'; }).join("");
+  var L = own.concat(LIB).filter(matches), words = view.find.toLowerCase().split(/\s+/).filter(Boolean);
+  if (words.length){ var first = L.filter(function(s){ return searchHit(s, words); }), rest = L.filter(function(s){ return first.indexOf(s) < 0 && deepHit(s, words); }); L = first.concat(rest); }
+  var q = L.reduce(function(a, s){ return a + s.n; }, 0);
+  $("found").textContent = L.length ? plural(L.length, "set") + ", " + plural(q, "question") : "No sets match. Try another word, or make your own set.";
+  $("list").innerHTML = L.slice(0, view.show).map(function(s){
+    var on = has(s.own ? pick.own : pick.lib, s.id), sub = [s.own ? "My set" : "", s.subject, s.grade ? "Grades " + s.grade : "", plural(s.n, "question")].filter(Boolean).join(" · ");
+    return '<div class="cell">' + setBtn(s.own ? "own" : "lib", s.id, on, s.title, sub) + '<div class="links"><button type="button" data-peek="' + esc(s.id) + '" aria-label="See the questions in ' + esc(s.title) + '">See questions</button>' + (s.own ? '<button type="button" data-edit="' + esc(s.id) + '" aria-label="Edit ' + esc(s.title) + '">Edit</button>' : "") + '</div></div>';
+  }).join("");
+  $("more").hidden = L.length <= view.show;
+}
+function ownSet(){
+  var S = DB.sets.filter(function(s){ return has(pick.own, s.id); }); if (!S.length) return null;
+  var qs = []; S.forEach(function(s){ s.questions.forEach(function(q){ if (!isBlank(q) && !problems(q).length) qs.push(q); }); });
+  var same = function(k){ return S.every(function(s){ return s[k] === S[0][k]; }) ? S[0][k] : ""; };
+  return { title: S.map(function(s){ return s.title || "Untitled set"; }).join(" + "), subject: same("subject"), grade: same("grade"), questions: qs };
+}
+/* { ok, link, main, small }: what would happen if Play were pressed now */
+function status(){
+  var g = A.game(pick.game), o = ownSet(), L = LIB.filter(function(s){ return has(pick.lib, s.id); }), nS = pick.lib.length + pick.own.length;
+  var n = L.reduce(function(a, s){ return a + s.n; }, 0) + (o ? o.questions.length : 0);
+  if (!g) return { ok: false, go: "h1a", main: nS ? plural(n, "question") + " checked. Now pick a game." : "Pick a game to start.", small: "" };
+  if (!nS && !pick.mix) return { ok: false, go: "h2a", main: g.name + ": check the questions you want.", small: "Nothing is checked yet." };
+  if (o && o.questions.length > MAXQ) return { ok: false, go: "h2a", main: "Your own sets add up to " + o.questions.length + " questions.", small: "A link can carry up to " + MAXQ + " of your own. Uncheck one of your sets. Library sets have no limit." };
+  if (nS && !pick.mix && n < g.min) return { ok: false, go: "h2a", main: g.name + " needs at least " + g.min + " questions. You have " + n + ".", small: "Check another set." };
+  var link = nS ? A.pickLink(g.id, { lib: pick.lib, own: o, mix: pick.mix }) : new URL(g.href, location.href).href;
+  var small = !nS ? "The regular game." : (pick.mix ? "About half your questions and half built-in." : "Only the questions you checked.") + (g.max && (pick.mix || n > g.max) ? " Each round uses up to " + g.max + "." : "");
+  return { ok: true, link: link, main: g.name + " with " + (nS ? plural(n, "question") + " from " + plural(nS, "set") + (pick.mix ? " + built-in questions" : "") : "its built-in questions"), small: small };
+}
+function drawSum(){ var s = status(); $("sum").innerHTML = "<b>" + esc(s.main) + "</b>" + (s.small ? "<small>" + esc(s.small) + "</small>" : ""); }
+function keep(){
+  var p = []; if (pick.game) p.push("game=" + pick.game); if (pick.lib.length) p.push("lib=" + pick.lib.join(",")); if (pick.mix) p.push("mix=1"); if (pick.own.length) p.push("own=" + pick.own.join(","));
+  try{ history.replaceState(null, "", location.pathname + location.search + (p.length ? "#" + p.join("&") : "")); localStorage.setItem("agora_pick_own", JSON.stringify(pick.own)); }catch(e){}
+}
+function draw(){ drawGames(); drawBuilt(); drawList(); drawSum(); keep(); }
+function setGame(id){ pick.game = id; drawGames(); drawBuilt(); drawSum(); keep(); var b = document.querySelector('[data-g="' + id + '"]'); if (b) b.focus({ preventScroll: true }); }
+
+$("games").addEventListener("click", function(e){ var b = e.target.closest("[data-g]"); if (b) setGame(b.dataset.g); });
+$("games").addEventListener("keydown", function(e){
+  var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], b = e.target.closest("[data-g]"); if (!d || !b) return;
+  e.preventDefault(); var ids = A.games.map(function(g){ return g.id; }), i = ids.indexOf(b.dataset.g); setGame(ids[(i + d + ids.length) % ids.length]);
+});
+function toggle(b){
+  var on = b.getAttribute("aria-checked") !== "true", k = b.dataset.kind, id = b.dataset.id;
+  if (k === "mix") pick.mix = on; else { pick[k] = pick[k].filter(function(x){ return x !== id; }); if (on) pick[k].push(id); }
+  b.setAttribute("aria-checked", on); drawSum(); keep();
+  var c = document.querySelector('#subs [data-s="*on"]'), n = pick.lib.length + pick.own.length;
+  if (k !== "mix"){ if (c && n) c.textContent = "Checked (" + n + ")"; else if (view.sub !== "*on"){ var y = document.activeElement && document.activeElement.dataset.id; drawList(); var again = y && [].filter.call(document.querySelectorAll("#list .set"), function(z){ return z.dataset.id === y; })[0]; if (again) again.focus({ preventScroll: true }); } }
+}
+$("builtin").addEventListener("click", function(e){ var b = e.target.closest(".set"); if (b) toggle(b); });
+$("subs").addEventListener("click", function(e){ var b = e.target.closest("[data-s]"); if (!b) return; view.sub = b.dataset.s; view.show = 24; drawList(); var n = $("subs").querySelector('[aria-pressed="true"]'); if (n) n.focus({ preventScroll: true }); });
+$("fgrade").onchange = function(){ view.grade = this.value; view.show = 24; if (view.sub.charAt(0) === "*") view.sub = ""; drawList(); };
+var findT; $("find").addEventListener("input", function(){ var v = this.value; clearTimeout(findT); findT = setTimeout(function(){ view.find = v.trim(); view.show = 24; if (view.sub.charAt(0) === "*") view.sub = ""; drawList(); }, 150); });
+$("more").onclick = function(){ var n = view.show; view.show += 48; drawList(); var c = document.querySelectorAll("#list .set")[n]; if (c) c.focus({ preventScroll: true }); };
+
+/* ---------- look inside a set ---------- */
+var peekSet = null;
+$("list").addEventListener("click", function(e){
+  var b = e.target.closest(".set"), p = e.target.closest("[data-peek]"), d = e.target.closest("[data-edit]");
+  if (b) return toggle(b);
+  if (d) return openEditor(d.dataset.edit);
+  if (!p) return;
+  var id = p.dataset.peek, own = DB.sets.filter(function(s){ return s.id === id; })[0], lib = LIB.filter(function(s){ return s.id === id; })[0];
+  peekSet = own ? A.normalize(own) : { title: lib.title, subject: lib.subject, grade: lib.grade, questions: lib.raw.map(function(r){ return { q: r[0], a: r[1], wrong: r[2], hint: r[3] || "", ex: r[4] || "" }; }) };
+  $("peekH").textContent = peekSet.title || "Untitled set"; $("peekSub").textContent = plural(peekSet.questions.length, "question") + ", with the right answers shown";
+  $("peekCopy").hidden = !!own;
+  $("peekList").innerHTML = peekSet.questions.map(function(q){ return "<li>" + esc(q.q) + "<span>" + esc(q.a) + "</span></li>"; }).join("");
+  $("peek").showModal(); $("peek").scrollTop = 0;
+});
+$("peekClose").onclick = function(){ $("peek").close(); };
+$("peek").addEventListener("click", function(e){ if (e.target === this) this.close(); });
+$("peekCopy").onclick = function(){ $("peek").close(); var s = newSet(peekSet); s.title = (peekSet.title + " (my copy)").slice(0, 80); saveAll(); openEditor(s.id); toast("This is your own copy. Change anything you like."); };
+
+/* ---------- play and copy ---------- */
+function blocked(s){ if (s.ok) return false; toast(s.main + (s.small && !/Nothing is/.test(s.small) ? " " + s.small : "")); $(s.go).scrollIntoView({ behavior: "smooth", block: "start" }); return true; }
+$("play").onclick = function(){ var s = status(); if (!blocked(s)) location.href = s.link; };
+$("copyLink").onclick = function(){
+  var s = status(); if (blocked(s)) return;
+  var no = function(){ window.prompt("Copy this link:", s.link); };
+  try{ navigator.clipboard.writeText(s.link).then(function(){ toast("Link copied. Paste it wherever your class gets links."); }, no); }catch(e){ no(); }
+};
+
+/* ---------- the set editor ---------- */
+function showPage(edit){ $("picker").hidden = edit; $("editPage").hidden = !edit; $("dockPick").hidden = edit; $("dockEdit").hidden = !edit; scrollTo(0, 0); }
+function openEditor(id){
+  if (!id){ var blank = DB.sets.filter(function(s){ return !s.title && s.questions.every(isBlank); })[0]; id = (blank || newSet()).id; }
   DB.cur = id; cur = curSet(); saveAll();
   $("title").value = cur.title || ""; $("subject").value = cur.subject || ""; $("grade").value = cur.grade || "";
-  renderQuestions(); renderSets(); updateLink(); $("savedMsg").textContent = "";
+  $("edH").textContent = good(cur) ? "Edit Your Set" : "Make Your Own Set"; $("savedMsg").textContent = ""; $("importMsg").textContent = ""; $("importBox").open = false; $("paste").value = "";
+  renderQuestions(); edSum(); showPage(true); $("edH").focus({ preventScroll: true });
 }
-$("newSet").onclick = function(){ newSet(); saveAll(); openSet(DB.cur); $("title").focus(); };
-$("dupSet").onclick = function(){ var c = newSet(cur); c.title = (cur.title || "Untitled set") + " (copy)"; saveAll(); openSet(c.id); toast("Copied. You're editing the copy."); };
+$("makeBtn").onclick = function(){ openEditor(); };
+$("doneBtn").onclick = function(){
+  var n = good(cur), left = cur.questions.filter(function(q){ return !isBlank(q) && problems(q).length; }).length;
+  if (!n && left) return toast("Finish at least one question first, or delete this set.");
+  clearTimeout(saveT);
+  if (n){ if (!cur.title.trim()) cur.title = "My questions"; if (!has(pick.own, cur.id)) pick.own.push(cur.id); }
+  saveAll(); view.sub = n ? "*mine" : ""; view.find = ""; $("find").value = ""; view.grade = ""; $("fgrade").value = ""; showPage(false); draw();
+  if (n){ $("h2a").scrollIntoView({ block: "start" }); toast("“" + cur.title + "” is checked." + (left ? " " + plural(left, "unfinished question") + " will be left out." : "")); }
+};
 $("delSet").onclick = function(){
   var b = this;
-  if (!b.dataset.armed){ b.dataset.armed = 1; b.textContent = "Delete this set?"; setTimeout(function(){ delete b.dataset.armed; b.textContent = "Delete"; }, 3000); return; }
-  delete b.dataset.armed; b.textContent = "Delete";
-  DB.sets = DB.sets.filter(function(s){ return s.id !== cur.id; });
-  if (!DB.sets.length) newSet();
-  DB.cur = DB.sets[0].id; saveAll(); openSet(DB.cur); toast("Set deleted.");
+  if (!b.dataset.armed){ b.dataset.armed = 1; b.textContent = "Really delete?"; setTimeout(function(){ delete b.dataset.armed; b.textContent = "Delete this set"; }, 3000); return; }
+  delete b.dataset.armed; b.textContent = "Delete this set"; clearTimeout(saveT);
+  DB.sets = DB.sets.filter(function(s){ return s.id !== cur.id; }); pick.own = pick.own.filter(function(x){ return x !== cur.id; }); saveAll(); showPage(false); draw(); toast("Set deleted.");
 };
-
-/* ---------- file download / open ---------- */
 $("dlSet").onclick = function(){
   var data = A.normalize(cur); data.app = "Agora Arcade question set"; data.version = 1;
-  var a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
-  a.download = (cur.title || "question set").replace(/[^\w\- ]+/g, "").trim() + ".json";
-  document.body.appendChild(a); a.click(); a.remove();
+  var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+  a.download = ((cur.title || "question set").replace(/[^\w\- ]+/g, "").trim() || "question set") + ".json"; document.body.appendChild(a); a.click(); a.remove();
 };
 $("fileIn").onchange = function(){
-  var f = this.files[0]; if (!f) return;
-  var r = new FileReader();
-  r.onload = function(){
-    try{
-      var s = A.normalize(JSON.parse(r.result));
-      if (!s.questions.length) throw 0;
-      newSet(s); saveAll(); openSet(DB.cur); toast("Opened " + s.questions.length + " questions.");
-    }catch(e){ toast("That file isn't an Agora Arcade question set."); }
-  };
+  var f = this.files[0]; if (!f) return; var r = new FileReader();
+  r.onload = function(){ try{ var s = A.normalize(JSON.parse(r.result)); if (!s.questions.length) throw 0; newSet(s); saveAll(); openEditor(DB.cur); toast("Opened " + plural(s.questions.length, "question") + "."); }catch(e){ toast("That file isn't an Agora Arcade question set."); } };
   r.readAsText(f); this.value = "";
 };
 
 /* ---------- paste import ---------- */
 var fmt = "auto";
-var HELP = {
-  auto: 'Paste rows from any of the formats below and we\'ll detect which one it is. Pick a format if the result looks wrong.',
-  sheet: 'One question per row, columns in this order (only the first three are required):<div class="tablewrap"><table><tr><th>Question</th><th>Correct answer</th><th>Wrong 1</th><th>Wrong 2</th><th>Wrong 3</th><th>Hint</th><th>Explanation</th></tr><tr><td>What is 7 × 8?</td><td>56</td><td>54</td><td>64</td><td>48</td><td>Think 7 × 4 × 2</td><td></td></tr></table></div>Select the rows in Google Sheets or Excel, copy, and paste. A header row is skipped.',
-  kahoot: 'Open your Kahoot spreadsheet (the one with <code>Question</code>, <code>Answer 1–4</code>, <code>Time limit</code> and <code>Correct answer(s)</code> columns), select the question rows, copy and paste. The time limit is ignored.',
-  quizlet: 'In Quizlet, choose <b>Export</b> with <b>Tab</b> between term and definition and <b>New line</b> between rows. Copy and paste the text here. Each definition becomes a question, its term is the answer, and other terms become the wrong choices (you need at least 4 terms).'
-};
-function setFmt(f){ fmt = f; document.querySelectorAll("[data-fmt]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.fmt === f ? "true" : "false"); }); $("fmtHelp").innerHTML = HELP[f]; }
-document.querySelectorAll("[data-fmt]").forEach(function(b){ b.onclick = function(){ setFmt(b.dataset.fmt); }; });
-setFmt("auto");
+
 
 function parseRows(text){
   text = String(text || "").replace(/\r\n?/g, "\n").replace(/\n+$/, "");
@@ -445,80 +555,28 @@ $("importBtn").onclick = function(){
   $("paste").value = "";
   renderQuestions(); touch();
 };
-$("clearPaste").onclick = function(){ $("paste").value = ""; $("importMsg").textContent = ""; $("paste").focus(); };
 
-/* ---------- play / link ---------- */
-$("games").innerHTML = A.games.map(function(g, i){
-  return '<label class="game"><input type="radio" name="game" value="' + g.id + '"' + (i ? "" : " checked") + '><span><b>' + esc(g.name) + '</b><small>' + esc(g.blurb) + ' Needs at least ' + g.min + ' questions.</small></span></label>';
-}).join("");
-$("games").addEventListener("change", function(e){ if (e.target.name === "game"){ gameId = e.target.value; updateLink(); } });
 
-function updateLink(){
-  var g = A.game(gameId), clean = A.normalize(cur), n = clean.questions.length;
-  var bad = cur.questions.filter(function(q){ return !isBlank(q) && problems(q).length; }).length;
-  var ok = n >= g.min;
-  var st = $("ready");
-  st.className = "status " + (ok ? "ok" : "bad");
-  st.textContent = ok ? (n + " question" + (n === 1 ? "" : "s") + " ready" + (g.max && n > g.max ? " · each round uses " + g.max : "") + (bad ? " · " + bad + " unfinished will be left out" : ""))
-                      : (g.name + " needs at least " + g.min + " finished questions. You have " + n + ".");
-  var link = ok ? A.linkFor(gameId, clean) : "";
-  $("linkBox").value = link;
-  $("openGame").href = link || "#";
-  $("openGame").toggleAttribute("aria-disabled", !ok);
-  $("openGame").style.opacity = ok ? "" : ".5";
-  $("openGame").style.pointerEvents = ok ? "" : "none";
-  $("copyLink").disabled = !ok;
-}
-$("copyLink").onclick = function(){
-  var link = $("linkBox").value; if (!link) return;
-  var fallback = function(){ $("linkBox").focus(); $("linkBox").select(); toast("Link selected. Press Ctrl+C to copy."); };
-  try{ navigator.clipboard.writeText(link).then(function(){ toast("Link copied. Share it with your class."); }, fallback); }catch(e){ fallback(); }
-};
-$("linkBox").addEventListener("focus", function(){ this.select(); });
 
-/* ---------- ready-made sets (agora-sets.js) ---------- */
-var READY = (window.AGORA_SETS || []).map(function(s){
-  return { id: s.id, title: s.title, subject: s.subject, grade: s.grade, questions: s.questions.map(function(r){ return { q: r[0], a: r[1], wrong: r[2], hint: r[3], ex: r[4] }; }) };
-});
-var rGrade = "";
-function readyLink(s){ return A.linkFor($("readyGame").value, s); }
-function renderReady(){
-  $("ready-sets").hidden = !READY.length;
-  $("readyGrades").innerHTML = ["", "3–5", "6–8", "9–12"].map(function(g){ return '<button type="button" data-g="' + g + '" aria-pressed="' + (g === rGrade) + '">' + (g ? "Grades " + g : "All grades") + '</button>'; }).join("");
-  $("readyList").innerHTML = READY.filter(function(s){ return !rGrade || s.grade === rGrade; }).map(function(s){
-    return '<div class="rset"><span class="sub">' + esc(s.subject) + ' · Grades ' + esc(s.grade) + '</span><b>' + esc(s.title) + '</b><p>' + s.questions.length + ' questions, like “' + esc(s.questions.filter(function(q){ return q.q.charAt(0) !== "“"; })[2].q) + '”</p>' +
-      '<div class="btnrow"><a class="btn small" target="_blank" rel="noopener" href="' + esc(readyLink(s)) + '" aria-label="Play ' + esc(s.title) + ', grades ' + esc(s.grade) + '">Play</a>' +
-      '<button class="btn navy small" type="button" data-rcopy="' + s.id + '">Copy link</button><button class="btn ghost small" type="button" data-redit="' + s.id + '">Edit a copy</button></div></div>';
-  }).join("");
-}
-$("readyGame").innerHTML = A.games.map(function(g){ return '<option value="' + g.id + '">' + esc(g.name) + '</option>'; }).join("");
-$("readyGame").onchange = renderReady;
-$("readyGrades").addEventListener("click", function(e){ var b = e.target.closest("[data-g]"); if (b){ rGrade = b.dataset.g; renderReady(); var n = document.querySelector('#readyGrades [data-g="' + rGrade + '"]'); if (n) n.focus(); } });
-$("readyList").addEventListener("click", function(e){
-  var c = e.target.closest("[data-rcopy]"), d = e.target.closest("[data-redit]"), id = c ? c.dataset.rcopy : d ? d.dataset.redit : "";
-  var s = READY.filter(function(x){ return x.id === id; })[0]; if (!s) return;
-  if (c){
-    var link = readyLink(s), no = function(){ $("linkBox").value = link; $("linkBox").focus(); $("linkBox").select(); toast("Link selected. Press Ctrl+C to copy."); };
-    try{ navigator.clipboard.writeText(link).then(function(){ toast("Link copied. Share it with your class."); }, no); }catch(x){ no(); }
-  } else {
-    if (cur && DB.sets.length === 1 && !cur.title && cur.questions.every(isBlank)) DB.sets = [];
-    newSet(s); saveAll(); openSet(DB.cur); toast("This is your own copy. Change anything you like."); $("setH").scrollIntoView({ behavior: "smooth", block: "start" });
+/* ---------- start: read what the link asks for ---------- */
+function start(){
+  pick.game = A.game(A.hashPart("game")) ? A.hashPart("game") : "";
+  pick.lib = A.libIds().filter(function(id){ return LIB.some(function(s){ return s.id === id; }); });
+  pick.mix = A.hashPart("mix") === "1";
+  pick.own = A.hashPart("own").split(",").filter(function(id){ return DB.sets.some(function(s){ return s.id === id; }); });
+  var code = A.codeFromHash(location.hash), shared = code && A.unpack(code);
+  if (shared){
+    /* the same questions may already be here: as the sets last picked, or as one saved set */
+    var same = function(ids){ pick.own = ids; var o = ownSet(); return o && o.questions.length <= MAXQ && A.pack(o) === code; }, last = [];
+    try{ last = JSON.parse(localStorage.getItem("agora_pick_own") || "[]"); }catch(e){}
+    var hit = [last].concat(DB.sets.map(function(s){ return [s.id]; })).filter(same)[0];
+    if (hit) pick.own = hit.slice(); else { var s = newSet(shared); saveAll(); pick.own = [s.id]; setTimeout(function(){ toast("Opened a shared set. It's saved as your own copy."); }, 300); }
   }
-});
-renderReady();
-
-/* ---------- start ---------- */
-var shared = A.unpack(A.codeFromHash(location.hash));
-if (shared){
-  var s = newSet(shared); s.title = shared.title; saveAll();
-  history.replaceState(null, "", location.pathname + location.search);
-  setTimeout(function(){ toast("Opened a shared set. It's now saved as your own copy."); }, 300);
+  var make = location.hash === "#make";
+  draw(); if (make) openEditor();
 }
-if (!DB.sets.length) newSet();
-if (!curSet()) DB.cur = DB.sets[0].id;
-saveAll();
-openSet(DB.cur);
-window.__qb = { get cur(){ return cur; }, DB: function(){ return DB; } };
+start();
+window.addEventListener("hashchange", start);
 })();
 </script>
 </body>
