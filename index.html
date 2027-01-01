@@ -150,6 +150,22 @@ section{padding-block:64px}
 .tab .n{font-size:.78rem;background:rgba(22,33,59,.08);border-radius:999px;padding:1px 8px}
 .tab[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink)}
 .tab[aria-pressed="true"] .n{background:rgba(0,0,0,.15)}
+/* quick finder: section titles and a search box that stay at the top of the Games list */
+.finder{position:sticky;top:var(--ftop,64px);z-index:20;background:var(--bg,#f7f2e8);margin:0 calc(50% - 50vw) 20px;padding:10px calc(50vw - 50%);border-bottom:1px solid var(--line)}
+.finder .fbar{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
+.finder .fjump{display:flex;gap:8px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:thin;padding:3px}
+.finder .fjump button{flex:none;min-height:44px;border:1px solid var(--line-2);background:var(--card);border-radius:999px;padding:6px 16px;font-family:var(--display);font-weight:700;font-size:.98rem;color:var(--ink);display:flex;gap:8px;align-items:center}
+.finder .fjump button:hover{border-color:var(--gold-2)}
+.finder .fjump button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.finder .fjump small{font-family:inherit;font-size:.78rem;opacity:.75}
+.finder .fsearch{flex:0 1 250px;min-width:190px}
+.finder input{width:100%;min-height:44px;border:1px solid var(--line-2);border-radius:999px;background:var(--card);padding:8px 16px;font:inherit;color:var(--ink)}
+.fnames{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 26px}
+.fnames button{min-height:44px;border:1px solid var(--line);border-left:5px solid var(--c);background:var(--card);border-radius:10px;padding:6px 13px;font-weight:700;color:var(--ink)}
+.fnames button:hover{border-color:var(--c)}
+.group[data-sec]{scroll-margin-top:calc(var(--ftop,64px) + 86px)}
+.game.spot{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:720px){.finder .fsearch{flex:1 1 100%}.finder .fjump{flex:1 1 100%}}
 .subhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:8px 0 14px}
 .subhead h3{font-size:1.25rem}
 .subhead span{color:var(--muted);font-size:.92rem}
@@ -493,7 +509,9 @@ footer a:hover{color:var(--ink)}
             <button class="tab" data-f="solo" aria-pressed="false">Solo &amp; daily <span class="n" id="nSolo"></span></button>
           </div>
         </div>
-        <div class="group">
+        <div class="finder" id="finder"><div class="fbar"><div class="fjump" id="fJump" role="group" aria-label="Jump to a kind of game"></div><div class="fsearch"><input type="search" id="fQ" placeholder="Find a game" aria-label="Find a game by name or subject" autocomplete="off"></div></div></div>
+        <div class="fnames" id="fNames" role="group" aria-label="Every game by name"></div>
+        <div class="group" id="starGroup">
           <div class="subhead"><h3>Starred</h3><span id="starCount"></span></div>
           <div id="starred"></div>
         </div>
@@ -771,10 +789,10 @@ const GAMES = [
    href:"aris-big-trip-africa.html", time:"5 min a country", format:"Solo or with a grown-up · Any device",
    blurb:"Fly with Ari the owl to 12 African countries. At each stop kids watch a short cartoon, hear three facts, say three words in a local language, play a counting, maze, pattern, matching or I-spy activity, and earn a passport stamp. Based on the Africa workbook.",
    how:["Tap Watch Ari's song to play the theme song, then tap Let's go! to open Ari's map.","Tap a stop on the map. Each country has 5 short steps: cartoon, facts, words, activity and stamp.","Every speaker button reads the words out loud, so no reading is needed.","Collect all 12 stamps for a Junior Explorer certificate. Stamps are saved on that device."]},
-  {id:"mythkeep", own:1, type:"quest", name:"Mythkeep", glyph:"MK", cls:"hist", clsName:"History · Government · Math · Science", mode:"team", band:"712",
+  {id:"mythkeep", own:1, type:"quest", demo:"mythkeep", name:"Mythkeep", glyph:"MK", cls:"hist", clsName:"History · Government · Math · Science", mode:"team", band:"712",
    href:"mythkeep.html", time:"10–30 min", format:"Solo or online teams · Any device",
    blurb:"Build a stronghold, lead a hero, and win with what you know. Right answers earn gold, students study real sources to strengthen their forts, and a short check before and after shows what they learned.",
-   how:["Press Choose a game. Pick a unit, a mode and a map. There are 13 history and government units and 3 ways to win.","To play as a class, make a room and share the 4-letter code. Up to 8 students can join a room, and computer heroes fill the empty places.","Students answer 3 quick questions before the match and the same 3 at the end.","Open Teacher: report to see growth, missed questions and exit tickets. It holds no student names.","Playing alone? Quick Play starts right away and teaches the game step by step."]},
+   how:["Press Play to open the Adventure Board. Pick a unit, a game and a map. There are 13 history and government units and 4 kinds of games, with boss battles.","To play as a class, make a room and share the 4-letter code. Up to 8 students can join a room, and computer heroes fill the empty places.","Students answer 3 quick questions before the match and the same 3 at the end.","Open Report, under For teachers, to see growth, missed questions and exit tickets. It holds no student names.","Playing alone? Quick Play starts right away and teaches the game step by step."]},
   {id:"r270", type:"sim", name:"Road to 270", glyph:"270", cls:"gov", clsName:"Government", mode:"team", band:"712", demo:"r270",
    href:"road-to-270.html", time:"2–3 days", format:"2–6 groups · Projector",
    blurb:"Groups run for president on the real electoral map. Spend a campaign budget, handle event cards, win debate nights, and find out on election night whether you take the popular vote, the Electoral College, or both.",
@@ -842,7 +860,9 @@ const SIDE = [
    href:"ratification-showdown.html", time:"About 25 min", format:"Solo · Any device",
    blurb:"Federalists vs. Antifederalists in four stages: sort the delegates, decide who would say it, rapid recall, then write a 1788 pamphlet."}
 ];
+/* newest first */
 const VIDEOS = [
+  {id:"mythkeep", file:"demo-mythkeep", title:"Mythkeep", len:"1:41", text:"Create a hero, wear gear from real history, build a stronghold, and answer questions to win battles and beat giants from old stories."},
   {id:"standto", file:"demo-stand-to", title:"Stand To", len:"1:40", text:"Dig the trenches, plan an attack at the Somme, answer questions for supplies, and compare it with what really happened."},
   {id:"openbiz", file:"demo-open-for-business", title:"Open for Business", len:"1:38", text:"Design a storefront, draw a logo, make an ad, pitch to investors, franchise the brand, and see who built the most valuable company."},
   {id:"critters", file:"demo-scholar-critters", title:"Scholar Critters", len:"2:24", text:"Pick a challenge and a starter, answer questions to attack and catch critters, check the Critterdex, and play a Quick Battle."},
@@ -885,7 +905,7 @@ const countIn=b=>ALL.filter(g=>inBand(g,b)).length;
 /* ---------- game cards ---------- */
 function card(g){
   const on=state.stars.indexOf(g.id)>=0, c=C[g.cls];
-  return '<article class="game" style="--c:'+c+'">'+
+  return '<article class="game" data-g="'+g.id+'" style="--c:'+c+'">'+
     '<div class="head"><div class="glyph" aria-hidden="true">'+g.glyph+'</div><h4>'+esc(g.name)+'</h4>'+
     '<button class="star" data-star="'+g.id+'" aria-pressed="'+on+'" aria-label="'+(on?"Unstar ":"Star ")+esc(g.name)+'">'+STAR+'</button></div>'+
     '<div class="body">'+
@@ -929,7 +949,35 @@ function startCarousel(el){
 }
 const updCarousels=()=>document.querySelectorAll("[data-car]").forEach(el=>el._upd&&el._upd());
 window.addEventListener("resize",updCarousels);
-const pass=g=>inBand(g,band)&&(state.filter==="all"||g.mode===state.filter);
+$("fQ").addEventListener("input",e=>{ findQ=e.target.value.trim().toLowerCase(); renderGrade(); });
+/* the finder searches the name, subject, and description */
+let findQ="";
+const found=g=>!findQ||findQ.split(/\s+/).every(w=>(g.name+" "+g.clsName+" "+g.blurb+" "+((TYPES.find(t=>t.id===g.type)||{}).title||"")).toLowerCase().includes(w));
+const pass=g=>inBand(g,band)&&(state.filter==="all"||g.mode===state.filter)&&found(g);
+function renderFinder(main,side){
+  $("fJump").innerHTML=TYPES.map(t=>{ const n=main.filter(g=>(g.type||TYPES[0].id)===t.id).length; return n?'<button type="button" data-jump="'+t.id+'">'+esc(t.title)+' <small>'+n+'</small></button>':""; }).join("");
+  const list=main.concat(side).sort((a,b)=>a.name.localeCompare(b.name));
+  $("fNames").innerHTML=list.length?list.map(g=>'<button type="button" data-spot="'+g.id+'" style="--c:'+C[g.cls]+'">'+esc(g.name)+'</button>').join(""):'<div class="empty" style="margin:0;width:100%">'+STAR+'<span>No games match. Try a shorter word, like "map" or "history".</span></div>';
+  $("starGroup").hidden=!!findQ; markJump();
+}
+/* light up the title of the section on screen */
+function markJump(){
+  const top=$("finder").getBoundingClientRect().bottom+60; let on="";
+  document.querySelectorAll("#main .group[data-sec]").forEach(s=>{ if(s.getBoundingClientRect().top<top) on=s.dataset.sec; });
+  document.querySelectorAll("#fJump button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.jump===on)));
+}
+const calmNow=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
+function setFinderTop(){ const t=document.querySelector(".top"); if(t) document.documentElement.style.setProperty("--ftop",t.offsetHeight+"px"); }
+window.addEventListener("resize",setFinderTop); window.addEventListener("scroll",()=>{ cancelAnimationFrame(markJump.r); markJump.r=requestAnimationFrame(markJump); },{passive:true});
+function jumpTo(id){ const s=document.querySelector('#main .group[data-sec="'+id+'"]'); if(s) scrollTo({top:s.getBoundingClientRect().top+scrollY-$("finder").offsetHeight-document.querySelector(".top").offsetHeight-18,behavior:calmNow()}); }
+function spotGame(id){
+  const el=document.querySelector('#main .game[data-g="'+id+'"], #side .game[data-g="'+id+'"]'); if(!el) return;
+  const d=el.closest("details.folder"); if(d) d.open=true;
+  const tr=el.closest(".gtrack"); tr.scrollLeft=Math.max(0,el.offsetLeft-tr.children[0].offsetLeft);
+  const y=el.getBoundingClientRect().top+scrollY-$("finder").offsetHeight-document.querySelector(".top").offsetHeight-70; scrollTo({top:y,behavior:calmNow()});
+  document.querySelectorAll(".game.spot").forEach(e=>e.classList.remove("spot")); el.classList.add("spot"); setTimeout(()=>el.classList.remove("spot"),2600);
+  const p=el.querySelector(".actions a"); if(p) p.focus({preventScroll:true});
+}
 function renderGrade(){
   const B=BANDS[band], inB=ALL.filter(g=>inBand(g,band));
   $("gHead").style.setProperty("--bc",B.color);
@@ -945,11 +993,11 @@ function renderGrade(){
     $("starCount").textContent=starred.length?starred.length+(starred.length===1?" game":" games"):"";
     const main=GAMES.filter(pass);
     $("main").innerHTML=TYPES.map(t=>{ const l=main.filter(g=>(g.type||TYPES[0].id)===t.id);
-      return l.length?'<div class="group"><div class="subhead"><h3>'+esc(t.title)+'</h3><span>'+l.length+(l.length===1?" game":" games")+'</span></div><p class="gsub">'+esc(t.text)+'</p>'+carousel(band+"-"+t.id,t.title,l)+'</div>':""; }).join("");
+      return l.length?'<div class="group" data-sec="'+t.id+'"><div class="subhead"><h3>'+esc(t.title)+'</h3><span>'+l.length+(l.length===1?" game":" games")+'</span></div><p class="gsub">'+esc(t.text)+'</p>'+carousel(band+"-"+t.id,t.title,l)+'</div>':""; }).join("");
     const side=SIDE.filter(pass);
     $("side").innerHTML=side.length?carousel(band+"-side","Side Projects",side):"";
     $("sideSub").textContent=side.length+" in progress: "+side.map(g=>g.name).join(", ");
-    $("sideFolder").hidden=!side.length;
+    $("sideFolder").hidden=!side.length; setFinderTop(); renderFinder(main,side);
     document.querySelectorAll("[data-car]").forEach(el=>{ startCarousel(el); if(spots[el.dataset.car]){ el.querySelector(".gtrack").scrollLeft=spots[el.dataset.car]; el._upd(); } });
     $("nAll").textContent=inB.length;
     $("nTeam").textContent=inB.filter(g=>g.mode==="team").length;
@@ -1093,6 +1141,8 @@ document.addEventListener("click",e=>{
     const again=document.querySelector('[data-car="'+car+'"] [data-star="'+id+'"]');
     if(again){ window.scrollBy({top:again.getBoundingClientRect().top-y,behavior:"instant"}); again.focus({preventScroll:true}); }
     toast(i>=0?"Removed from Starred":"Added to Starred"); return; }
+  const jb=e.target.closest("[data-jump]"); if(jb){ jumpTo(jb.dataset.jump); return; }
+  const sb=e.target.closest("[data-spot]"); if(sb){ spotGame(sb.dataset.spot); return; }
   const t=e.target.closest(".tab");
   if(t){ state.filter=t.dataset.f; save(); renderGrade(); return; }
   const d=e.target.closest("[data-demo]");
