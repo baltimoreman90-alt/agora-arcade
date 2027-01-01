@@ -1,0 +1,18 @@
+STAND TO - adding the game and its demo video to Agora Arcade
+
+Upload these 6 files:
+  stand-to.html          the game
+  demo-stand-to.mp4      the demo video (about 20 MB)
+  demo-stand-to.jpg      the picture shown before the video plays
+  index.html             your home page, with the game and video added
+  questions.html         the question page, with Stand To added
+  agora-questions.js     lets question-set links open Stand To
+
+1. Unzip this file and open the folder.
+2. In your agora-arcade repository, click Add file > Upload files.
+3. Drag in the 6 files and wait until all of them finish loading.
+4. Click Commit changes. The new files replace the old ones.
+5. Wait a minute or two, open your site and press Ctrl + Shift + R.
+
+The home page and question files were made from your site as of December 30, 2026, 11:49 AM.
+If you change them before uploading these, ask for fresh copies first.

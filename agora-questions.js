@@ -33,7 +33,9 @@
     { id: "eagles", name: "Eagles and Elephants", href: "eagles-and-elephants.html", min: 4,
       blurb: "Your questions earn money, troops and backup in a strategy game. For longer games, save this link and use it each day." },
     { id: "mythkeep", name: "Mythkeep", href: "mythkeep.html", min: 4,
-      blurb: "Your questions earn gold to build a stronghold and lead a hero." }
+      blurb: "Your questions earn gold to build a stronghold and lead a hero." },
+    { id: "standto", name: "Stand To", href: "stand-to.html", min: 4,
+      blurb: "Your questions unlock weapons and earn supplies in a World War I trench game." }
   ];
 
   function str(v, max) {
